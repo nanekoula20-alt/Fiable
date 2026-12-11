@@ -152,6 +152,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--mut);fon
 .ag input{width:auto;margin-top:3px;flex:none}
 .ag a,.m a,.gu a{color:var(--g)}
 .gu{padding-left:18px;margin:12px 0;font-size:15px}
+.av{border-radius:50%;object-fit:cover;background:var(--g);color:var(--gt);display:inline-grid;place-items:center;font:800 16px "Bricolage Grotesque",system-ui,sans-serif;flex:none}
+.cvr{height:110px;border-radius:14px;background:linear-gradient(135deg,var(--g),#1f9d62);background-size:cover;background-position:center}
+.apr{width:80px;height:80px;margin:-40px 0 0 14px;border:4px solid var(--bg);border-radius:50%;background:var(--bg);position:relative}
+.ds{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px}
+.up{position:relative;cursor:pointer;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14px;font-weight:600;display:inline-block}
+.up input{position:absolute;opacity:0;width:1px;height:1px;padding:0;border:0}
+.up:focus-within{outline:3px solid var(--y);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -193,6 +200,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--mut);fon
 <div><label for="rn">Nom de l’entreprise</label><input id="rn" required></div>
 <div><label for="rs">Secteur</label><select id="rs"></select></div>
 <div><label for="rc">Ville</label><input id="rc" required></div>
+<div><label for="rd">Décrivez clairement votre service</label><textarea id="rd" rows="3" required minlength="30" maxlength="600" placeholder="Que vendez-vous ou faites-vous, et pour qui ?"></textarea></div>
 <div><label for="rr">Numéro RCCM (facultatif)</label><input id="rr"></div>
 <button>Inscrire mon entreprise</button>
 </form></section>
@@ -224,6 +232,11 @@ function mkid(p){return "FIA-"+p+"-"+String(Math.floor(100000+Math.random()*8999
 function pid(c){return c.pid||(c.pid=mkid("E"))}
 D.forEach(function(c,i){c.pid="FIA-E-"+(248100+i*371)});
 function $(i){return document.getElementById(i)}
+function su(u){return/^https:\/\/[^\s"'()<>\\]+$/.test(u||"")?u:""}
+function av(u,n,s){u=su(u);var z="width:"+s+"px;height:"+s+"px";return u?'<img class="av" src="'+u+'" alt="" loading="lazy" style="'+z+'">':'<span class="av" aria-hidden="true" style="'+z+';font-size:'+Math.round(s*.45)+'px">'+esc((n||"?").trim().charAt(0).toUpperCase())+'</span>'}
+function bg(u){u=su(u);return u?' style="background-image:url(\''+u+'\')"':''}
+function pedit(c){return '<div class="pe" style="margin-top:16px"><div class="cvr"'+bg(c.cv)+'></div><div class="apr">'+av(c.av,c.n,72)+'</div><div class="ba" style="margin-top:10px"><label class="up">Photo de profil<input type="file" accept="image/jpeg,image/png,image/webp" data-up="avatar"></label><label class="up">Photo de couverture<input type="file" accept="image/jpeg,image/png,image/webp" data-up="cover"></label></div>'+(c.ds?'':'<p class="m" style="color:var(--bad);margin:12px 0 0"><b>Fiche incomplète :</b> décrivez clairement votre service pour rassurer vos clients.</p>')+'<form id="pf"><label for="pds">Décrivez clairement votre service</label><textarea id="pds" rows="4" required minlength="30" maxlength="600" placeholder="Ex. : Restaurant gabonais. Plats du jour, livraison à domicile et traiteur pour événements.">'+esc(c.ds||"")+'</textarea><button>Enregistrer la description</button></form></div>'}
+function uedit(){return '<div class="pe" style="margin-top:16px;display:flex;align-items:center;gap:14px">'+av(ME.av,"Moi",72)+'<div><label class="up">Changer ma photo<input type="file" accept="image/jpeg,image/png,image/webp" data-up="avatar"></label><div class="m" style="margin-top:6px">Visible uniquement dans votre espace.</div></div></div>'}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function avg(c){return c.r.length?c.r.reduce(function(a,x){return a+x[1]},0)/c.r.length:0}
 function stars(n){var k=Math.round(n);return "★★★★★".slice(0,k)+"☆☆☆☆☆".slice(0,5-k)}
@@ -233,11 +246,11 @@ function chips(){$("chips").innerHTML=["Tous"].concat(SECT).map(function(s){retu
 function list(){
 var q=$("q").value.trim().toLowerCase();
 var a=D.filter(function(c){return(cur==="Tous"||c.s===cur)&&(c.n+" "+c.v).toLowerCase().indexOf(q)>-1});
-$("list").innerHTML=a.length?a.map(function(c){var m=avg(c);return '<button class="row" data-id="'+c.id+'"><div class="sc">'+(m?m.toFixed(1):"–")+'<small>'+c.r.length+' avis</small></div><div><b>'+esc(c.n)+'</b><span class="m">'+esc(c.s)+' – '+esc(c.v)+'</span><div class="st">'+(m?stars(m):"")+'</div></div>'+badge(c)+'</button>'}).join(""):'<p class="m">Aucune entreprise trouvée. Inscrivez-la ci-dessous pour recevoir ses premiers avis.</p>'}
+$("list").innerHTML=a.length?a.map(function(c){var m=avg(c);return '<button class="row" data-id="'+c.id+'"><div class="sc">'+(m?m.toFixed(1):"–")+'<small>'+c.r.length+' avis</small></div><div><b style="display:flex;align-items:center;gap:8px">'+av(c.av,c.n,26)+'<span>'+esc(c.n)+'</span></b><span class="m">'+esc(c.s)+' – '+esc(c.v)+'</span>'+(c.ds?'<div class="m ds">'+esc(c.ds)+'</div>':'')+'<div class="st">'+(m?stars(m):"")+'</div></div>'+badge(c)+'</button>'}).join(""):'<p class="m">Aucune entreprise trouvée. Inscrivez-la ci-dessous pour recevoir ses premiers avis.</p>'}
 function open(id){
 var c=D.filter(function(x){return x.id===id})[0],m=avg(c);
-$("sh").innerHTML='<div style="display:flex;justify-content:space-between;gap:10px"><h2>'+esc(c.n)+'</h2><button class="o" id="x" aria-label="Fermer">Fermer</button></div><p class="m">'+esc(c.s)+' – '+esc(c.v)+' '+badge(c)+'</p><p><span class="st">'+(m?stars(m):"")+'</span> <b>'+(m?m.toFixed(1)+" sur 5":"Pas encore d’avis")+'</b></p>'
-+'<p class="m" style="margin:-6px 0 8px">Identifiant Fiable : <b>'+pid(c)+'</b></p><button class="rb" id="cp" style="margin:-4px 0 10px">Copier le lien de cette fiche</button>'+(c.ok?'':'<p class="m">Cette entreprise n’a pas encore vérifié son RCCM : prudence avant tout paiement d’avance.</p>')
+$("sh").innerHTML='<div style="position:relative"><div class="cvr"'+bg(c.cv)+'></div><button class="o" id="x" aria-label="Fermer" style="position:absolute;top:8px;right:8px;background:var(--bg)">Fermer</button></div><div class="apr">'+av(c.av,c.n,72)+'</div><h2 style="margin-top:8px">'+esc(c.n)+'</h2><p class="m">'+esc(c.s)+' – '+esc(c.v)+' '+badge(c)+'</p><p><span class="st">'+(m?stars(m):"")+'</span> <b>'+(m?m.toFixed(1)+" sur 5":"Pas encore d’avis")+'</b></p>'
++'<p class="m" style="margin:-6px 0 8px">Identifiant Fiable : <b>'+pid(c)+'</b></p><button class="rb" id="cp" style="margin:-4px 0 10px">Copier le lien de cette fiche</button>'+(c.ok?'':'<p class="m">Cette entreprise n’a pas encore vérifié son RCCM : prudence avant tout paiement d’avance.</p>')+(c.ds?'<h3 style="margin:16px 0 6px">Ce que fait l’entreprise</h3><p style="margin:0 0 10px;white-space:pre-line">'+esc(c.ds)+'</p>':'<p class="m">Cette entreprise n’a pas encore décrit son service.</p>')
 +c.r.map(function(x,i){return '<div class="rv"><b>'+esc(x[0])+'</b> <span class="st">'+stars(x[1])+'</span><br>'+esc(x[2])+(x[3]?'<div class="m" style="margin-top:6px;padding-left:10px;border-left:3px solid var(--g)"><b>Réponse de l’entreprise :</b> '+esc(x[3])+'</div>':'')+(x[5]?'<button class="rb" data-rp="'+i+'">'+(ME&&x[4]===ME.uid?'Une entreprise me met la pression':'Signaler cet avis')+'</button>':'')+'</div>'}).join("")
 +'<h3 style="margin:22px 0 10px">Donner votre avis</h3><form id="rf" data-id="'+id+'"><div><label for="a1">Votre prénom</label><input id="a1" required></div><div><label for="a3">Note</label><select id="a3"><option value="5">5 – Excellent</option><option value="4">4 – Bien</option><option value="3">3 – Moyen</option><option value="2">2 – Mauvais</option><option value="1">1 – À éviter</option></select></div><div><label for="a4">Votre expérience</label><textarea id="a4" rows="3" required minlength="10"></textarea></div><p class="m" style="margin:0">Connexion obligatoire : votre avis est lié à votre compte vérifié, seul votre prénom s’affiche. En publiant, vous confirmez décrire une expérience réelle et acceptez la <a href="#" data-info="charte">charte des avis</a> : les entreprises inscrites s’engagent à ne pas poursuivre ni menacer l’auteur d’un avis honnête.</p><button>Publier mon avis</button></form>';
 $("mo").classList.add("on");
@@ -280,12 +293,12 @@ charte:{t:"Notre charte des avis",l:[
 ["Une critique honnête est protégée","Un avis négatif, même sévère, reste publié s’il décrit une expérience réelle et respecte les règles. Une entreprise ne peut pas le retirer."],
 ["Les auteurs d’avis sont protégés","Seul votre prénom s’affiche et votre e-mail n’est jamais transmis aux entreprises. Toute entreprise inscrite s’engage à ne pas vous poursuivre, vous menacer ni vous faire pression pour un avis honnête. Si cela arrive, signalez-le sous votre avis."],
 ["Les entreprises sont protégées aussi","Chaque entreprise peut répondre publiquement à tout avis et signaler un avis faux, injurieux, écrit par un concurrent ou rémunéré. Notre équipe l’examine et le retire s’il enfreint la charte."],
-["Ce qui est interdit","Insultes, menaces, accusations sans preuve, informations privées, faux avis, avis d’un concurrent ou rémunéré, pression sur l’auteur d’un avis, comptes multiples."],
+["Ce qui est interdit","Insultes, menaces, accusations sans preuve, informations privées, faux avis, avis d’un concurrent ou rémunéré, pression sur l’auteur d’un avis, comptes multiples, photos choquantes, volées ou appartenant à un tiers."],
 ["Sanctions en cas d’abus","Selon la gravité : avertissement, retrait du contenu, suspension du compte, bannissement définitif, perte du sceau « Vérifiée » pour une entreprise. Les faits graves peuvent être transmis aux autorités."],
 ["Comment signaler","Ouvrez la fiche de l’entreprise puis touchez « Signaler cet avis ». Chaque signalement est examiné."]]},
 cgu:{t:"Conditions d’utilisation",l:[
 ["1. Rôle de Fiable","Fiable est une plateforme qui publie des avis de consommateurs sur des entreprises du Gabon. Les avis expriment l’opinion personnelle de leurs auteurs. Fiable n’en est pas l’auteur et ne garantit pas les entreprises."],
-["2. Comptes","L’accès se fait par un code envoyé par e-mail. Vous donnez des informations exactes, n’avez qu’un compte et êtes responsable de son usage. Une entreprise est inscrite par un représentant habilité à l’engager."],
+["2. Comptes","L’accès se fait par un code envoyé par e-mail. Vous donnez des informations exactes, n’avez qu’un compte et êtes responsable de son usage. Une entreprise est inscrite par un représentant habilité à l’engager ; elle décrit son service de façon claire et exacte, sans promesse trompeuse. Vos photos de profil et de couverture doivent vous appartenir et rester respectueuses."],
 ["3. Avis des particuliers","Vous ne publiez que des avis fondés sur une expérience réelle, sans insulte, menace ni information privée. Vous ne recevez aucune contrepartie pour votre avis et vous ne notez ni votre propre entreprise ni celle d’un concurrent."],
 ["4. Acceptation de la critique par les entreprises","En s’inscrivant, une entreprise accepte d’être évaluée publiquement. Un avis négatif ou sévère, exprimé de bonne foi et fondé sur une expérience réelle, relève de la liberté d’expression : l’entreprise s’engage à ne pas poursuivre Fiable ni son auteur à ce titre, et à ne pas le menacer, le harceler ni lui demander de le retirer."],
 ["5. Avis contestés","Si un avis est faux, diffamatoire, injurieux, révèle des données privées ou vient d’un concurrent, l’entreprise le signale à Fiable. Nous l’examinons dans un délai raisonnable et le retirons s’il enfreint la charte. Avant toute action en justice liée à un avis, l’entreprise utilise cette procédure. Cette règle ne prive personne des droits que la loi garantit en toutes circonstances."],
@@ -296,8 +309,8 @@ cgu:{t:"Conditions d’utilisation",l:[
 ["10. Droit applicable","Ces conditions sont régies par le droit gabonais. À défaut d’accord amiable, les tribunaux de Libreville sont compétents, sous réserve des règles impératives."],
 ["11. Évolution","Fiable peut modifier ces conditions. La date de version figure en haut de ce document : continuer à utiliser le service vaut acceptation."]]},
 confid:{t:"Confidentialité",l:[
-["Données collectées","Votre adresse e-mail, votre prénom (pour vos avis), le contenu de vos avis, un identifiant public Fiable (FIA-…) et, pour une entreprise, son nom, son secteur, sa ville et son numéro RCCM s’il est fourni."],
-["Ce qui est public","Votre prénom, votre note et votre texte, ainsi que la fiche de l’entreprise. Votre e-mail n’est jamais affiché ni transmis aux entreprises ou à des tiers."],
+["Données collectées","Votre adresse e-mail, votre prénom (pour vos avis), le contenu de vos avis, un identifiant public Fiable (FIA-…), votre photo de profil si vous en ajoutez une et, pour une entreprise, son nom, son secteur, sa ville, son numéro RCCM s’il est fourni, sa description et ses photos."],
+["Ce qui est public","Votre prénom, votre note et votre texte, ainsi que la fiche de l’entreprise, photos et description comprises. Votre e-mail n’est jamais affiché ni transmis aux entreprises ou à des tiers."],
 ["Pourquoi","Vous connecter, publier et modérer les avis, vérifier les entreprises, prévenir les abus et la fraude. Nous ne vendons pas vos données et nous n’affichons pas de publicité ciblée."],
 ["Conservation","Vos données sont gardées tant que votre compte existe, puis le temps nécessaire à nos obligations légales et à la prévention des abus."],
 ["Vos droits","Vous pouvez demander l’accès, la correction ou la suppression de vos données"+(CT?" en écrivant à "+CT:"")+". La suppression d’un compte efface ses données personnelles."],
@@ -315,7 +328,7 @@ var ME=null,AU={tab:"in",type:"ent",ch:"mail",step:1,n:"",p:"",s:SECT[0],v:"",ci
 function mc(){return D.filter(function(x){return x.id===ME.cid})[0]}
 function ACC(){var c=document.querySelector(".cta"),n=document.querySelector('.dn a[href="#inscrire"]'),z=$("inscrire");$("acc").textContent=ME?"Mon espace":"Se connecter";c.textContent=ME?"Mon espace":"Inscrire mon entreprise";c.setAttribute("href",ME?"#compte":"#inscrire");if(n)n.style.display=ME?"none":"";if(z)z.style.display=ME?"none":""}
 function myspace(first){var mine=[];D.forEach(function(c){c.r.forEach(function(x,i){if(x[4]===ME.uid)mine.push([c,i,x])})});
-var h='<h1 style="font-size:clamp(26px,6vw,36px);margin:22px 0 8px">Mon espace</h1><p class="m" style="margin:0">Compte particulier vérifié par e-mail ou WhatsApp.</p><div class="idc"><span class="m">Mon identifiant Fiable</span><b>'+ME.uid+'</b><span class="m">Il prouve que votre compte existe. Il ne montre ni votre nom ni vos coordonnées.</span></div><h3 style="margin:26px 0 4px">Mes avis ('+mine.length+')</h3>'+(mine.length?mine.map(function(t){var c=t[0],x=t[2];return '<div class="rv"><b>'+esc(c.n)+'</b> <span class="st">'+stars(x[1])+'</span><br>'+esc(x[2])+(x[3]?'<div class="m" style="margin-top:6px;padding-left:10px;border-left:3px solid var(--g)"><b>Réponse de l’entreprise :</b> '+esc(x[3])+'</div>':'')+'<div style="margin-top:8px"><button class="o" data-del="'+c.id+':'+t[1]+'" style="padding:5px 12px;font-size:13px">Supprimer mon avis</button></div></div>'}).join(""):'<p class="m">Vous n’avez pas encore publié d’avis. Trouvez une entreprise dans l’annuaire et partagez votre expérience.</p>')+'<h3 style="margin:26px 0 4px">Ce que vous pouvez faire</h3>'+[["Noter une entreprise et commenter",1],["Modifier ou supprimer vos propres avis",1],["Signaler un avis ou une entreprise suspecte",1],["Répondre aux avis et voir des statistiques",0]].map(function(t){return '<div class="lk"><span>'+t[0]+'</span>'+(t[1]?'<span class="tg" style="background:var(--g);color:var(--gt)">Oui</span>':'<span class="tg">Réservé aux entreprises</span>')+'</div>'}).join("");
+var h='<h1 style="font-size:clamp(26px,6vw,36px);margin:22px 0 8px">Mon espace</h1><p class="m" style="margin:0">Compte particulier vérifié par e-mail ou WhatsApp.</p>'+uedit()+'<div class="idc"><span class="m">Mon identifiant Fiable</span><b>'+ME.uid+'</b><span class="m">Il prouve que votre compte existe. Il ne montre ni votre nom ni vos coordonnées.</span></div><h3 style="margin:26px 0 4px">Mes avis ('+mine.length+')</h3>'+(mine.length?mine.map(function(t){var c=t[0],x=t[2];return '<div class="rv"><b>'+esc(c.n)+'</b> <span class="st">'+stars(x[1])+'</span><br>'+esc(x[2])+(x[3]?'<div class="m" style="margin-top:6px;padding-left:10px;border-left:3px solid var(--g)"><b>Réponse de l’entreprise :</b> '+esc(x[3])+'</div>':'')+'<div style="margin-top:8px"><button class="o" data-del="'+c.id+':'+t[1]+'" style="padding:5px 12px;font-size:13px">Supprimer mon avis</button></div></div>'}).join(""):'<p class="m">Vous n’avez pas encore publié d’avis. Trouvez une entreprise dans l’annuaire et partagez votre expérience.</p>')+'<h3 style="margin:26px 0 4px">Ce que vous pouvez faire</h3>'+[["Noter une entreprise et commenter",1],["Modifier ou supprimer vos propres avis",1],["Signaler un avis ou une entreprise suspecte",1],["Répondre aux avis et voir des statistiques",0]].map(function(t){return '<div class="lk"><span>'+t[0]+'</span>'+(t[1]?'<span class="tg" style="background:var(--g);color:var(--gt)">Oui</span>':'<span class="tg">Réservé aux entreprises</span>')+'</div>'}).join("");
 $("pc").innerHTML=h;$("pg").classList.add("on");document.body.style.overflow="hidden";if(first)$("pg").scrollTop=0}
 $("vf").onsubmit=function(e){e.preventDefault();var v=$("vi").value.trim().toUpperCase(),o="",c=D.filter(function(x){return pid(x)===v})[0];
 if(c)o='<b>Identifiant valide : entreprise</b><br>'+esc(c.n)+' – '+esc(c.v)+' '+badge(c)+'<br><span class="m">Cet identifiant correspond bien à une entreprise inscrite sur Fiable.</span>';
@@ -340,7 +353,7 @@ ME={t:s.type,cid:cid,uid:s.uid||(s.uid=mkid("U"))};s.step=1;$("mo").classList.re
 if(ME.t==="ent")dash(1);else myspace(1)}
 function dash(first){var c=mc(),pro=(c.pl||"Gratuit")!=="Gratuit",m=avg(c),n=c.r.length,un=c.r.filter(function(x){return!x[3]}).length,left=Math.max(0,3-(c.rp||0));
 var h='<h1 style="font-size:clamp(26px,6vw,36px);margin:22px 0 8px">'+esc(c.n)+'</h1><p class="m" style="margin:0">'+esc(c.s)+' – '+esc(c.v)+' '+badge(c)+' <span class="tg">'+(pro?"Offre Pro":"Offre Gratuit")+'</span></p>';
-h+='<div class="idc"><span class="m">Identifiant Fiable de l’entreprise</span><b>'+pid(c)+'</b><span class="m">Affichez-le sur votre site et vos documents : vos clients peuvent le vérifier sur Fiable.</span><button class="o" data-cp="'+pid(c)+'" style="padding:5px 12px;font-size:13px;justify-self:start">Copier</button></div>';
+h+=pedit(c);h+='<div class="idc"><span class="m">Identifiant Fiable de l’entreprise</span><b>'+pid(c)+'</b><span class="m">Affichez-le sur votre site et vos documents : vos clients peuvent le vérifier sur Fiable.</span><button class="o" data-cp="'+pid(c)+'" style="padding:5px 12px;font-size:13px;justify-self:start">Copier</button></div>';
 h+='<div class="kp"><div><b>'+(m?m.toFixed(1):"–")+'</b><span>Note moyenne</span></div><div><b>'+n+'</b><span>Avis reçus</span></div><div><b>'+un+'</b><span>Sans réponse</span></div></div><h3 style="margin:0 0 8px">Répartition des notes</h3>'+[5,4,3,2,1].map(function(k){var t=c.r.filter(function(x){return x[1]===k}).length;return '<div class="bar"><span>'+k+' ★</span><i><s style="width:'+(n?Math.round(t*100/n):0)+'%"></s></i><span>'+t+'</span></div>'}).join("");
 h+='<h3 style="margin:26px 0 4px">Avis des clients</h3><p class="m" style="margin:0 0 6px">'+(pro?"Réponses illimitées.":"Offre Gratuit : il vous reste "+left+" réponse"+(left>1?"s":"")+" ce mois-ci.")+'</p>';
 h+=n?c.r.map(function(x,i){return '<div class="rv"><b>'+esc(x[0])+'</b> <span class="st">'+stars(x[1])+'</span><br>'+esc(x[2])+(x[3]?'<div class="m" style="margin-top:6px;padding-left:10px;border-left:3px solid var(--g)"><b>Votre réponse :</b> '+esc(x[3])+'</div>':(pro||left>0?'<form class="rp" data-i="'+i+'"><textarea rows="2" placeholder="Répondre publiquement…" required minlength="3" aria-label="Votre réponse"></textarea><button style="justify-self:start;padding:6px 14px;font-size:13px">Publier la réponse</button></form>':'<div class="m" style="margin-top:6px">Limite atteinte ce mois-ci. Passez à Pro pour répondre sans limite.</div>'))+(x[5]?'<button class="rb" data-rp="'+i+'">Signaler cet avis</button>':'')+'</div>'}).join(""):'<p class="m">Aucun avis pour l’instant. Invitez vos premiers clients à en laisser un.</p>';
@@ -370,7 +383,7 @@ function lid(u){return IDM[u]||(IDM[u]=++IDN)}
 D.length=0;$("list").innerHTML='<p class="m">Chargement…</p>';
 
 async function loadData(){
-var r=await sb.from("companies").select("id,public_id,name,sector,city,verified,plan,owner_id,created_at,reviews(id,author_id,author_name,rating,body,status,created_at,review_replies(body,created_at))").order("created_at",{ascending:false});
+var CL="id,public_id,name,sector,city,verified,plan,owner_id,created_at,",RV="reviews(id,author_id,author_name,rating,body,status,created_at,review_replies(body,created_at))",r=await sb.from("companies").select(CL+"avatar_url,cover_url,description,"+RV).order("created_at",{ascending:false});if(r.error)r=await sb.from("companies").select(CL+RV).order("created_at",{ascending:false});
 if(r.error){toast("Chargement impossible : "+r.error.message);return}
 var m0=new Date();m0.setDate(1);m0.setHours(0,0,0,0);
 D.length=0;
@@ -379,15 +392,15 @@ var rv=(c.reviews||[]).filter(function(x){return x.status==="published"}).sort(f
 var rr=Array.isArray(x.review_replies)?x.review_replies[0]:x.review_replies;
 if(rr&&new Date(rr.created_at)>=m0)rp++;
 return [x.author_name,x.rating,x.body,rr?rr.body:"",(ME&&x.author_id===ME.aid)?ME.uid:x.author_id,x.id]});
-D.push({id:lid(c.id),uuid:c.id,n:c.name,s:c.sector,v:c.city,ok:c.verified?1:0,pid:c.public_id,pl:c.plan.charAt(0).toUpperCase()+c.plan.slice(1),owner:c.owner_id,r:rv,rp:rp})});
+D.push({av:c.avatar_url||"",cv:c.cover_url||"",ds:c.description||"",id:lid(c.id),uuid:c.id,n:c.name,s:c.sector,v:c.city,ok:c.verified?1:0,pid:c.public_id,pl:c.plan.charAt(0).toUpperCase()+c.plan.slice(1),owner:c.owner_id,r:rv,rp:rp})});
 if(ME){var oc=D.filter(function(x){return x.owner===ME.aid})[0];if(oc){ME.t="ent";ME.cid=oc.id}else{ME.t="par";ME.cid=0}}
 list()}
 
 async function loadMe(user){
 if(!user){ME=null;ACC();return}
-var r=await sb.from("profiles").select("public_id").eq("id",user.id).single();
+var r=await sb.from("profiles").select("public_id,avatar_url").eq("id",user.id).single();if(r.error)r=await sb.from("profiles").select("public_id").eq("id",user.id).single();
 if(!r.data){ME=null;ACC();toast("Profil introuvable. Réessayez.");return}
-ME={t:"par",uid:r.data.public_id,aid:user.id,cid:0};
+ME={t:"par",uid:r.data.public_id,aid:user.id,cid:0,av:r.data.avatar_url||""};
 await loadData();ACC()}
 
 function trOn(t){var e=$("tr");$("trt").textContent=t;e.classList.remove("out");e.classList.add("on")}
@@ -402,21 +415,21 @@ var wantCo=AU.tab==="up"&&AU.type==="ent";
 await loadMe(user);
 if(ME&&wantCo&&ME.t!=="ent"){
 var slug=AU.n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+Math.floor(1000+Math.random()*9000);
-var r=await sb.from("companies").insert({owner_id:user.id,name:AU.n,slug:slug,sector:AU.s,city:AU.v});
+var row={owner_id:user.id,name:AU.n,slug:slug,sector:AU.s,city:AU.v},r=await sb.from("companies").insert(Object.assign({description:AU.d||null},row));if(r.error&&/description/i.test(r.error.message))r=await sb.from("companies").insert(row);
 if(r.error)toast("Entreprise non créée : "+r.error.message);else await loadData()}
 AU.step=1;$("mo").classList.remove("on");ACC();
 if(ME&&ME.t==="ent")dash(1);else if(ME)myspace(1)}
 
 auth=function(){var s=AU,up=s.tab==="up",en=s.type==="ent";
-$("sh").innerHTML='<div style="display:flex;justify-content:space-between;gap:10px"><h2>'+(up?"Créer un compte":"Se connecter")+'</h2><button class="o" id="x4">Fermer</button></div><div class="seg" style="margin:14px 0">'+[["in","Connexion"],["up","Créer un compte"]].map(function(t){return '<button class="o" data-tab="'+t[0]+'" aria-pressed="'+(s.tab===t[0])+'">'+t[1]+'</button>'}).join("")+'</div><div class="seg" style="margin-bottom:14px">'+[["par","Particulier"],["ent","Entreprise"]].map(function(t){return '<button class="o" data-ty="'+t[0]+'" aria-pressed="'+(s.type===t[0])+'">'+t[1]+'</button>'}).join("")+'</div><form id="af">'+(s.step===1?(up&&en?'<div><label for="au1">Nom de l’entreprise</label><input id="au1" required value="'+esc(s.n)+'"></div><div><label for="au4">Secteur</label><select id="au4">'+SECT.map(function(x){return '<option'+(x===s.s?' selected':'')+'>'+x+'</option>'}).join("")+'</select></div><div><label for="au5">Ville</label><input id="au5" required value="'+esc(s.v)+'"></div>':'')+'<div><label for="au2">Votre adresse e-mail</label><input id="au2" type="email" required placeholder="nom@exemple.com" value="'+esc(s.p)+'"></div>'+(up?'<label class="ag"><input type="checkbox" id="au6" required'+(s.ok?' checked':'')+'><span>J’accepte les <a href="#" data-doc="cgu">conditions d’utilisation</a> et la <a href="#" data-doc="charte">charte des avis</a>'+(en?', dont l’engagement de ne pas poursuivre ni menacer l’auteur d’un avis honnête.':'.')+'</span></label>':'')+'<button>Recevoir mon code</button><p class="m" style="margin:0">Le code arrive par e-mail. L’envoi par WhatsApp sera disponible bientôt.</p>':'<p class="m" style="margin:0">Un code a été envoyé par e-mail à '+esc(s.p)+'. Pensez à regarder dans les courriers indésirables.</p><div><label for="au3">Code reçu par e-mail</label><input id="au3" inputmode="numeric" maxlength="10" minlength="4" required></div><button>'+(up?"Créer mon compte":"Me connecter")+'</button>')+'</form>';
+$("sh").innerHTML='<div style="display:flex;justify-content:space-between;gap:10px"><h2>'+(up?"Créer un compte":"Se connecter")+'</h2><button class="o" id="x4">Fermer</button></div><div class="seg" style="margin:14px 0">'+[["in","Connexion"],["up","Créer un compte"]].map(function(t){return '<button class="o" data-tab="'+t[0]+'" aria-pressed="'+(s.tab===t[0])+'">'+t[1]+'</button>'}).join("")+'</div><div class="seg" style="margin-bottom:14px">'+[["par","Particulier"],["ent","Entreprise"]].map(function(t){return '<button class="o" data-ty="'+t[0]+'" aria-pressed="'+(s.type===t[0])+'">'+t[1]+'</button>'}).join("")+'</div><form id="af">'+(s.step===1?(up&&en?'<div><label for="au1">Nom de l’entreprise</label><input id="au1" required value="'+esc(s.n)+'"></div><div><label for="au4">Secteur</label><select id="au4">'+SECT.map(function(x){return '<option'+(x===s.s?' selected':'')+'>'+x+'</option>'}).join("")+'</select></div><div><label for="au5">Ville</label><input id="au5" required value="'+esc(s.v)+'"></div><div><label for="au7">Décrivez clairement votre service</label><textarea id="au7" rows="3" required minlength="30" maxlength="600" placeholder="Que vendez-vous ou faites-vous, et pour qui ?">'+esc(s.d||"")+'</textarea></div>':'')+'<div><label for="au2">Votre adresse e-mail</label><input id="au2" type="email" required placeholder="nom@exemple.com" value="'+esc(s.p)+'"></div>'+(up?'<label class="ag"><input type="checkbox" id="au6" required'+(s.ok?' checked':'')+'><span>J’accepte les <a href="#" data-doc="cgu">conditions d’utilisation</a> et la <a href="#" data-doc="charte">charte des avis</a>'+(en?', dont l’engagement de ne pas poursuivre ni menacer l’auteur d’un avis honnête.':'.')+'</span></label>':'')+'<button>Recevoir mon code</button><p class="m" style="margin:0">Le code arrive par e-mail. L’envoi par WhatsApp sera disponible bientôt.</p>':'<p class="m" style="margin:0">Un code a été envoyé par e-mail à '+esc(s.p)+'. Pensez à regarder dans les courriers indésirables.</p><div><label for="au3">Code reçu par e-mail</label><input id="au3" inputmode="numeric" maxlength="10" minlength="4" required></div><button>'+(up?"Créer mon compte":"Me connecter")+'</button>')+'</form>';
 $("mo").classList.add("on");
 $("x4").onclick=function(){$("mo").classList.remove("on")};
-$("sh").querySelectorAll("[data-doc]").forEach(function(a){a.onclick=function(e){e.preventDefault();if($("au1")){AU.n=$("au1").value.trim();AU.s=$("au4").value;AU.v=$("au5").value.trim()}AU.p=$("au2").value.trim();AU.ok=$("au6").checked;info(a.dataset.doc,auth)}});
+$("sh").querySelectorAll("[data-doc]").forEach(function(a){a.onclick=function(e){e.preventDefault();if($("au1")){AU.n=$("au1").value.trim();AU.s=$("au4").value;AU.v=$("au5").value.trim();AU.d=$("au7").value.trim()}AU.p=$("au2").value.trim();AU.ok=$("au6").checked;info(a.dataset.doc,auth)}});
 $("sh").querySelectorAll("[data-tab]").forEach(function(b){b.onclick=function(){AU.tab=b.dataset.tab;AU.step=1;auth()}});
 $("sh").querySelectorAll("[data-ty]").forEach(function(b){b.onclick=function(){AU.type=b.dataset.ty;AU.step=1;auth()}});
 $("af").onsubmit=async function(e){e.preventDefault();e.stopPropagation();
 var btn=$("af").querySelector("button");btn.disabled=true;
-if(AU.step===1){AU.p=$("au2").value.trim();if(up&&en){AU.n=$("au1").value.trim();AU.s=$("au4").value;AU.v=$("au5").value.trim()}
+if(AU.step===1){AU.p=$("au2").value.trim();if(up&&en){AU.n=$("au1").value.trim();AU.s=$("au4").value;AU.v=$("au5").value.trim();AU.d=$("au7").value.trim()}
 var r=await sb.auth.signInWithOtp({email:AU.p,options:{shouldCreateUser:up,data:Object.assign({account_type:en?"entreprise":"particulier"},up?{terms_accepted_at:new Date().toISOString(),terms_version:"2026-12-11"}:{})}});
 if(r.error){btn.disabled=false;toast(/not allowed|signups/i.test(r.error.message)?"Aucun compte avec cet e-mail : choisissez « Créer un compte ».":"Envoi impossible : "+r.error.message);return}
 AU.step=2;auth();return}
@@ -430,7 +443,7 @@ var r=await sb.from("reviews").insert({company_id:c.uuid,author_id:ME.aid,author
 if(r.error){toast(r.error.code==="23505"?"Vous avez déjà donné votre avis sur cette entreprise.":r.error.code==="42501"?"Vous ne pouvez pas noter votre propre entreprise.":"Avis non publié : "+r.error.message);return}
 var u=c.uuid;await loadData();var n=D.filter(function(x){return x.uuid===u})[0];if(n)open(n.id);toast("Avis publié. Merci !")};
 
-$("pc").onsubmit=async function(e){e.preventDefault();var f=e.target,c=mc(),x=c.r[+f.dataset.i];
+$("pc").onsubmit=async function(e){e.preventDefault();var f=e.target;if(f.id==="pf"){saveDesc(f);return}var c=mc(),x=c.r[+f.dataset.i];
 var r=await sb.from("review_replies").insert({review_id:x[5],company_id:c.uuid,body:f.querySelector("textarea").value.trim()});
 if(r.error){toast(r.error.message.indexOf("Limite")>-1?"Limite de 3 réponses par mois atteinte (offre Gratuit).":"Réponse non publiée : "+r.error.message);return}
 await loadData();dash();toast("Réponse publiée.")};
@@ -447,7 +460,7 @@ var od=dash;dash=function(f){od(f);var b=$("pc").querySelector("[data-demo]");if
 
 $("reg").onsubmit=function(e){e.preventDefault();
 if(ME&&ME.t==="ent"){toast("Votre entreprise est déjà inscrite : ouvrez Mon espace.");return}
-AU.tab="up";AU.type="ent";AU.step=1;AU.n=$("rn").value.trim();AU.s=$("rs").value;AU.v=$("rc").value.trim();
+AU.tab="up";AU.type="ent";AU.step=1;AU.n=$("rn").value.trim();AU.s=$("rs").value;AU.v=$("rc").value.trim();AU.d=$("rd").value.trim();
 auth();toast("Créez votre compte entreprise pour finaliser l’inscription.")};
 
 $("vf").onsubmit=async function(e){e.preventDefault();var v=$("vi").value.trim().toUpperCase(),o;
@@ -466,6 +479,22 @@ $("cf").onclick=function(e){if(e.target===this)cfOff()};
 $("cy").onclick=function(){$("cf").classList.remove("on");trOn("À bientôt");setTimeout(function(){logout();trOff()},700)};
 document.addEventListener("keydown",function(e){if(!$("cf").classList.contains("on"))return;if(e.key==="Escape")cfOff();else if(e.key==="Tab"){var f=[$("cn"),$("cy")],i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+2)%2].focus()}});
 
+function prep(file,w,h){return new Promise(function(ok,ko){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){URL.revokeObjectURL(u);var cv=document.createElement("canvas");cv.width=w;cv.height=h;var x=cv.getContext("2d"),k=Math.max(w/im.width,h/im.height),dw=im.width*k,dh=im.height*k;x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(im,(w-dw)/2,(h-dh)/2,dw,dh);cv.toBlob(function(b){b?ok(b):ko()},"image/jpeg",.82)};im.onerror=function(){URL.revokeObjectURL(u);ko()};im.src=u})}
+$("pc").addEventListener("change",async function(e){var t=e.target;if(!t.dataset||!t.dataset.up||!ME)return;var f=t.files[0];t.value="";if(!f)return;
+if(!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size>12e6){toast("Choisissez une image JPG, PNG ou WebP de moins de 12 Mo.");return}
+var cover=t.dataset.up==="cover";toast("Envoi de la photo…");
+try{var b=await prep(f,cover?1200:320,cover?400:320),path=ME.aid+"/"+t.dataset.up+".jpg",up=await sb.storage.from("images").upload(path,b,{upsert:true,contentType:"image/jpeg",cacheControl:"3600"});
+if(up.error)throw up.error;
+var url=sb.storage.from("images").getPublicUrl(path).data.publicUrl+"?v="+Date.now(),
+r=ME.t==="ent"?await sb.rpc("set_company_profile",{p_avatar:cover?null:url,p_cover:cover?url:null,p_desc:null}):await sb.rpc("set_my_avatar",{p_url:url});
+if(r.error)throw r.error;
+if(ME.t!=="ent")ME.av=url;
+await loadData();if(ME.t==="ent")dash();else myspace();toast("Photo enregistrée.")}catch(err){toast("Photo non enregistrée : "+((err&&err.message)||"réessayez"))}});
+async function saveDesc(f){var d=$("pds").value.trim();if(d.length<30){toast("Décrivez votre service en au moins 30 caractères.");return}
+var b=f.querySelector("button");b.disabled=true;
+var r=await sb.rpc("set_company_profile",{p_avatar:null,p_cover:null,p_desc:d});
+if(r.error){b.disabled=false;toast("Description non enregistrée : "+r.error.message);return}
+await loadData();dash();toast("Description enregistrée.")}
 function rpt(c,i,ret){var x=c.r[i],own=ME&&x[4]===ME.uid,R=own?[["pression","Une entreprise me menace ou me demande de retirer mon avis"]]:[["insulte","Insultes ou menaces"],["donnees","Informations privées"],["faux","Avis faux ou accusation sans preuve"],["concurrent","Avis d’un concurrent ou rémunéré"],["autre","Autre motif"]];ret=ret||function(){open(c.id)};
 $("sh").innerHTML='<div style="display:flex;justify-content:space-between;gap:10px"><h2>Signaler</h2><button class="o" id="x5">Retour</button></div><p class="m">Avis de '+esc(x[0])+' : « '+esc(x[2].slice(0,120))+(x[2].length>120?"…":"")+' »</p><form id="rpf"><div><label for="rpr">Motif</label><select id="rpr">'+R.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>'}).join("")+'</select></div><div><label for="rpd">Précisions (facultatif)</label><textarea id="rpd" rows="3" maxlength="500"></textarea></div><p class="m" style="margin:0">'+(own?"Nous prenons très au sérieux toute pression exercée sur l’auteur d’un avis.":"Un avis négatif honnête n’est pas un motif de retrait. Un signalement abusif peut être sanctionné.")+'</p><button>Envoyer le signalement</button></form>';
 $("mo").classList.add("on");$("x5").onclick=ret;
