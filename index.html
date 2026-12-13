@@ -158,6 +158,38 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--mut);fon
 .up{position:relative;cursor:pointer;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14px;font-weight:600;display:inline-block}
 .up input{position:absolute;opacity:0;width:1px;height:1px;padding:0;border:0}
 .up:focus-within{outline:3px solid var(--y);outline-offset:2px}
+.fia{display:block;overflow:visible}
+.fb{transform-box:fill-box;transform-origin:50% 100%}
+.fia.fl .fb{animation:fl 4.2s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-6px) rotate(1.5deg)}}
+.eye{transform-box:fill-box;transform-origin:center;animation:bk 5.5s infinite}
+@keyframes bk{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.pu{transition:transform .12s ease-out}
+.fia .mo{display:none}
+.fia[data-m="ok"] .m-ok,.fia[data-m="oh"] .m-oh,.fia[data-m="wo"] .m-wo{display:inline}
+.ckm2{stroke-dasharray:46;animation:dr3 .6s .3s ease-out backwards}
+@keyframes dr3{from{stroke-dashoffset:46}}
+.fia[data-m="wo"] .ckm2{opacity:.25;animation:none}
+.fia.hop .fb{animation:hop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hop{35%{transform:translateY(-16px) scale(.94,1.08) rotate(-5deg)}70%{transform:scale(1.08,.92)}}
+.fia.hp{cursor:pointer}
+.seal2{width:200px;justify-self:center}
+.fres{display:flex;align-items:center;gap:14px}
+.cd{font:800 20px "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.04em;background:var(--sf);padding:2px 8px;border-radius:8px}
+.vb.ic{background:none;border:1.5px solid var(--y);color:var(--fg)}
+#sh .ckm path,#pc .ckm path{stroke-dasharray:16;animation:dr2 .5s .2s ease-out backwards}
+@keyframes dr2{from{stroke-dashoffset:16}}
+.sk{height:84px;border-radius:16px;margin:10px 0;background:linear-gradient(90deg,var(--sf) 25%,var(--line) 50%,var(--sf) 75%);background-size:200% 100%;animation:shm 1.4s linear infinite}
+@keyframes shm{to{background-position:-200% 0}}
+.stp{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+.sb{background:none;color:var(--line);border:0;padding:2px 3px;font-size:32px;line-height:1;border-radius:8px;transition:color .15s}
+.sb.on{color:#e0a800}
+.sb.pop{animation:pop .35s cubic-bezier(.3,1.7,.5,1) backwards}
+@keyframes pop{50%{transform:scale(1.35) rotate(-8deg)}}
+.np{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--y);color:var(--yt);font-size:11px;font-weight:800;margin-left:4px}
+.np2{display:inline-block;background:var(--y);color:var(--yt);border-radius:99px;padding:5px 14px;font-weight:700;font-size:14px;margin:14px 0 0;animation:up .35s ease-out}
+.thx{display:flex;align-items:center;gap:10px;background:var(--y);color:var(--yt);border-radius:14px;padding:8px 14px;margin-bottom:10px;animation:up .35s ease-out}
+.thx.out{opacity:0;transition:opacity .4s}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -170,14 +202,14 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--mut);fon
 <p>Fiable rassemble les avis des clients sur les entreprises du Gabon, pour repérer les arnaques avant qu’elles ne vous coûtent de l’argent.</p>
 <div class="sr"><input id="q" type="search" placeholder="Nom d’une entreprise ou d’une ville" aria-label="Rechercher une entreprise"></div>
 </div>
-<svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="86" fill="none" stroke="#0b6b3f" stroke-width="5"/><circle cx="100" cy="100" r="76" fill="#f2c230"/><path d="M62 102l26 26 52-56" fill="none" stroke="#2b2200" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="seal2" id="fh"></div>
 </div>
 
 <section id="annuaire" style="padding-top:0">
 <h2>Annuaire</h2>
 
 <div class="chips" id="chips"></div>
-<div id="list"></div>
+<div id="list"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
 </section>
 
 <section id="verifier"><h2>Vérifier un identifiant</h2><p class="m" style="margin:0 0 14px">Chaque entreprise et chaque membre de Fiable a un identifiant unique. Saisissez-le pour savoir s’il existe vraiment.</p><form id="vf" class="sr"><input id="vi" placeholder="Ex. FIA-E-248100" required aria-label="Identifiant Fiable"><button>Vérifier</button></form><div id="vr" style="margin-top:14px"></div></section>
@@ -229,6 +261,20 @@ function mkid(p){return "FIA-"+p+"-"+String(Math.floor(100000+Math.random()*8999
 function pid(c){return c.pid||(c.pid=mkid("E"))}
 D.forEach(function(c,i){c.pid="FIA-E-"+(248100+i*371)});
 function $(i){return document.getElementById(i)}
+function acct(){return '<div style="margin-top:32px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px"><button class="o" id="dl" style="font-size:13px;padding:7px 14px">Télécharger mes données</button><button class="o" id="dd" style="font-size:13px;padding:7px 14px">Supprimer mon compte</button></div>'}
+var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches,NEWN=0;
+function fia(s,m,x){return '<svg class="fia'+(x||"")+'" data-m="'+(m||"ok")+'" viewBox="0 0 120 140" width="'+s+'" height="'+Math.round(s*7/6)+'" role="img" aria-label="Fia, la mascotte de Fiable"><g class="fb"><path d="M60 8C78 18 96 21 108 21V70C108 102 86 126 60 136C34 126 12 102 12 70V21C24 21 42 18 60 8Z" fill="#0b6b3f"/><path d="M60 18C74 25 88 28 98 29V70C98 96 80 116 60 125C40 116 22 96 22 70V29C32 28 46 25 60 18Z" fill="#0f8a52"/><g class="eye"><ellipse cx="44" cy="58" rx="9" ry="11" fill="#fff"/><circle class="pu" cx="45" cy="60" r="4.6" fill="#10261a"/></g><g class="eye"><ellipse cx="76" cy="58" rx="9" ry="11" fill="#fff"/><circle class="pu" cx="77" cy="60" r="4.6" fill="#10261a"/></g><circle cx="33" cy="77" r="6" fill="#ffb4a8" opacity=".45"/><circle cx="87" cy="77" r="6" fill="#ffb4a8" opacity=".45"/><path class="mo m-ok" d="M47 80Q60 94 73 80" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><ellipse class="mo m-oh" cx="60" cy="86" rx="6" ry="7.5" fill="#10261a"/><path class="mo m-wo" d="M48 90Q60 79 72 90" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path class="ckm2" d="M47 106L56 115L75 95" fill="none" stroke="#f2c230" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></svg>'}
+function cu(root){if(RM)return;root.querySelectorAll("[data-cu]").forEach(function(e){var to=parseFloat(e.dataset.cu),t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/700);e.textContent=(to*(1-Math.pow(1-k,3))).toFixed(1);if(k<1)requestAnimationFrame(f)})(t0)})}
+function newCount(){if(!ME||ME.t!=="ent")return 0;var c=D.filter(function(x){return x.id===ME.cid})[0];if(!c)return 0;var s;try{s=localStorage.getItem("fiable_seen_"+ME.aid)}catch(e){}var b=new Date(s||c.cr||0);return c.r.filter(function(x){return x[6]&&new Date(x[6])>b}).length}
+function seen(){try{localStorage.setItem("fiable_seen_"+ME.aid,new Date().toISOString())}catch(e){}}
+function vbox(c){var h='<h3 style="margin:26px 0 8px">Vérification</h3>';
+if(c.ok)return h+'<p style="margin:0">'+badge(c)+' <span class="m">Votre numéro a été contrôlé.</span></p>';
+if(c.vs==="pending")h+='<p class="m" style="margin:0">Demande en cours : nous contrôlons votre RCCM ou NIF.</p>';
+else h+='<form id="rqf" class="sr"><input id="rqn" placeholder="Numéro RCCM ou NIF" required minlength="5" maxlength="40" aria-label="Numéro RCCM ou NIF"><button>Demander</button></form>'+(c.vs==="rejected"?'<p class="m" style="color:var(--bad);margin:8px 0 0">Votre dernière demande a été refusée. Vérifiez le numéro et réessayez.</p>':'');
+if(c.is==="confirmed")h+='<p style="margin:12px 0 0">'+badge(c)+'</p>';
+else if(c.is==="pending"||c.is==="rejected")h+='<div id="idp" class="m" style="margin-top:12px"></div>';
+else h+='<button class="o" data-idn style="margin-top:12px;font-size:14px">Ni RCCM ni NIF ? Confirmer mon identité</button>';
+return h}
 function su(u){return/^https:\/\/[^\s"'()<>\\]+$/.test(u||"")?u:""}
 function av(u,n,s){u=su(u);var z="width:"+s+"px;height:"+s+"px";return u?'<img class="av" src="'+u+'" alt="" loading="lazy" style="'+z+'">':'<span class="av" aria-hidden="true" style="'+z+';font-size:'+Math.round(s*.45)+'px">'+esc((n||"?").trim().charAt(0).toUpperCase())+'</span>'}
 function bg(u){u=su(u);return u?' style="background-image:url(\''+u+'\')"':''}
@@ -238,20 +284,20 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 function avg(c){return c.r.length?c.r.reduce(function(a,x){return a+x[1]},0)/c.r.length:0}
 function stars(n){var k=Math.round(n);return "★★★★★".slice(0,k)+"☆☆☆☆☆".slice(0,5-k)}
 function toast(m){var t=$("t");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display="none"},2600)}
-function badge(c){return c.ok?'<span class="vb">Vérifiée</span>':'<span class="vb nv">Non vérifiée</span>'}
+function badge(c){return c.ok?'<span class="vb"><svg class="ckm" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Vérifiée</span>':(c.is==="confirmed"?'<span class="vb ic">Identité confirmée</span>':'<span class="vb nv">Non vérifiée</span>')}
 function chips(){$("chips").innerHTML=["Tous"].concat(SECT).map(function(s){return '<button class="chip" aria-pressed="'+(s===cur)+'" data-s="'+esc(s)+'">'+esc(s)+'</button>'}).join("")}
 function list(){
 var q=$("q").value.trim().toLowerCase();
 var a=D.filter(function(c){return(cur==="Tous"||c.s===cur)&&(c.n+" "+c.v).toLowerCase().indexOf(q)>-1});
-$("list").innerHTML=a.length?a.map(function(c){var m=avg(c);return '<button class="row" data-id="'+c.id+'"><div class="sc">'+(m?m.toFixed(1):"–")+'<small>'+c.r.length+' avis</small></div><div><b style="display:flex;align-items:center;gap:8px">'+av(c.av,c.n,26)+'<span>'+esc(c.n)+'</span></b><span class="m">'+esc(c.s)+' – '+esc(c.v)+'</span>'+(c.ds?'<div class="m ds">'+esc(c.ds)+'</div>':'')+'<div class="st">'+(m?stars(m):"")+'</div></div>'+badge(c)+'</button>'}).join(""):'<p class="m">Aucune entreprise trouvée. Inscrivez-la ci-dessous pour recevoir ses premiers avis.</p>'}
+$("list").innerHTML=a.length?a.map(function(c){var m=avg(c);return '<button class="row" data-id="'+c.id+'"><div class="sc">'+(m?m.toFixed(1):"–")+'<small>'+c.r.length+' avis</small></div><div><b style="display:flex;align-items:center;gap:8px">'+av(c.av,c.n,26)+'<span>'+esc(c.n)+'</span></b><span class="m">'+esc(c.s)+' – '+esc(c.v)+'</span>'+(c.ds?'<div class="m ds">'+esc(c.ds)+'</div>':'')+'<div class="st">'+(m?stars(m):"")+'</div></div>'+badge(c)+'</button>'}).join(""):'<div class="fres">'+fia(64,"wo")+'<p class="m">Aucune entreprise trouvée. Inscrivez-la ci-dessous pour recevoir ses premiers avis.</p></div>'}
 function open(id){
 var c=D.filter(function(x){return x.id===id})[0],m=avg(c);
-$("sh").innerHTML='<div style="position:relative"><div class="cvr"'+bg(c.cv)+'></div><button class="o" id="x" aria-label="Fermer" style="position:absolute;top:8px;right:8px;background:var(--bg)">Fermer</button></div><div class="apr">'+av(c.av,c.n,72)+'</div><h2 style="margin-top:8px">'+esc(c.n)+'</h2><p class="m">'+esc(c.s)+' – '+esc(c.v)+' '+badge(c)+'</p><p><span class="st">'+(m?stars(m):"")+'</span> <b>'+(m?m.toFixed(1)+" sur 5":"Pas encore d’avis")+'</b></p>'
-+'<p class="m" style="margin:-6px 0 8px">Identifiant Fiable : <b>'+pid(c)+'</b></p><button class="rb" id="cp" style="margin:-4px 0 10px">Copier le lien de cette fiche</button>'+(c.ok?'':'<p class="m">Cette entreprise n’a pas encore vérifié son RCCM : prudence avant tout paiement d’avance.</p>')+(c.ds?'<h3 style="margin:16px 0 6px">Ce que fait l’entreprise</h3><p style="margin:0 0 10px;white-space:pre-line">'+esc(c.ds)+'</p>':'<p class="m">Cette entreprise n’a pas encore décrit son service.</p>')
+$("sh").innerHTML='<div style="position:relative"><div class="cvr"'+bg(c.cv)+'></div><button class="o" id="x" aria-label="Fermer" style="position:absolute;top:8px;right:8px;background:var(--bg)">Fermer</button></div><div class="apr">'+av(c.av,c.n,72)+'</div><h2 style="margin-top:8px">'+esc(c.n)+'</h2><p class="m">'+esc(c.s)+' – '+esc(c.v)+' '+badge(c)+'</p><p><span class="st">'+(m?stars(m):"")+'</span> <b>'+(m?'<span data-cu="'+m.toFixed(1)+'">'+m.toFixed(1)+'</span> sur 5':"Pas encore d’avis")+'</b></p>'
++'<p class="m" style="margin:-6px 0 8px">Identifiant Fiable : <b>'+pid(c)+'</b></p><button class="rb" id="cp" style="margin:-4px 0 10px">Copier le lien de cette fiche</button>'+(c.ok?'':c.is==="confirmed"?'<p class="m">Activité réelle confirmée par Fiable. Son RCCM ou NIF n’est pas vérifié.</p>':'<p class="m">Cette entreprise n’a pas encore vérifié son RCCM : prudence avant tout paiement d’avance.</p>')+(c.ds?'<h3 style="margin:16px 0 6px">Ce que fait l’entreprise</h3><p style="margin:0 0 10px;white-space:pre-line">'+esc(c.ds)+'</p>':'<p class="m">Cette entreprise n’a pas encore décrit son service.</p>')
 +c.r.map(function(x,i){return '<div class="rv"><b>'+esc(x[0])+'</b> <span class="st">'+stars(x[1])+'</span><br>'+esc(x[2])+(x[3]?'<div class="m" style="margin-top:6px;padding-left:10px;border-left:3px solid var(--g)"><b>Réponse de l’entreprise :</b> '+esc(x[3])+'</div>':'')+(x[5]?'<button class="rb" data-rp="'+i+'">'+(ME&&x[4]===ME.uid?'Une entreprise me met la pression':'Signaler cet avis')+'</button>':'')+'</div>'}).join("")
-+'<h3 style="margin:22px 0 10px">Donner votre avis</h3><form id="rf" data-id="'+id+'"><div><label for="a1">Votre prénom</label><input id="a1" required></div><div><label for="a3">Note</label><select id="a3"><option value="5">5 – Excellent</option><option value="4">4 – Bien</option><option value="3">3 – Moyen</option><option value="2">2 – Mauvais</option><option value="1">1 – À éviter</option></select></div><div><label for="a4">Votre expérience</label><textarea id="a4" rows="3" required minlength="10"></textarea></div><p class="m" style="margin:0">Connexion obligatoire : votre avis est lié à votre compte vérifié, seul votre prénom s’affiche. En publiant, vous acceptez la <a href="docs.html#charte" target="_blank" rel="noopener">charte des avis</a>.</p><button>Publier mon avis</button></form>';
++'<h3 style="margin:22px 0 10px">Donner votre avis</h3><form id="rf" data-id="'+id+'"><div><label for="a1">Votre prénom</label><input id="a1" required></div><div><label id="a3l">Note</label><input type="hidden" id="a3" value="5"><div class="stp" role="radiogroup" aria-labelledby="a3l">'+[1,2,3,4,5].map(function(v){return '<button type="button" role="radio" class="sb on" data-v="'+v+'" aria-checked="'+(v===5)+'" aria-label="'+v+' sur 5">★</button>'}).join("")+' <span class="m" id="stl">5 – Excellent</span></div></div><div><label for="a4">Votre expérience</label><textarea id="a4" rows="3" required minlength="10"></textarea></div><p class="m" style="margin:0">Connexion obligatoire : votre avis est lié à votre compte vérifié, seul votre prénom s’affiche. En publiant, vous acceptez la <a href="docs.html#charte" target="_blank" rel="noopener">charte des avis</a>.</p><button>Publier mon avis</button></form>';
 $("mo").classList.add("on");
-try{history.replaceState(null,"","#fiche-"+pid(c))}catch(_){}
+try{history.replaceState(null,"","#fiche-"+pid(c))}catch(_){}cu($("sh"));
 $("x").onclick=function(){$("mo").classList.remove("on");try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}}}
 $("list").onclick=function(e){var b=e.target.closest(".row");if(b)open(+b.dataset.id)};
 $("chips").onclick=function(e){var b=e.target.closest(".chip");if(b){cur=b.dataset.s;chips();list()}};
@@ -283,10 +329,10 @@ dr.querySelectorAll(".dn a").forEach(function(a){a.addEventListener("click",func
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(dr.classList.contains("on"))dopen(false);$("mo").classList.remove("on")}});
 var ME=null,AU={tab:"in",type:"ent",ch:"mail",step:1,n:"",p:"",s:SECT[0],v:"",cid:0};
 function mc(){return D.filter(function(x){return x.id===ME.cid})[0]}
-function ACC(){var c=document.querySelector(".cta"),n=document.querySelector('.dn a[href="#inscrire"]'),z=$("inscrire");$("acc").textContent=ME?"Mon espace":"Se connecter";c.textContent=ME?"Mon espace":"Inscrire mon entreprise";c.setAttribute("href",ME?"#compte":"#inscrire");if(n)n.style.display=ME?"none":"";if(z)z.style.display=ME?"none":""}
+function ACC(){var c=document.querySelector(".cta"),n=document.querySelector('.dn a[href="#inscrire"]'),z=$("inscrire");var k=newCount(),pl=k?' <span class="np" aria-label="'+k+' nouveaux avis">'+k+'</span>':'';$("acc").innerHTML=ME?"Mon espace"+pl:"Se connecter";c.innerHTML=ME?"Mon espace"+pl:"Inscrire mon entreprise";c.setAttribute("href",ME?"#compte":"#inscrire");if(n)n.style.display=ME?"none":"";if(z)z.style.display=ME?"none":""}
 function myspace(first){var mine=[];D.forEach(function(c){c.r.forEach(function(x,i){if(x[4]===ME.uid)mine.push([c,i,x])})});
 var h='<h1 style="font-size:clamp(26px,6vw,36px);margin:22px 0 8px">Mon espace</h1><p class="m" style="margin:0">Compte particulier vérifié par e-mail ou WhatsApp.</p>'+uedit()+'<div class="idc"><span class="m">Mon identifiant Fiable</span><b>'+ME.uid+'</b><span class="m">Il prouve que votre compte existe. Il ne montre ni votre nom ni vos coordonnées.</span></div><h3 style="margin:26px 0 4px">Mes avis ('+mine.length+')</h3>'+(mine.length?mine.map(function(t){var c=t[0],x=t[2];return '<div class="rv"><b>'+esc(c.n)+'</b> <span class="st">'+stars(x[1])+'</span><br>'+esc(x[2])+(x[3]?'<div class="m" style="margin-top:6px;padding-left:10px;border-left:3px solid var(--g)"><b>Réponse de l’entreprise :</b> '+esc(x[3])+'</div>':'')+'<div style="margin-top:8px"><button class="o" data-del="'+c.id+':'+t[1]+'" style="padding:5px 12px;font-size:13px">Supprimer mon avis</button></div></div>'}).join(""):'<p class="m">Vous n’avez pas encore publié d’avis. Trouvez une entreprise dans l’annuaire et partagez votre expérience.</p>')+'<h3 style="margin:26px 0 4px">Ce que vous pouvez faire</h3>'+[["Noter une entreprise et commenter",1],["Modifier ou supprimer vos propres avis",1],["Signaler un avis ou une entreprise suspecte",1],["Répondre aux avis et voir des statistiques",0]].map(function(t){return '<div class="lk"><span>'+t[0]+'</span>'+(t[1]?'<span class="tg" style="background:var(--g);color:var(--gt)">Oui</span>':'<span class="tg">Réservé aux entreprises</span>')+'</div>'}).join("");
-$("pc").innerHTML=h;$("pg").classList.add("on");document.body.style.overflow="hidden";if(first)$("pg").scrollTop=0}
+$("pc").innerHTML=h+acct();$("pg").classList.add("on");document.body.style.overflow="hidden";if(first)$("pg").scrollTop=0}
 $("vf").onsubmit=function(e){e.preventDefault();var v=$("vi").value.trim().toUpperCase(),o="",c=D.filter(function(x){return pid(x)===v})[0];
 if(c)o='<b>Identifiant valide : entreprise</b><br>'+esc(c.n)+' – '+esc(c.v)+' '+badge(c)+'<br><span class="m">Cet identifiant correspond bien à une entreprise inscrite sur Fiable.</span>';
 else if(UD[v]||(ME&&ME.uid===v))o='<b>Identifiant valide : membre</b><br><span class="m">Compte particulier vérifié par e-mail ou WhatsApp, membre depuis '+(UD[v]||"aujourd’hui")+'. Aucune information personnelle n’est affichée.</span>';
@@ -314,11 +360,11 @@ h+=pedit(c);h+='<div class="idc"><span class="m">Identifiant Fiable de l’entre
 h+='<div class="kp"><div><b>'+(m?m.toFixed(1):"–")+'</b><span>Note moyenne</span></div><div><b>'+n+'</b><span>Avis reçus</span></div><div><b>'+un+'</b><span>Sans réponse</span></div></div><h3 style="margin:0 0 8px">Répartition des notes</h3>'+[5,4,3,2,1].map(function(k){var t=c.r.filter(function(x){return x[1]===k}).length;return '<div class="bar"><span>'+k+' ★</span><i><s style="width:'+(n?Math.round(t*100/n):0)+'%"></s></i><span>'+t+'</span></div>'}).join("");
 h+='<h3 style="margin:26px 0 4px">Avis des clients</h3><p class="m" style="margin:0 0 6px">'+(pro?"Réponses illimitées.":"Offre Gratuit : il vous reste "+left+" réponse"+(left>1?"s":"")+" ce mois-ci.")+'</p>';
 h+=n?c.r.map(function(x,i){return '<div class="rv"><b>'+esc(x[0])+'</b> <span class="st">'+stars(x[1])+'</span><br>'+esc(x[2])+(x[3]?'<div class="m" style="margin-top:6px;padding-left:10px;border-left:3px solid var(--g)"><b>Votre réponse :</b> '+esc(x[3])+'</div>':(pro||left>0?'<form class="rp" data-i="'+i+'"><textarea rows="2" placeholder="Répondre publiquement…" required minlength="3" aria-label="Votre réponse"></textarea><button style="justify-self:start;padding:6px 14px;font-size:13px">Publier la réponse</button></form>':'<div class="m" style="margin-top:6px">Limite atteinte ce mois-ci. Passez à Pro pour répondre sans limite.</div>'))+(x[5]?'<button class="rb" data-rp="'+i+'">Signaler cet avis</button>':'')+'</div>'}).join(""):'<p class="m">Aucun avis pour l’instant. Invitez vos premiers clients à en laisser un.</p>';
-var T=[["Sceau « Vérifiée »","V",c.ok],["Alertes WhatsApp à chaque avis","Pro",pro],["Invitations d’avis envoyées à vos clients","Pro",pro],["Statistiques détaillées","Pro",pro]];
-h+='<h3 style="margin:26px 0 4px">Vos outils</h3>'+T.map(function(t){return '<div class="lk"><span>'+t[0]+'</span>'+(t[2]?'<span class="tg" style="background:var(--g);color:var(--gt)">Actif</span>':(t[1]==="Pro"?'<span class="tg">Pro</span>':'<button class="o" data-ver style="padding:5px 12px;font-size:13px">Demander</button>'))+'</div>'}).join("");
+var T=[["Alertes WhatsApp à chaque avis","Pro",pro],["Invitations d’avis envoyées à vos clients","Pro",pro],["Statistiques détaillées","Pro",pro]];
+h+=vbox(c);h+='<h3 style="margin:26px 0 4px">Vos outils</h3>'+T.map(function(t){return '<div class="lk"><span>'+t[0]+'</span>'+(t[2]?'<span class="tg" style="background:var(--g);color:var(--gt)">Actif</span>':(t[1]==="Pro"?'<span class="tg">Pro</span>':'<button class="o" data-ver style="padding:5px 12px;font-size:13px">Demander</button>'))+'</div>'}).join("");
 if(pro){var lk="/avis/"+c.n.toLowerCase().replace(/[^a-z0-9]+/g,"-");h+='<div class="lk"><span class="m">Lien d’invitation : '+esc(lk)+'</span><button class="o" data-cp="'+esc(lk)+'" style="padding:5px 12px;font-size:13px">Copier</button></div>'}
 h+='<div style="margin-top:22px;display:flex;gap:8px;flex-wrap:wrap">'+(pro?'':'<button data-up>Passer à Pro</button>')+'<button class="o" data-demo>'+(pro?"Revenir à l’offre Gratuit (démo)":"Essayer Pro en démo")+'</button></div>';
-$("pc").innerHTML=h;$("pg").classList.add("on");document.body.style.overflow="hidden";if(first)$("pg").scrollTop=0}
+$("pc").innerHTML=h+acct();$("pg").classList.add("on");document.body.style.overflow="hidden";if(first)$("pg").scrollTop=0}
 $("pc").onclick=function(e){var t=e.target.closest("button");if(!t||!ME)return;var c=mc();
 if(t.hasAttribute("data-up"))more("Pro");
 else if(t.hasAttribute("data-demo")){c.pl=c.pl==="Pro"?"Gratuit":"Pro";dash()}
@@ -340,7 +386,7 @@ function lid(u){return IDM[u]||(IDM[u]=++IDN)}
 D.length=0;$("list").innerHTML='<p class="m">Chargement…</p>';
 
 async function loadData(){
-var CL="id,public_id,name,sector,city,verified,plan,owner_id,created_at,",RV="reviews(id,author_id,author_name,rating,body,status,created_at,review_replies(body,created_at))",r=await sb.from("companies").select(CL+"avatar_url,cover_url,description,"+RV).order("created_at",{ascending:false});if(r.error)r=await sb.from("companies").select(CL+RV).order("created_at",{ascending:false});
+var CL="id,public_id,name,sector,city,verified,plan,owner_id,created_at,",RV="reviews(id,author_id,author_name,rating,body,status,created_at,review_replies(body,created_at))",r=await sb.from("companies").select(CL+"verification_status,identity_status,avatar_url,cover_url,description,"+RV).order("created_at",{ascending:false});if(r.error)r=await sb.from("companies").select(CL+RV).order("created_at",{ascending:false});
 if(r.error){toast("Chargement impossible : "+r.error.message);return}
 var m0=new Date();m0.setDate(1);m0.setHours(0,0,0,0);
 D.length=0;
@@ -348,8 +394,8 @@ r.data.forEach(function(c){var rp=0;
 var rv=(c.reviews||[]).filter(function(x){return x.status==="published"}).sort(function(a,b){return a.created_at<b.created_at?1:-1}).map(function(x){
 var rr=Array.isArray(x.review_replies)?x.review_replies[0]:x.review_replies;
 if(rr&&new Date(rr.created_at)>=m0)rp++;
-return [x.author_name,x.rating,x.body,rr?rr.body:"",(ME&&x.author_id===ME.aid)?ME.uid:x.author_id,x.id]});
-D.push({av:c.avatar_url||"",cv:c.cover_url||"",ds:c.description||"",id:lid(c.id),uuid:c.id,n:c.name,s:c.sector,v:c.city,ok:c.verified?1:0,pid:c.public_id,pl:c.plan.charAt(0).toUpperCase()+c.plan.slice(1),owner:c.owner_id,r:rv,rp:rp})});
+return [x.author_name,x.rating,x.body,rr?rr.body:"",(ME&&x.author_id===ME.aid)?ME.uid:x.author_id,x.id,x.created_at]});
+D.push({cr:c.created_at,vs:c.verification_status||"none",is:c.identity_status||"none",av:c.avatar_url||"",cv:c.cover_url||"",ds:c.description||"",id:lid(c.id),uuid:c.id,n:c.name,s:c.sector,v:c.city,ok:c.verified?1:0,pid:c.public_id,pl:c.plan.charAt(0).toUpperCase()+c.plan.slice(1),owner:c.owner_id,r:rv,rp:rp})});
 if(ME){var oc=D.filter(function(x){return x.owner===ME.aid})[0];if(oc){ME.t="ent";ME.cid=oc.id}else{ME.t="par";ME.cid=0}}
 list()}
 
@@ -397,9 +443,9 @@ $("sh").onsubmit=async function(e){e.preventDefault();var f=e.target,c=D.filter(
 if(!ME){AU.step=1;AU.tab="in";AU.type="par";auth();toast("Connectez-vous pour publier un avis.");return}
 var r=await sb.from("reviews").insert({company_id:c.uuid,author_id:ME.aid,author_name:$("a1").value.trim(),rating:+$("a3").value,body:$("a4").value.trim()});
 if(r.error){toast(r.error.code==="23505"?"Vous avez déjà donné votre avis sur cette entreprise.":r.error.code==="42501"?"Vous ne pouvez pas noter votre propre entreprise.":"Avis non publié : "+r.error.message);return}
-var u=c.uuid;await loadData();var n=D.filter(function(x){return x.uuid===u})[0];if(n)open(n.id);toast("Avis publié. Merci !")};
+var u=c.uuid;await loadData();var n=D.filter(function(x){return x.uuid===u})[0];if(n){open(n.id);thanks()}toast("Avis publié. Merci !")};
 
-$("pc").onsubmit=async function(e){e.preventDefault();var f=e.target;if(f.id==="pf"){saveDesc(f);return}var c=mc(),x=c.r[+f.dataset.i];
+$("pc").onsubmit=async function(e){e.preventDefault();var f=e.target;if(f.id==="pf"){saveDesc(f);return}if(f.id==="rqf"){reqVer(f);return}var c=mc(),x=c.r[+f.dataset.i];
 var r=await sb.from("review_replies").insert({review_id:x[5],company_id:c.uuid,body:f.querySelector("textarea").value.trim()});
 if(r.error){toast(r.error.message.indexOf("Limite")>-1?"Limite de 3 réponses par mois atteinte (offre Gratuit).":"Réponse non publiée : "+r.error.message);return}
 await loadData();dash();toast("Réponse publiée.")};
@@ -412,20 +458,23 @@ if(t&&t.hasAttribute("data-rp")){rpt(mc(),+t.dataset.rp,function(){$("mo").class
 if(t&&t.hasAttribute("data-ver")){toast("La vérification du RCCM sera activée prochainement.");return}
 return oc0.call(this,e)};
 
-var od=dash;dash=function(f){od(f);var b=$("pc").querySelector("[data-demo]");if(b)b.remove()};
+var od=dash;dash=function(f){var n=f?newCount():0;od(f);var b=$("pc").querySelector("[data-demo]");if(b)b.remove();var c=mc();if(c&&(c.is==="pending"||c.is==="rejected"))idFill();
+if(f){NEWN=n;seen();ACC()}
+if(NEWN)$("pc").insertAdjacentHTML("afterbegin",'<p class="np2">'+NEWN+' nouveau'+(NEWN>1?'x avis':' avis')+' depuis votre dernière visite</p>')};
 
 $("reg").onsubmit=function(e){e.preventDefault();
 if(ME&&ME.t==="ent"){toast("Votre entreprise est déjà inscrite : ouvrez Mon espace.");return}
 AU.tab="up";AU.type="ent";AU.step=1;AU.n=$("rn").value.trim();AU.s=$("rs").value;AU.v=$("rc").value.trim();AU.d=$("rd").value.trim();
 auth();toast("Créez votre compte entreprise pour finaliser l’inscription.")};
 
-$("vf").onsubmit=async function(e){e.preventDefault();var v=$("vi").value.trim().toUpperCase(),o;
-var r=await sb.rpc("verify_public_id",{p_id:v}),d=r.data;
+$("vf").onsubmit=async function(e){e.preventDefault();var v=$("vi").value.trim().toUpperCase(),o,t0=Date.now();
+$("vr").innerHTML='<div class="rv fres" style="border:1px solid var(--line);border-radius:14px;padding:14px">'+fia(48,"oh")+'<span class="m">Vérification…</span></div>';
+var r=await sb.rpc("verify_public_id",{p_id:v}),d=r.data;await new Promise(function(z){setTimeout(z,Math.max(0,600-(Date.now()-t0)))});
 if(r.error)o='<b>Vérification impossible</b><br><span class="m">Réessayez dans un instant.</span>';
-else if(d&&d.found&&d.kind==="entreprise")o='<b>Identifiant valide : entreprise</b><br>'+esc(d.name)+' – '+esc(d.city)+' '+(d.verified?'<span class="vb">Vérifiée</span>':'<span class="vb nv">Non vérifiée</span>')+(d.status==="suspended"?'<br><b style="color:var(--bad)">Compte suspendu</b>':'')+'<br><span class="m">Inscrite sur Fiable depuis '+esc(d.since)+'.</span>';
+else if(d&&d.found&&d.kind==="entreprise")o='<b>Identifiant valide : entreprise</b><br>'+esc(d.name)+' – '+esc(d.city)+' '+(d.verified?'<span class="vb">Vérifiée</span>':d.identity?'<span class="vb ic">Identité confirmée</span>':'<span class="vb nv">Non vérifiée</span>')+(d.status==="suspended"?'<br><b style="color:var(--bad)">Compte suspendu</b>':'')+'<br><span class="m">Inscrite sur Fiable depuis '+esc(d.since)+'.</span>';
 else if(d&&d.found)o='<b>Identifiant valide : membre</b><br><span class="m">Compte particulier vérifié, membre depuis '+esc(d.since)+(d.status==="suspended"?". Compte suspendu.":".")+' Aucune information personnelle n’est affichée.</span>';
 else o='<b style="color:var(--bad)">Identifiant introuvable</b><br><span class="m">Aucun compte Fiable ne porte ce numéro. Prudence : ce n’est peut-être ni une entreprise ni un membre de Fiable.</span>';
-$("vr").innerHTML='<div class="rv" style="border:1px solid var(--line);border-radius:14px;padding:14px">'+o+'</div>'};
+var mo=r.error?"oh":(d&&d.found?"ok":"wo");$("vr").innerHTML='<div class="rv fres" style="border:1px solid var(--line);border-radius:14px;padding:14px">'+fia(56,mo,mo==="ok"?" hop":"")+'<div>'+o+'</div></div>'};
 
 var ol=logout;logout=function(){sb.auth.signOut();ol();loadData()};
 function cfOff(){$("cf").classList.remove("on");$("po").focus()}
@@ -451,6 +500,40 @@ var b=f.querySelector("button");b.disabled=true;
 var r=await sb.rpc("set_company_profile",{p_avatar:null,p_cover:null,p_desc:d});
 if(r.error){b.disabled=false;toast("Description non enregistrée : "+r.error.message);return}
 await loadData();dash();toast("Description enregistrée.")}
+$("pc").addEventListener("click",async function(e){var t=e.target.closest("button");if(!t||!ME)return;
+if(t.id==="dl"){t.disabled=true;var r=await sb.rpc("export_my_data");t.disabled=false;if(r.error||!r.data){toast("Téléchargement impossible : "+((r.error&&r.error.message)||"réessayez"));return}
+var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(r.data,null,2)],{type:"application/json"}));a.download="mes-donnees-fiable.json";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);toast("Vos données sont téléchargées.");return}
+if(t.id==="dd")delAsk();if(t.hasAttribute("data-idn"))idAsk()});
+function delAsk(){$("sh").innerHTML='<div style="display:flex;justify-content:space-between;gap:10px"><h2>Supprimer mon compte</h2><button class="o" id="x6">Annuler</button></div><p style="margin:10px 0">Cette action est définitive : '+(ME.t==="ent"?'votre compte, votre fiche et tous ses avis seront supprimés.':'votre compte et vos avis seront supprimés.')+' Pensez à télécharger vos données avant.</p><form id="df"><div><label for="dc">Tapez SUPPRIMER pour confirmer</label><input id="dc" autocomplete="off"></div><button id="dy" disabled style="background:var(--bad);color:var(--gt)">Supprimer définitivement</button></form>';
+$("mo").classList.add("on");$("x6").onclick=function(){$("mo").classList.remove("on")};
+$("dc").oninput=function(){$("dy").disabled=this.value.trim().toUpperCase()!=="SUPPRIMER"};
+$("df").onsubmit=async function(e){e.preventDefault();e.stopPropagation();var b=$("dy");b.disabled=true;
+try{await sb.storage.from("images").remove([ME.aid+"/avatar.jpg",ME.aid+"/cover.jpg"])}catch(_){}
+var r=await sb.rpc("delete_my_account");
+if(r.error){b.disabled=false;toast(r.error.message);return}
+try{await sb.auth.signOut()}catch(_){}
+$("mo").classList.remove("on");logout();toast("Votre compte a été supprimé.")}}
+async function reqVer(f){var n=$("rqn").value.trim(),c=mc(),b=f.querySelector("button");if(n.length<5){toast("Saisissez votre numéro RCCM ou NIF.");return}b.disabled=true;
+var r=await sb.rpc("request_verification",{p_company:c.uuid,p_rccm:n});
+if(r.error){b.disabled=false;toast(r.error.message);return}
+toast("Demande envoyée. Nous contrôlons votre numéro.");await loadData();dash()}
+async function idFill(){var r=await sb.rpc("my_identity"),d=r.data,e=$("idp");if(!e||!d)return;
+if(d.status==="pending")e.innerHTML='Demande envoyée. Publiez ce code sur votre page (bio ou publication) : <b class="cd">'+esc(d.code)+'</b><br>Nous vous écrirons ensuite sur WhatsApp.';
+else if(d.status==="rejected")e.innerHTML='Votre demande d’identité a été refusée'+(d.admin_note?' : '+esc(d.admin_note):'.')+'<br><button class="o" data-idn style="margin-top:8px;font-size:14px">Refaire une demande</button>'}
+function idAsk(){$("sh").innerHTML='<div style="display:flex;justify-content:space-between;gap:10px"><h2>Confirmer mon identité</h2><button class="o" id="x7">Annuler</button></div><p class="m" style="margin:8px 0 12px">Pour les activités sans RCCM ni NIF : nous vérifions que votre activité existe vraiment.</p><form id="idf"><div><label for="iw">Numéro WhatsApp</label><input id="iw" type="tel" required placeholder="+241 …" autocomplete="tel"></div><div><label for="ip">Lien de votre page (Facebook, Instagram, TikTok…)</label><input id="ip" type="url" required placeholder="https://…"></div><div><label for="ie">Autre preuve (facultatif)</label><textarea id="ie" rows="2" maxlength="300" placeholder="Lien d’une photo de votre boutique, d’une facture, de votre compte marchand…"></textarea></div><button>Envoyer ma demande</button></form>';
+$("mo").classList.add("on");$("x7").onclick=function(){$("mo").classList.remove("on")};
+$("idf").onsubmit=async function(e){e.preventDefault();e.stopPropagation();var b=this.querySelector("button");b.disabled=true;
+var r=await sb.rpc("request_identity",{p_whatsapp:$("iw").value.trim(),p_page:$("ip").value.trim(),p_extra:$("ie").value.trim()||null});
+if(r.error){b.disabled=false;toast(r.error.message);return}
+$("sh").innerHTML='<div class="fres">'+fia(72,"ok"," hop")+'<div><b>Demande envoyée</b><br>Publiez ce code sur votre page, dans la bio ou une publication : <b class="cd">'+esc(r.data.code)+'</b><div class="m" style="margin-top:6px">Nous vous écrirons ensuite sur WhatsApp pour confirmer.</div></div></div><button id="x8" style="margin-top:14px">Terminer</button>';
+$("x8").onclick=async function(){$("mo").classList.remove("on");await loadData();dash()}}}
+function thanks(){$("sh").insertAdjacentHTML("afterbegin",'<div class="thx" role="status">'+fia(40,"ok"," hop")+'<b>Merci pour votre avis !</b></div>');var t=$("sh").querySelector(".thx");setTimeout(function(){t.classList.add("out");setTimeout(function(){t.remove()},400)},2600)}
+function setStar(b){var v=+b.dataset.v;$("a3").value=v;b.parentNode.querySelectorAll(".sb").forEach(function(x,i){x.classList.toggle("on",i<v);x.setAttribute("aria-checked",i+1===v);if(i<v){x.classList.remove("pop");void x.offsetWidth;x.style.animationDelay=(i*40)+"ms";x.classList.add("pop")}});$("stl").textContent=["","1 – À éviter","2 – Mauvais","3 – Moyen","4 – Bien","5 – Excellent"][v]}
+var ld0=loadData;loadData=async function(){await ld0.apply(this,arguments);ACC()};
+$("fh").innerHTML=fia(190,"ok"," fl lk hp");
+if(!RM){var raf=0;document.addEventListener("pointermove",function(e){if(raf)return;raf=requestAnimationFrame(function(){raf=0;document.querySelectorAll(".fia.lk").forEach(function(s){var r=s.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(1,d/160)*3.2;s.querySelectorAll(".pu").forEach(function(p){p.style.transform="translate("+(dx/d*k).toFixed(1)+"px,"+(dy/d*k).toFixed(1)+"px)"})})})},{passive:true})}
+document.addEventListener("click",function(e){var s=e.target.closest&&e.target.closest(".fia.hp");if(!s)return;s.classList.remove("hop");void s.getBoundingClientRect();s.classList.add("hop");s.dataset.m="oh";setTimeout(function(){s.dataset.m="ok"},600)});
+setTimeout(function(){var l=$("list");if(l&&l.querySelector(".sk"))l.innerHTML='<p class="m">Chargement impossible pour le moment. Vérifiez votre connexion puis rechargez la page.</p>'},10000);
 function rpt(c,i,ret){var x=c.r[i],own=ME&&x[4]===ME.uid,R=own?[["pression","Une entreprise me menace ou me demande de retirer mon avis"]]:[["insulte","Insultes ou menaces"],["donnees","Informations privées"],["faux","Avis faux ou accusation sans preuve"],["concurrent","Avis d’un concurrent ou rémunéré"],["autre","Autre motif"]];ret=ret||function(){open(c.id)};
 $("sh").innerHTML='<div style="display:flex;justify-content:space-between;gap:10px"><h2>Signaler</h2><button class="o" id="x5">Retour</button></div><p class="m">Avis de '+esc(x[0])+' : « '+esc(x[2].slice(0,120))+(x[2].length>120?"…":"")+' »</p><form id="rpf"><div><label for="rpr">Motif</label><select id="rpr">'+R.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>'}).join("")+'</select></div><div><label for="rpd">Précisions (facultatif)</label><textarea id="rpd" rows="3" maxlength="500"></textarea></div><p class="m" style="margin:0">'+(own?"Nous prenons très au sérieux toute pression exercée sur l’auteur d’un avis.":"Un avis négatif honnête n’est pas un motif de retrait. Un signalement abusif peut être sanctionné.")+'</p><button>Envoyer le signalement</button></form>';
 $("mo").classList.add("on");$("x5").onclick=ret;
@@ -458,7 +541,7 @@ $("rpf").onsubmit=async function(e){e.preventDefault();e.stopPropagation();var b
 var rs=($("rpr").selectedOptions[0].textContent+($("rpd").value.trim()?" — "+$("rpd").value.trim():"")).slice(0,500),r=await sb.from("reports").insert({review_id:x[5],reporter_id:ME.aid,reason:rs});
 if(r.error){b.disabled=false;toast(r.error.code==="23505"?"Vous avez déjà signalé cet avis.":(r.error.code==="42P01"||r.error.code==="PGRST205")?"Signalement indisponible pour le moment.":"Signalement non envoyé : "+r.error.message);return}
 toast("Signalement envoyé. Notre équipe l’examine.");ret()}}
-$("sh").addEventListener("click",function(e){var f=$("rf"),c=f&&D.filter(function(x){return x.id===+f.dataset.id})[0],t=e.target;
+$("sh").addEventListener("click",function(e){var f=$("rf"),c=f&&D.filter(function(x){return x.id===+f.dataset.id})[0],t=e.target;var sbn=t.closest(".sb");if(sbn){setStar(sbn);return}
 if(t.id==="cp"&&c){var u=location.origin+location.pathname+"#fiche-"+pid(c);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(function(){toast("Lien copié.")},function(){toast(u)});else toast(u);return}
 var b=t.closest("[data-rp]");if(b&&c){if(!ME){AU.step=1;AU.tab="in";AU.type="par";auth();toast("Connectez-vous pour signaler un avis.");return}rpt(c,+b.dataset.rp)}});
 function openHash(){var m=/^#fiche-(.+)$/.exec(location.hash);if(!m)return;var c=D.filter(function(x){return x.pid===decodeURIComponent(m[1])})[0];if(c)open(c.id)}
