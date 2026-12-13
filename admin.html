@@ -2,9 +2,9 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Informations légales – Fiable</title>
+<title>Administration – Fiable</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Charte des avis, conditions d’utilisation, confidentialité et mentions légales de Fiable.">
+<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b6b3f">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect x='4' y='4' width='88' height='88' rx='24' fill='%230b6b3f'/%3E%3Crect x='24' y='22' width='14' height='52' rx='7' fill='%23fff'/%3E%3Crect x='24' y='22' width='38' height='14' rx='7' fill='%23fff'/%3E%3Cpath d='M38 52L48 62L66 44' fill='none' stroke='%23f2c230' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -13,36 +13,96 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1511;--fg:#e8f1ec;--mut:#9db0a6;--sf:#13201a;--line:#243730;--g:#3fcf8e;--gt:#04170e;--bad:#f87171;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0c1511;--fg:#e8f1ec;--mut:#9db0a6;--sf:#13201a;--line:#243730;--g:#3fcf8e;--gt:#04170e;--bad:#f87171;color-scheme:dark}
 *,*::before,*::after{box-sizing:inherit}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.w{max-width:720px;margin:auto;padding:0 18px}
-header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line)}
-header .w{display:flex;align-items:center;height:56px}
-header a{color:var(--g);font-weight:600;text-decoration:none}
-h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15}
-h1{font-size:clamp(30px,6vw,44px);margin:32px 0 6px}
-h2{font-size:26px;margin:0 0 6px}
-h3{font-size:17px;margin:20px 0 4px}
-p{margin:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:860px;margin:auto;padding:0 16px}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+header .w{display:flex;align-items:center;justify-content:space-between;height:56px}
+h1,h2,.logo{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0}
+.logo{font-size:20px;font-weight:800;color:var(--g)}
 .m{color:var(--mut);font-size:14px}
-.tn{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
-.tn a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;color:var(--fg);text-decoration:none;font-size:14px}
-section{padding:28px 0;border-top:1px solid var(--line);margin-top:18px}
-footer{padding:8px 0 40px}
+button{font:inherit;cursor:pointer;border:1px solid var(--g);border-radius:99px;padding:8px 16px;background:var(--g);color:var(--gt);font-weight:600;font-size:14px}
+button.o{background:none;color:var(--fg);border-color:var(--line)}
+button.d{background:none;color:var(--bad);border-color:var(--bad)}
+button:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:3px solid var(--y);outline-offset:2px}
+input,select{font:inherit;color:var(--fg);background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+select{width:auto;padding:7px 10px;border-radius:99px;font-size:14px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+form{display:grid;gap:10px}
+.sf{grid-template-columns:1fr auto;margin:14px 0 0}
+.tb{display:flex;gap:6px;overflow-x:auto;padding:14px 0 8px}
+.tb button,.ch button{background:none;color:var(--fg);border-color:var(--line);white-space:nowrap}
+.tb button.on,.ch button.on{background:var(--g);color:var(--gt);border-color:var(--g)}
+.ch{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:10px}
+.tile{display:grid;gap:2px;text-align:left;background:var(--sf);color:var(--fg);border:1px solid var(--line);border-radius:16px;padding:16px;font-weight:400}
+.tile b{font:800 30px "Bricolage Grotesque",system-ui,sans-serif;color:var(--g)}
+.tile span{font-size:14px;color:var(--mut)}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0}
+.ba{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.st{color:#b8860b}
+.tag{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:99px;padding:2px 9px;color:var(--mut)}
+.tag.ok{color:var(--g);border-color:var(--g)}.tag.bad{color:var(--bad);border-color:var(--bad)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header><div class="w"><a href="./">← Retour à Fiable</a></div></header>
-<main class="w">
-<h1>Informations légales</h1>
-<p class="m">Version du 11 décembre 2026</p>
-<nav class="tn" aria-label="Sommaire"><a href="#charte">Charte des avis</a><a href="#cgu">Conditions d’utilisation</a><a href="#confid">Confidentialité</a><a href="#legal">Mentions légales</a></nav>
-<section id="charte"><h2>Notre charte des avis</h2><h3>Un avis, une expérience réelle</h3><p>Chaque avis est lié à un compte vérifié par e-mail. Un compte ne donne qu’un avis par entreprise.</p><h3>Les avis ne s’achètent pas</h3><p>Les abonnements paient des outils, jamais la note ni la visibilité d’un avis.</p><h3>Une critique honnête est protégée</h3><p>Un avis négatif, même sévère, reste publié s’il décrit une expérience réelle et respecte les règles. Une entreprise ne peut pas le retirer.</p><h3>Les auteurs d’avis sont protégés</h3><p>Seul votre prénom s’affiche et votre e-mail n’est jamais transmis aux entreprises. Toute entreprise inscrite s’engage à ne pas vous poursuivre, vous menacer ni vous faire pression pour un avis honnête. Si cela arrive, signalez-le sous votre avis.</p><h3>Les entreprises sont protégées aussi</h3><p>Chaque entreprise peut répondre publiquement à tout avis et signaler un avis faux, injurieux, écrit par un concurrent ou rémunéré. Notre équipe l’examine et le retire s’il enfreint la charte.</p><h3>Ce qui est interdit</h3><p>Insultes, menaces, accusations sans preuve, informations privées, faux avis, avis d’un concurrent ou rémunéré, pression sur l’auteur d’un avis, comptes multiples, photos choquantes, volées ou appartenant à un tiers.</p><h3>Sanctions en cas d’abus</h3><p>Selon la gravité : avertissement, retrait du contenu, suspension du compte, bannissement définitif, perte du sceau « Vérifiée » pour une entreprise. Les faits graves peuvent être transmis aux autorités.</p><h3>Comment signaler</h3><p>Ouvrez la fiche de l’entreprise puis touchez « Signaler cet avis ». Chaque signalement est examiné.</p></section>
-<section id="cgu"><h2>Conditions d’utilisation</h2><h3>1. Rôle de Fiable</h3><p>Fiable est une plateforme qui publie des avis de consommateurs sur des entreprises du Gabon. Les avis expriment l’opinion personnelle de leurs auteurs. Fiable n’en est pas l’auteur et ne garantit pas les entreprises.</p><h3>2. Comptes</h3><p>L’accès se fait par un code envoyé par e-mail. Vous donnez des informations exactes, n’avez qu’un compte et êtes responsable de son usage. Une entreprise est inscrite par un représentant habilité à l’engager ; elle décrit son service de façon claire et exacte, sans promesse trompeuse. Vos photos de profil et de couverture doivent vous appartenir et rester respectueuses.</p><h3>3. Avis des particuliers</h3><p>Vous ne publiez que des avis fondés sur une expérience réelle, sans insulte, menace ni information privée. Vous ne recevez aucune contrepartie pour votre avis et vous ne notez ni votre propre entreprise ni celle d’un concurrent.</p><h3>4. Acceptation de la critique par les entreprises</h3><p>En s’inscrivant, une entreprise accepte d’être évaluée publiquement. Un avis négatif ou sévère, exprimé de bonne foi et fondé sur une expérience réelle, relève de la liberté d’expression : l’entreprise s’engage à ne pas poursuivre Fiable ni son auteur à ce titre, et à ne pas le menacer, le harceler ni lui demander de le retirer.</p><h3>5. Avis contestés</h3><p>Si un avis est faux, diffamatoire, injurieux, révèle des données privées ou vient d’un concurrent, l’entreprise le signale à Fiable. Nous l’examinons dans un délai raisonnable et le retirons s’il enfreint la charte. Avant toute action en justice liée à un avis, l’entreprise utilise cette procédure. Cette règle ne prive personne des droits que la loi garantit en toutes circonstances.</p><h3>6. Responsabilité de Fiable</h3><p>Fiable héberge les avis de ses utilisateurs et ne les contrôle pas avant publication. Dès qu’un contenu manifestement illicite lui est signalé, Fiable le retire rapidement. Fiable ne répond ni du contenu des avis ni des relations entre clients et entreprises.</p><h3>7. Sanctions</h3><p>En cas de non-respect de ces conditions (faux avis, insultes, menaces, pression, fraude), Fiable peut avertir, retirer un contenu, suspendre ou supprimer un compte, retirer le sceau « Vérifiée » et conserver les preuves nécessaires pour les transmettre aux autorités.</p><h3>8. Offres et paiements</h3><p>Les offres Pro et Business financent des outils (réponses illimitées, sceau, statistiques). Elles n’influencent jamais la note, l’ordre ni la suppression d’un avis.</p><h3>9. Contenu et propriété</h3><p>En publiant un avis, vous autorisez Fiable à l’afficher gratuitement sur la plateforme. Le nom, le logo et le contenu de Fiable sont protégés : toute copie ou extraction automatisée est interdite sans accord écrit.</p><h3>10. Droit applicable</h3><p>Ces conditions sont régies par le droit gabonais. À défaut d’accord amiable, les tribunaux de Libreville sont compétents, sous réserve des règles impératives.</p><h3>11. Évolution</h3><p>Fiable peut modifier ces conditions. La date de version figure en haut de ce document : continuer à utiliser le service vaut acceptation.</p></section>
-<section id="confid"><h2>Confidentialité</h2><h3>Données collectées</h3><p>Votre adresse e-mail, votre prénom (pour vos avis), le contenu de vos avis, un identifiant public Fiable (FIA-…), votre photo de profil si vous en ajoutez une et, pour une entreprise, son nom, son secteur, sa ville, son numéro RCCM s’il est fourni, sa description et ses photos.</p><h3>Ce qui est public</h3><p>Votre prénom, votre note et votre texte, ainsi que la fiche de l’entreprise, photos et description comprises. Votre e-mail n’est jamais affiché ni transmis aux entreprises ou à des tiers.</p><h3>Pourquoi</h3><p>Vous connecter, publier et modérer les avis, vérifier les entreprises, prévenir les abus et la fraude. Nous ne vendons pas vos données et nous n’affichons pas de publicité ciblée.</p><h3>Conservation</h3><p>Vos données sont gardées tant que votre compte existe, puis le temps nécessaire à nos obligations légales et à la prévention des abus.</p><h3>Vos droits</h3><p>Vous pouvez demander l’accès, la correction ou la suppression de vos données. La suppression d’un compte efface ses données personnelles.</p><h3>Hébergement et sécurité</h3><p>Les données sont stockées chez notre prestataire Supabase et transmises de façon chiffrée. Le site est hébergé sur GitHub.</p><h3>Stockage sur votre appareil</h3><p>Fiable n’utilise pas de cookies publicitaires. Il garde seulement ce qui est nécessaire au fonctionnement : votre session de connexion et vos préférences d’affichage.</p><h3>Autorités</h3><p>Nous ne communiquons des données à une autorité que si la loi l’exige ou pour traiter une infraction grave.</p></section>
-<section id="legal"><h2>Mentions légales</h2><h3>Éditeur du site</h3><p>L’équipe Fiable, Gabon.</p><h3>Hébergement</h3><p>Site : GitHub (GitHub, Inc., États-Unis). Données : Supabase.</p><h3>Propriété intellectuelle</h3><p>Le nom, le logo, les textes et la conception de Fiable sont protégés. Les avis restent sous la responsabilité de leurs auteurs.</p><h3>Signaler un contenu illicite</h3><p>Utilisez le bouton « Signaler cet avis » sous l’avis concerné. Chaque signalement est traité.</p></section>
-</main>
-<footer><div class="w"><a href="./" style="color:var(--g);font-weight:600;text-decoration:none">← Retour à Fiable</a></div></footer>
+<header><div class="w"><span class="logo">Fiable <span class="m">· Administration</span></span><button class="o" id="out" hidden>Déconnexion</button></div></header>
+<main class="w" id="app"><p class="m" style="margin-top:30px">Chargement…</p></main>
+<div class="toast" id="t" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+var SB_URL="https://wgwehuerzmoarsmddfrj.supabase.co",SB_KEY="sb_publishable_nuo94sDWBNxzu3rzxYsiZg_xpxfd0tZ";
+var $=function(i){return document.getElementById(i)},sb=supabase.createClient(SB_URL,SB_KEY),tab="stats",flt={rep:"open",co:"all",id:"pending"},qs={co:"",pr:""},tt;
+var TABS=[["stats","Tableau de bord"],["rep","Signalements"],["co","Entreprises"],["id","Identités"],["pr","Comptes"]],VS={none:"Non vérifiée",pending:"En attente",approved:"Vérifiée",rejected:"Refusée"};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function toast(m){var t=$("t");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},3000)}
+function dt(x){return new Date(x).toLocaleDateString("fr-FR")}
+function stars(n){return"★★★★★".slice(0,n)+"☆☆☆☆☆".slice(0,5-n)}
+async function rpc(n,a){var r=await sb.rpc(n,a||{});if(r.error){toast(r.error.message);throw r.error}return r.data}
+function chips(k,list){return'<div class="ch">'+list.map(function(x){return'<button class="'+(flt[k]===x[0]?"on":"")+'" data-k="'+k+'" data-f="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div>'}
+function search(k,ph){return'<form class="sf" data-q="'+k+'"><input type="search" placeholder="'+ph+'" value="'+esc(qs[k])+'" aria-label="'+ph+'"><button>Chercher</button></form>'}
+function btn(a,id,l,c){return'<button class="'+(c||"o")+'" data-a="'+a+'" data-id="'+esc(id)+'">'+l+'</button>'}
+function none(){return'<p class="m" style="margin:20px 0">Rien à afficher.</p>'}
+async function vStats(){var s=await rpc("admin_stats"),T=function(n,l,t){return'<'+(t?'button data-tab="'+t+'"':'div')+' class="tile"><b>'+n+'</b><span>'+l+'</span></'+(t?'button':'div')+'>'};
+return'<div class="grid">'+T(s.signalements_ouverts,"signalements à traiter","rep")+T(s.a_verifier,"entreprises à vérifier","co")+T(s.identites_a_verifier,"identités à vérifier","id")+T(s.entreprises,"entreprises")+T(s.verifiees,"entreprises vérifiées")+T(s.avis,"avis ("+s.avis_masques+" masqués)")+T(s.comptes,"comptes ("+s.comptes_suspendus+" suspendus)")+'</div>'}
+async function vRep(){var L=await rpc("admin_reports",{p_status:flt.rep});
+return chips("rep",[["open","Ouverts"],["done","Traités"],["dismissed","Rejetés"]])+(L.length?L.map(function(x){
+return'<article class="card"><div class="m">'+dt(x.created_at)+' · '+esc(x.company_name)+' ('+esc(x.company_public_id)+')</div><p style="margin:6px 0"><b>'+esc(x.author_name)+'</b> <span class="st">'+stars(x.rating)+'</span>'+(x.review_status==="hidden"?' <span class="tag">Masqué</span>':'')+'<br>'+esc(x.review_body.slice(0,400))+'</p><p class="m" style="margin:0 0 10px">Motif : '+esc(x.reason)+'<br>Signalé par '+esc(x.reporter_email||"?")+' · Auteur : '+esc(x.author_email||"?")+(x.author_status==="suspended"?' (suspendu)':'')+'</p>'+(x.status==="open"?'<div class="ba">'+(x.review_status==="hidden"?'':btn("hide",x.id,"Masquer l’avis","b"))+btn("dismiss",x.id,"Rejeter")+(x.author_status==="suspended"?'':btn("ban",x.author_id,"Suspendre l’auteur","d"))+'</div>':'')+'</article>'}).join(""):none())}
+async function vCo(){var L=await rpc("admin_companies",{p_q:qs.co,p_filter:flt.co});
+return search("co","Nom, e-mail ou identifiant")+chips("co",[["all","Toutes"],["pending","À vérifier"],["suspended","Suspendues"]])+(L.length?L.map(function(c){
+return'<article class="card"><b>'+esc(c.name)+'</b> <span class="tag'+(c.verification_status==="approved"?" ok":"")+'">'+VS[c.verification_status]+'</span>'+(c.identity_status==="confirmed"?' <span class="tag ok">Identité confirmée</span>':c.identity_status==="pending"?' <span class="tag">Identité en attente</span>':'')+(c.status==="suspended"?' <span class="tag bad">Suspendue</span>':'')+'<div class="m">'+esc(c.public_id)+' · '+esc(c.sector)+' · '+esc(c.city)+' · '+c.nb_avis+' avis · inscrite le '+dt(c.created_at)+'<br>'+esc(c.owner_email||"?")+(c.rccm?' · RCCM/NIF : '+esc(c.rccm):'')+'</div>'+(c.description?'<p style="margin:8px 0">'+esc(c.description.slice(0,300))+'</p>':'<p class="m" style="margin:8px 0">Pas de description.</p>')+'<div class="ba">'+(c.verification_status==="pending"?btn("approve",c.id,"Valider","b")+btn("reject",c.id,"Refuser"):c.verification_status==="approved"?btn("unverify",c.id,"Retirer le sceau"):'')+(c.identity_status==="confirmed"?btn("unid",c.id,"Retirer l’identité"):'')+(c.status==="suspended"?btn("cact",c.id,"Réactiver"):btn("csus",c.id,"Suspendre","d"))+'<select data-plan="'+esc(c.id)+'" aria-label="Offre">'+["gratuit","pro","business"].map(function(p){return'<option'+(p===c.plan?" selected":"")+'>'+p+'</option>'}).join("")+'</select></div></article>'}).join(""):none())}
+async function vId(){var L=await rpc("admin_identity_requests",{p_status:flt.id});
+return chips("id",[["pending","À vérifier"],["approved","Confirmées"],["rejected","Refusées"]])+(L.length?L.map(function(x){var w=x.whatsapp.replace(/[^0-9]/g,"");
+return'<article class="card"><b>'+esc(x.company_name)+'</b> <span class="m">'+esc(x.public_id)+' · '+esc(x.sector)+' · '+esc(x.city)+'</span><div class="m">Demande du '+dt(x.created_at)+' · '+esc(x.owner_email||"?")+'</div>'+(x.description?'<p style="margin:8px 0">'+esc(x.description.slice(0,300))+'</p>':'')+'<p style="margin:8px 0">Code à chercher sur la page : <b>'+esc(x.code)+'</b><br>WhatsApp : <a href="https://wa.me/'+esc(w)+'" target="_blank" rel="noopener noreferrer">'+esc(x.whatsapp)+'</a><br>Page : <a href="'+esc(x.page_url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.page_url)+'</a>'+(x.extra?'<br>Autre preuve : '+esc(x.extra):'')+(x.admin_note?'<br><span class="m">Note : '+esc(x.admin_note)+'</span>':'')+'</p>'+(x.status==="pending"?'<div class="ba">'+btn("idok",x.id,"Confirmer l’identité","b")+btn("idno",x.id,"Refuser")+'</div>':'')+'</article>'}).join(""):none())}
+async function vPr(){var L=await rpc("admin_profiles",{p_q:qs.pr});
+return search("pr","E-mail ou identifiant")+(L.length?L.map(function(p){
+return'<article class="card"><b>'+esc(p.email||"?")+'</b> '+(p.is_admin?'<span class="tag ok">Admin</span> ':'')+(p.status==="suspended"?'<span class="tag bad">Suspendu</span>':'')+'<div class="m">'+esc(p.public_id)+' · '+esc(p.account_type)+' · '+p.nb_avis+' avis · inscrit le '+dt(p.created_at)+'</div>'+(p.is_admin?'':'<div class="ba" style="margin-top:8px">'+(p.status==="suspended"?btn("pact",p.id,"Réactiver"):btn("psus",p.id,"Suspendre","d"))+'</div>')+'</article>'}).join(""):none())}
+async function show(){$("app").innerHTML='<nav class="tb">'+TABS.map(function(t){return'<button class="'+(t[0]===tab?"on":"")+'" data-tab="'+t[0]+'">'+t[1]+'</button>'}).join("")+'</nav><div id="view"><p class="m">Chargement…</p></div>';
+try{$("view").innerHTML=await({stats:vStats,rep:vRep,co:vCo,id:vId,pr:vPr}[tab])()}catch(e){$("view").innerHTML='<p class="m">Erreur : '+esc((e&&e.message)||e)+'</p>'}}
+var ACT={hide:["admin_resolve_report","p_report",{p_action:"hide"},"Masquer cet avis ? Il ne sera plus visible sur le site."],dismiss:["admin_resolve_report","p_report",{p_action:"dismiss"},"Rejeter ce signalement ?"],
+ban:["admin_set_profile_status","p_profile",{p_status:"suspended"},"Suspendre l’auteur de cet avis ?"],psus:["admin_set_profile_status","p_profile",{p_status:"suspended"},"Suspendre ce compte ?"],pact:["admin_set_profile_status","p_profile",{p_status:"active"},"Réactiver ce compte ?"],
+approve:["admin_set_company","p_company",{p_verification:"approved"},"Valider cette entreprise ? Elle recevra le sceau « Vérifiée »."],reject:["admin_set_company","p_company",{p_verification:"rejected"},"Refuser la vérification ?"],unverify:["admin_set_company","p_company",{p_verification:"none"},"Retirer le sceau « Vérifiée » ?"],
+unid:["admin_set_identity","p_company",{p_status:"none"},"Retirer le badge « Identité confirmée » ?"],idok:["admin_decide_identity","p_request",{p_decision:"approve"},"Confirmer l’identité de cette entreprise ? Elle recevra le badge « Identité confirmée »."],idno:["admin_decide_identity","p_request",{p_decision:"reject"},""],
+csus:["admin_set_company","p_company",{p_status:"suspended"},"Suspendre cette entreprise ?"],cact:["admin_set_company","p_company",{p_status:"active"},"Réactiver cette entreprise ?"]};
+$("app").onclick=async function(e){var b=e.target.closest("button");if(!b)return;
+if(b.dataset.tab){tab=b.dataset.tab;show();return}
+if(b.dataset.f){flt[b.dataset.k]=b.dataset.f;show();return}
+var A=ACT[b.dataset.a];if(!A)return;var note=null;if(b.dataset.a==="idno"){note=prompt("Motif du refus (visible par l’entreprise) :");if(note===null)return}else if(!confirm(A[3]))return;b.disabled=true;
+try{var o=Object.assign({},A[2]);if(note!==null)o.p_note=note;o[A[1]]=b.dataset.id;await rpc(A[0],o);toast("C’est fait.");show()}catch(_){b.disabled=false}};
+$("app").onchange=async function(e){var s=e.target;if(!s.dataset.plan)return;try{await rpc("admin_set_company",{p_company:s.dataset.plan,p_plan:s.value});toast("Offre modifiée.");show()}catch(_){show()}};
+$("app").onsubmit=function(e){var f=e.target;if(f.dataset.q){e.preventDefault();qs[f.dataset.q]=f.querySelector("input").value.trim();show()}};
+$("out").onclick=async function(){await sb.auth.signOut();$("out").hidden=true;login(1)};
+function login(step,email){$("app").innerHTML='<div class="card" style="max-width:420px;margin:40px auto"><h1 style="font-size:28px;margin-bottom:6px">Administration</h1><p class="m" style="margin-bottom:14px">Connectez-vous avec le compte administrateur.</p><form id="lf">'+(step===1?'<label for="le">Adresse e-mail</label><input id="le" type="email" required autocomplete="email"><button>Recevoir un code</button>':'<label for="lc">Code reçu par e-mail</label><input id="lc" inputmode="numeric" autocomplete="one-time-code" required><button>Se connecter</button>')+'</form></div>';
+$("lf").onsubmit=async function(ev){ev.preventDefault();var b=this.querySelector("button");b.disabled=true;
+if(step===1){var em=$("le").value.trim(),r=await sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:false}});if(r.error){toast(r.error.message);b.disabled=false;return}login(2,em)}
+else{var v=await sb.auth.verifyOtp({email:email,token:$("lc").value.trim(),type:"email"});if(v.error){toast("Code incorrect ou expiré.");b.disabled=false;return}start()}}}
+async function start(){$("out").hidden=false;var r=await sb.rpc("admin_stats");
+if(r.error){$("app").innerHTML='<div class="card" style="max-width:420px;margin:40px auto"><h1 style="font-size:24px;margin-bottom:6px">Accès refusé</h1><p class="m">Ce compte n’a pas accès à l’administration.</p></div>';return}
+show()}
+sb.auth.getSession().then(function(r){if(r.data.session)start();else login(1)});
+</script>
 </body>
 </html>
