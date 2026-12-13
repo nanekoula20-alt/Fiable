@@ -46,7 +46,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--g);outline:0;box-shad
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;background:none;color:var(--fg);border:1px solid var(--line);padding:6px 12px;font-weight:500;border-radius:99px;font-size:14px}
 .chip[aria-pressed="true"]{background:var(--g);color:var(--gt);border-color:var(--g)}
-.row{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:16px 0;border-top:1px solid var(--line);cursor:pointer;width:100%;text-align:left;background:none;color:inherit;border-radius:0;font-weight:400}
+.row{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;padding:16px 0;border-top:1px solid var(--line);cursor:pointer;width:100%;text-align:left;background:none;color:inherit;border-radius:0;font-weight:400}
 .row{transition:background .15s}
 .row:hover{background:var(--sf)}
 .sc{font:800 28px "Bricolage Grotesque",system-ui;color:var(--g);text-align:center}
@@ -54,7 +54,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--g);outline:0;box-shad
 .row b{display:block;font-size:17px}
 .m{color:var(--mut);font-size:14px}
 .st{color:#e8a200;letter-spacing:2px}
-.vb{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--y);color:var(--yt);white-space:nowrap}
+.vb{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;border:1.5px solid var(--y);background:transparent;color:var(--fg);white-space:nowrap;vertical-align:middle}
+.vb .ckm{color:#c99a00;flex:none}
 .nv{background:var(--sf);color:var(--mut);font-weight:500}
 section{padding:36px 0}
 h2{font-size:clamp(26px,5vw,36px);margin-bottom:6px}
@@ -176,7 +177,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--mut);fon
 .seal2{width:200px;justify-self:center}
 .fres{display:flex;align-items:center;gap:14px}
 .cd{font:800 20px "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.04em;background:var(--sf);padding:2px 8px;border-radius:8px}
-.vb.ic{background:none;border:1.5px solid var(--y);color:var(--fg)}
+.vb.ic{border-style:dashed}
 #sh .ckm path,#pc .ckm path{stroke-dasharray:16;animation:dr2 .5s .2s ease-out backwards}
 @keyframes dr2{from{stroke-dashoffset:16}}
 .sk{height:84px;border-radius:16px;margin:10px 0;background:linear-gradient(90deg,var(--sf) 25%,var(--line) 50%,var(--sf) 75%);background-size:200% 100%;animation:shm 1.4s linear infinite}
@@ -296,7 +297,7 @@ function chips(){$("chips").innerHTML=["Tous"].concat(SECT).map(function(s){retu
 function list(){
 var q=$("q").value.trim().toLowerCase();
 var a=D.filter(function(c){return(cur==="Tous"||c.s===cur)&&(c.n+" "+c.v).toLowerCase().indexOf(q)>-1});
-$("list").innerHTML=a.length?a.map(function(c){var m=avg(c);return '<button class="row" data-id="'+c.id+'"><div class="sc">'+(m?m.toFixed(1):"–")+'<small>'+c.r.length+' avis</small></div><div><b style="display:flex;align-items:center;gap:8px">'+av(c.av,c.n,26)+'<span>'+esc(c.n)+'</span></b><span class="m">'+esc(c.s)+' – '+esc(c.v)+'</span>'+(c.ds?'<div class="m ds">'+esc(c.ds)+'</div>':'')+'<div class="st">'+(m?stars(m):"")+'</div></div>'+badge(c)+'</button>'}).join(""):'<div class="fres">'+fia(64,"wo")+'<p class="m">Aucune entreprise trouvée. Inscrivez-la ci-dessous pour recevoir ses premiers avis.</p></div>'}
+$("list").innerHTML=a.length?a.map(function(c){var m=avg(c);return '<button class="row" data-id="'+c.id+'"><div class="sc">'+(m?m.toFixed(1):"–")+'<small>'+c.r.length+' avis</small></div><div><b style="display:flex;align-items:center;gap:8px">'+av(c.av,c.n,26)+'<span>'+esc(c.n)+'</span></b><span class="m">'+esc(c.s)+' – '+esc(c.v)+'</span>'+(c.ds?'<div class="m ds">'+esc(c.ds)+'</div>':'')+'<div class="st">'+(m?stars(m):"")+'</div><div style="margin-top:6px">'+badge(c)+'</div></div></button>'}).join(""):'<div class="fres">'+fia(64,"wo")+'<p class="m">Aucune entreprise trouvée. Inscrivez-la ci-dessous pour recevoir ses premiers avis.</p></div>'}
 function open(id){
 var c=D.filter(function(x){return x.id===id})[0],m=avg(c);
 $("sh").innerHTML='<div style="position:relative"><div class="cvr"'+bg(c.cv)+'></div><button class="o" id="x" aria-label="Fermer" style="position:absolute;top:8px;right:8px;background:var(--bg)">Fermer</button></div><div class="apr">'+av(c.av,c.n,72)+'</div><h2 style="margin-top:8px">'+esc(c.n)+'</h2><p class="m">'+esc(c.s)+' – '+esc(c.v)+' '+badge(c)+'</p><p><span class="st">'+(m?stars(m):"")+'</span> <b>'+(m?'<span data-cu="'+m.toFixed(1)+'">'+m.toFixed(1)+'</span> sur 5':"Pas encore d’avis")+'</b></p>'
