@@ -177,7 +177,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--mut);fon
 .seal2{width:200px;justify-self:center}
 .fres{display:flex;align-items:center;gap:14px}
 .cd{font:800 20px "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.04em;background:var(--sf);padding:2px 8px;border-radius:8px}
-.vb.ic{border-style:dashed}
+.vb.ic{background:transparent;border:1.5px dashed var(--g);color:var(--g);max-width:100%}
 #sh .ckm path,#pc .ckm path{stroke-dasharray:16;animation:dr2 .5s .2s ease-out backwards}
 @keyframes dr2{from{stroke-dashoffset:16}}
 .sk{height:84px;border-radius:16px;margin:10px 0;background:linear-gradient(90deg,var(--sf) 25%,var(--line) 50%,var(--sf) 75%);background-size:200% 100%;animation:shm 1.4s linear infinite}
@@ -207,7 +207,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--mut);fon
 <p>Fiable rassemble les avis des clients sur les entreprises du Gabon, pour repérer les arnaques avant qu’elles ne vous coûtent de l’argent.</p>
 <div class="sr"><input id="q" type="search" placeholder="Nom d’une entreprise ou d’une ville" aria-label="Rechercher une entreprise"></div>
 </div>
-<div class="seal2" id="fh"></div>
+<svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="86" fill="none" stroke="#0b6b3f" stroke-width="5"/><circle cx="100" cy="100" r="76" fill="#f2c230"/><path d="M62 102l26 26 52-56" fill="none" stroke="#2b2200" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </div>
 
 <section id="annuaire" style="padding-top:0">
@@ -292,7 +292,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 function avg(c){return c.r.length?c.r.reduce(function(a,x){return a+x[1]},0)/c.r.length:0}
 function stars(n){var k=Math.round(n);return "★★★★★".slice(0,k)+"☆☆☆☆☆".slice(0,5-k)}
 function toast(m){var t=$("t");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display="none"},2600)}
-function badge(c){return c.ok?'<span class="vb"><svg class="ckm" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Vérifiée</span>':(c.is==="confirmed"?'<span class="vb ic">Identité confirmée</span>':'<span class="vb nv">Non vérifiée</span>')}
+function badge(c){return c.ok?'<span class="vb"><svg class="ckm" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Vérifiée</span>':(c.is==="confirmed"?'<span class="vb ic">Confirmé</span>':'<span class="vb nv">Non vérifiée</span>')}
 function chips(){$("chips").innerHTML=["Tous"].concat(SECT).map(function(s){return '<button class="chip" aria-pressed="'+(s===cur)+'" data-s="'+esc(s)+'">'+esc(s)+'</button>'}).join("")}
 function list(){
 var q=$("q").value.trim().toLowerCase();
@@ -479,7 +479,7 @@ $("vf").onsubmit=async function(e){e.preventDefault();var v=$("vi").value.trim()
 $("vr").innerHTML='<div class="rv fres" style="border:1px solid var(--line);border-radius:14px;padding:14px">'+fia(48,"oh")+'<span class="m">Vérification…</span></div>';
 var r=await sb.rpc("verify_public_id",{p_id:v}),d=r.data;await new Promise(function(z){setTimeout(z,Math.max(0,600-(Date.now()-t0)))});
 if(r.error)o='<b>Vérification impossible</b><br><span class="m">Réessayez dans un instant.</span>';
-else if(d&&d.found&&d.kind==="entreprise")o='<b>Identifiant valide : entreprise</b><br>'+esc(d.name)+' – '+esc(d.city)+' '+(d.verified?'<span class="vb">Vérifiée</span>':d.identity?'<span class="vb ic">Identité confirmée</span>':'<span class="vb nv">Non vérifiée</span>')+(d.status==="suspended"?'<br><b style="color:var(--bad)">Compte suspendu</b>':'')+'<br><span class="m">Inscrite sur Fiable depuis '+esc(d.since)+'.</span>';
+else if(d&&d.found&&d.kind==="entreprise")o='<b>Identifiant valide : entreprise</b><br>'+esc(d.name)+' – '+esc(d.city)+' '+(d.verified?'<span class="vb">Vérifiée</span>':d.identity?'<span class="vb ic">Confirmé</span>':'<span class="vb nv">Non vérifiée</span>')+(d.status==="suspended"?'<br><b style="color:var(--bad)">Compte suspendu</b>':'')+'<br><span class="m">Inscrite sur Fiable depuis '+esc(d.since)+'.</span>';
 else if(d&&d.found)o='<b>Identifiant valide : membre</b><br><span class="m">Compte particulier vérifié, membre depuis '+esc(d.since)+(d.status==="suspended"?". Compte suspendu.":".")+' Aucune information personnelle n’est affichée.</span>';
 else o='<b style="color:var(--bad)">Identifiant introuvable</b><br><span class="m">Aucun compte Fiable ne porte ce numéro. Prudence : ce n’est peut-être ni une entreprise ni un membre de Fiable.</span>';
 var mo=r.error?"oh":(d&&d.found?"ok":"wo");$("vr").innerHTML='<div class="rv fres" style="border:1px solid var(--line);border-radius:14px;padding:14px">'+fia(56,mo,mo==="ok"?" hop":"")+'<div>'+o+'</div></div>'};
@@ -582,7 +582,7 @@ function thanks(){$("sh").insertAdjacentHTML("afterbegin",'<div class="thx" role
 function setStar(b){var v=+b.dataset.v;$("a3").value=v;b.parentNode.querySelectorAll(".sb").forEach(function(x,i){x.classList.toggle("on",i<v);x.setAttribute("aria-checked",i+1===v);if(i<v){x.classList.remove("pop");void x.offsetWidth;x.style.animationDelay=(i*40)+"ms";x.classList.add("pop")}});$("stl").textContent=["","1 – À éviter","2 – Mauvais","3 – Moyen","4 – Bien","5 – Excellent"][v]}
 var ld0=loadData;loadData=async function(){await ld0.apply(this,arguments);if(ME)await loadThreads();else{TH=[];ACC()}};
 var om=myspace;myspace=function(f){om(f);if(f)setH("espace")};
-$("fh").innerHTML=fia(190,"ok"," fl lk hp");
+
 if(!RM){var raf=0;document.addEventListener("pointermove",function(e){if(raf)return;raf=requestAnimationFrame(function(){raf=0;document.querySelectorAll(".fia.lk").forEach(function(s){var r=s.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(1,d/160)*3.2;s.querySelectorAll(".pu").forEach(function(p){p.style.transform="translate("+(dx/d*k).toFixed(1)+"px,"+(dy/d*k).toFixed(1)+"px)"})})})},{passive:true})}
 document.addEventListener("click",function(e){var s=e.target.closest&&e.target.closest(".fia.hp");if(!s)return;s.classList.remove("hop");void s.getBoundingClientRect();s.classList.add("hop");s.dataset.m="oh";setTimeout(function(){s.dataset.m="ok"},600)});
 setTimeout(function(){var l=$("list");if(l&&l.querySelector(".sk"))l.innerHTML='<p class="m">Chargement impossible pour le moment. Vérifiez votre connexion puis rechargez la page.</p>'},10000);
