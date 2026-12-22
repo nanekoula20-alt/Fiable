@@ -178,6 +178,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--mut);fon
 .mg.me{background:var(--g);color:var(--gt);border-color:var(--g);justify-self:end}
 .mg small{display:block;opacity:.7;font-size:11px;margin-top:2px}
 .ill{position:absolute;right:10px;bottom:8px;font-size:11px;font-weight:600;color:#fff;background:rgba(0,0,0,.55);padding:2px 9px;border-radius:6px}
+.hs{position:relative;display:inline-block;font-style:normal}
+.hs i{position:absolute;left:0;top:0;width:50%;overflow:hidden;font-style:normal}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 /* ===== Thème : encre forêt, brume, émeraude profonde ===== */
 :root{--ff:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--ink:#0a1612}
@@ -304,7 +306,7 @@ footer{background:var(--ink);color:#b9c7bf;border:0;padding:56px 0 40px}
 <div class="pnl" aria-hidden="true"><div class="spec">
 <p class="sp-t">Exemple de fiche</p>
 <div class="sp-h"><span class="av" style="width:46px;height:46px;font-size:21px">M</span><div><b>Mbolo Auto Services</b><span class="t">Garage automobile à Libreville</span></div></div>
-<div class="sp-n"><b>4,7</b><div><span class="st">★★★★★</span><small>128 avis</small></div></div>
+<div class="sp-n"><b>4,7</b><div><span class="st">★★★★<i class="hs">☆<i>★</i></i></span><small>128 avis</small></div></div>
 <blockquote>Devis respecté, voiture rendue le jour promis.<cite>Clarisse, cliente</cite></blockquote>
 <div class="sp-f"><span class="vb"><svg class="ckm" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Vérifiée</span><span class="sp-id">FIA-E-248100</span></div>
 <svg class="seal" viewBox="0 0 200 200"><defs><radialGradient id="sg" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#f7de83"/><stop offset=".55" stop-color="#e2b93f"/><stop offset="1" stop-color="#b98a1c"/></radialGradient></defs><circle cx="100" cy="100" r="92" fill="#0b6b3f"/><circle cx="100" cy="100" r="82" fill="url(#sg)"/><circle cx="100" cy="100" r="70" fill="none" stroke="#7a5a10" stroke-opacity=".45" stroke-width="2"/><path d="M62 103l26 26 52-57" fill="none" stroke="#2b2200" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -397,15 +399,18 @@ function uedit(){return '<div class="pe" style="margin-top:16px;display:flex;ali
 function inbox(){var L=TH.filter(function(t){return t.role==="reviewer"});if(!L.length)return'';return'<h3 style="margin:26px 0 8px">Messages</h3>'+L.map(function(t){var m=t.messages[t.messages.length-1];return'<button class="row" data-th="'+esc(t.id)+'" style="grid-template-columns:1fr auto"><div><b>'+esc(t.company_name)+'</b><span class="m ds">'+esc(m?m.body:"")+'</span></div>'+(t.unread?'<span class="np">'+t.unread+'</span>':'')+'</button>'}).join("")}
 function setH(h){try{history.replaceState(null,"",h?"#"+h:location.pathname+location.search)}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function avg(c){return c.r.length?c.r.reduce(function(a,x){return a+x[1]},0)/c.r.length:0}
-function stars(n){var k=Math.round(n);return "★★★★★".slice(0,k)+"☆☆☆☆☆".slice(0,5-k)}
+function avg(c){if(c.nb!=null)return c.nb?c.rs/c.nb:0;return c.r.length?c.r.reduce(function(a,x){return a+x[1]},0)/c.r.length:0}
+function stars(n){var k=Math.round(n*2)/2,f=Math.floor(k);return "★★★★★".slice(0,f)+(k>f?'<i class="hs">☆<i>★</i></i>':"")+"☆☆☆☆☆".slice(0,5-Math.ceil(k))}
 function toast(m){var t=$("t");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display="none"},2600)}
 function badge(c){return c.ok?'<span class="vb"><svg class="ckm" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Vérifiée</span>':(c.is==="confirmed"?'<span class="vb ic">Confirmé</span>':'<span class="vb nv">Non vérifiée</span>')}
-function chips(){$("chips").innerHTML=["Tous"].concat(SECT).map(function(s){return '<button class="chip" aria-pressed="'+(s===cur)+'" data-s="'+esc(s)+'">'+esc(s)+'</button>'}).join("")}
+var PG=10,CHS,LIST=[],TOTAL=0,SECTS=[];
+function usedSect(){return SECTS}
+function chips(){var u=usedSect(),el=$("chips"),x=el.scrollLeft;if(cur!=="Tous"&&u.indexOf(cur)<0)cur="Tous";CHS=u.join("|");el.innerHTML=["Tous"].concat(u).map(function(s){return '<button class="chip" aria-pressed="'+(s===cur)+'" data-s="'+esc(s)+'">'+esc(s)+'</button>'}).join("");el.scrollLeft=x}
+function rank(c){return(c.r.reduce(function(a,x){return a+x[1]},0)+10.5)/(c.r.length+3)}
 function list(){
-var q=$("q").value.trim().toLowerCase();
-var a=D.filter(function(c){return(cur==="Tous"||c.s===cur)&&(c.n+" "+c.v).toLowerCase().indexOf(q)>-1});
-$("list").innerHTML=a.length?a.map(function(c){var m=avg(c);return '<button class="row" data-id="'+c.id+'"><div class="sc">'+(m?m.toFixed(1):"–")+'<small>'+c.r.length+' avis</small></div><div><b style="display:flex;align-items:center;gap:8px">'+av(c.av,c.n,26)+'<span>'+esc(c.n)+'</span></b><span class="m">'+esc(c.s)+' – '+esc(c.v)+'</span>'+(c.ds?'<div class="m ds">'+esc(c.ds)+'</div>':'')+'<div class="st">'+(m?stars(m):"")+'</div><div style="margin-top:6px">'+badge(c)+'</div></div></button>'}).join(""):'<div class="fres">'+fia(64,"wo")+'<p class="m">Aucune entreprise trouvée. Inscrivez-la ci-dessous pour recevoir ses premiers avis.</p></div>'}
+if(usedSect().join("|")!==CHS)chips();
+var a=LIST;
+$("list").innerHTML=a.length?a.map(function(c){var m=avg(c);return '<button class="row" data-id="'+c.id+'"><div class="sc">'+(m?m.toFixed(1):"–")+'<small>'+(c.nb!=null?c.nb:c.r.length)+' avis</small></div><div><b style="display:flex;align-items:center;gap:8px">'+av(c.av,c.n,26)+'<span>'+esc(c.n)+'</span></b><span class="m">'+esc(c.s)+' – '+esc(c.v)+'</span>'+(c.ds?'<div class="m ds">'+esc(c.ds)+'</div>':'')+'<div class="st">'+(m?stars(m):"")+'</div><div style="margin-top:6px">'+badge(c)+'</div></div></button>'}).join("")+(TOTAL>a.length?'<button class="o" id="more" style="width:100%;margin-top:16px">Voir plus ('+(TOTAL-a.length)+')</button>':""):'<div class="fres">'+fia(64,"wo")+'<p class="m">Aucune entreprise trouvée. Inscrivez-la ci-dessous pour recevoir ses premiers avis.</p></div>'}
 function open(id){
 var c=D.filter(function(x){return x.id===id})[0],m=avg(c);
 $("sh").innerHTML='<div style="position:relative"><div class="cvr"'+bg(c.cv||dcv(c.s))+'>'+(!c.cv&&dcv(c.s)?'<span class="ill">Image d’illustration</span>':'')+'</div><button class="o" id="x" aria-label="Fermer" style="position:absolute;top:8px;right:8px;background:var(--bg)">Fermer</button></div><div class="apr">'+av(c.av,c.n,72)+'</div><h2 style="margin-top:8px">'+esc(c.n)+'</h2><p class="m">'+esc(c.s)+' – '+esc(c.v)+' '+badge(c)+'</p><p><span class="st">'+(m?stars(m):"")+'</span> <b>'+(m?'<span data-cu="'+m.toFixed(1)+'">'+m.toFixed(1)+'</span> sur 5':"Pas encore d’avis")+'</b></p>'
@@ -416,8 +421,8 @@ $("mo").classList.add("on");
 try{history.replaceState(null,"","#fiche-"+pid(c))}catch(_){}cu($("sh"));
 $("x").onclick=function(){$("mo").classList.remove("on");setH($("pg").classList.contains("on")?"espace":"")}}
 $("list").onclick=function(e){var b=e.target.closest(".row");if(b)open(+b.dataset.id)};
-$("chips").onclick=function(e){var b=e.target.closest(".chip");if(b){cur=b.dataset.s;chips();list()}};
-$("q").oninput=list;
+$("chips").onclick=function(e){var b=e.target.closest(".chip");if(b){cur=b.dataset.s;PG=10;chips();list()}};
+$("q").oninput=function(){PG=10;list()};
 $("mo").onclick=function(e){if(e.target===$("mo"))$("mo").classList.remove("on")};
 $("sh").onsubmit=function(e){e.preventDefault();var f=e.target,c=D.filter(function(x){return x.id===+f.dataset.id})[0];
 if(!ME){AU.step=1;AU.tab="in";AU.type="par";auth();toast("Connectez-vous pour publier un avis.");return}if(ME.t==="ent"&&ME.cid===c.id){toast("Vous ne pouvez pas noter votre propre entreprise.");return}c.r.push([$("a1").value.trim(),+$("a3").value,$("a4").value.trim(),"",ME.uid]);list();open(c.id);toast("Avis publié. Merci !")};
@@ -501,19 +506,30 @@ var sb=supabase.createClient(SB_URL,SB_KEY),IDM={},IDN=0;
 function lid(u){return IDM[u]||(IDM[u]=++IDN)}
 D.length=0;$("list").innerHTML='<p class="m">Chargement…</p>';
 
-async function loadData(){
-var CL="id,public_id,name,sector,city,verified,plan,owner_id,created_at,",RV="reviews(id,author_id,author_name,rating,body,status,created_at,review_replies(body,created_at))",r=await sb.from("companies").select(CL+"rccm,verification_status,identity_status,avatar_url,cover_url,description,"+RV).order("created_at",{ascending:false});if(r.error)r=await sb.from("companies").select(CL+RV).order("created_at",{ascending:false});
-if(r.error){toast("Chargement impossible : "+r.error.message);return}
-var m0=new Date();m0.setDate(1);m0.setHours(0,0,0,0);
-D.length=0;
-r.data.forEach(function(c){var rp=0;
-var rv=(c.reviews||[]).filter(function(x){return x.status==="published"}).sort(function(a,b){return a.created_at<b.created_at?1:-1}).map(function(x){
-var rr=Array.isArray(x.review_replies)?x.review_replies[0]:x.review_replies;
-if(rr&&new Date(rr.created_at)>=m0)rp++;
-return [x.author_name,x.rating,x.body,rr?rr.body:"",(ME&&x.author_id===ME.aid)?ME.uid:x.author_id,x.id,x.created_at]});
-D.push({rc:c.rccm||"",cr:c.created_at,vs:c.verification_status||"none",is:c.identity_status||"none",av:c.avatar_url||"",cv:c.cover_url||"",ds:c.description||"",id:lid(c.id),uuid:c.id,n:c.name,s:c.sector,v:c.city,ok:c.verified?1:0,pid:c.public_id,pl:c.plan.charAt(0).toUpperCase()+c.plan.slice(1),owner:c.owner_id,r:rv,rp:rp})});
-if(ME){var oc=D.filter(function(x){return x.owner===ME.aid})[0];if(oc){ME.t="ent";ME.cid=oc.id}else{ME.t="par";ME.cid=0}}
+var CL="id,public_id,name,sector,city,verified,plan,owner_id,created_at,rccm,verification_status,identity_status,avatar_url,cover_url,description,review_count,rating_sum",RV="id,author_id,author_name,rating,body,status,created_at,review_replies(body,created_at)",SEQ=0;
+function mkR(x){var rr=Array.isArray(x.review_replies)?x.review_replies[0]:x.review_replies;return[x.author_name,x.rating,x.body,rr?rr.body:"",(ME&&x.author_id===ME.aid)?ME.uid:x.author_id,x.id,x.created_at,rr?rr.created_at:""]}
+function upsert(c){var k=D.filter(function(x){return x.uuid===c.id})[0];if(!k){k={id:lid(c.id),uuid:c.id,r:[],rp:0,off:0,full:0,got:0};D.push(k)}
+return Object.assign(k,{rc:c.rccm||"",cr:c.created_at,vs:c.verification_status||"none",is:c.identity_status||"none",av:c.avatar_url||"",cv:c.cover_url||"",ds:c.description||"",n:c.name,s:c.sector,v:c.city,ok:c.verified?1:0,pid:c.public_id,pl:c.plan.charAt(0).toUpperCase()+c.plan.slice(1),owner:c.owner_id,nb:c.review_count,rs:c.rating_sum})}
+function addR(k,rows){var have={};k.r.forEach(function(x){have[x[5]]=1});(rows||[]).forEach(function(x){if(x.status==="published"&&!have[x.id])k.r.push(mkR(x))});k.r.sort(function(a,b){return a[6]<b[6]?1:-1})}
+async function fetchList(append){var seq=++SEQ,from=append?LIST.length:0,to=append?from+9:Math.max(PG,10)-1,q=$("q").value.replace(/[,()%*\\"]/g," ").trim(),r=sb.from("companies").select(CL,{count:"exact"});
+if(cur!=="Tous")r=r.eq("sector",cur);if(q)r=r.or("name.ilike.%"+q+"%,city.ilike.%"+q+"%");
+r=await r.order("verified",{ascending:false}).order("rank",{ascending:false}).order("review_count",{ascending:false}).order("id").range(from,to);
+if(seq!==SEQ)return false;if(r.error){toast("Chargement impossible : "+r.error.message);return false}
+var L=r.data.map(upsert);LIST=append?LIST.concat(L):L;TOTAL=r.count;return true}
+async function loadData(){D.length=0;LIST=[];
+var s=await sb.rpc("used_sectors");SECTS=SECT.filter(function(x){return(s.data||[]).indexOf(x)>=0});
+if(!await fetchList(false))return;
+if(ME){var o=await sb.from("companies").select(CL+",reviews("+RV+")").eq("owner_id",ME.aid).order("created_at").limit(1);
+if(o.data&&o.data[0]){var k=upsert(o.data[0]),m0=new Date();m0.setDate(1);m0.setHours(0,0,0,0);k.r=[];addR(k,o.data[0].reviews);k.full=1;k.rp=k.r.filter(function(x){return x[7]&&new Date(x[7])>=m0}).length;ME.t="ent";ME.cid=k.id}
+else{ME.t="par";ME.cid=0;var m=await sb.from("companies").select(CL+",reviews!inner("+RV+")").eq("reviews.author_id",ME.aid);(m.data||[]).forEach(function(c){addR(upsert(c),c.reviews)})}}
 list()}
+async function getRev(k){var r=await sb.from("reviews").select(RV).eq("company_id",k.uuid).eq("status","published").order("created_at",{ascending:false}).order("id").range(k.off,k.off+19);
+if(r.error){toast("Avis indisponibles pour le moment.");return}k.off+=r.data.length;k.got=1;addR(k,r.data)}
+var op0=open;open=async function(id){var k=D.filter(function(x){return x.id===id})[0];if(!k)return;if(!k.full&&!k.got&&k.nb)await getRev(k);op0(id);
+if(!k.full&&k.off<k.nb){var h=$("rf")&&$("rf").previousElementSibling;if(h){h.insertAdjacentHTML("beforebegin",'<button class="o" id="mrv" style="width:100%;margin-top:12px">Voir plus d’avis</button>');$("mrv").onclick=async function(e){e.stopPropagation();this.disabled=true;var y=$("mo").scrollTop;await getRev(k);await open(id);$("mo").scrollTop=y}}}};
+var qt;$("q").oninput=function(){clearTimeout(qt);qt=setTimeout(async function(){PG=10;if(await fetchList(false))list()},300)};
+$("chips").onclick=async function(e){var b=e.target.closest(".chip");if(!b)return;cur=b.dataset.s;PG=10;chips();if(await fetchList(false))list()};
+$("list").addEventListener("click",async function(e){var t=e.target.closest("#more");if(!t)return;t.disabled=true;var n=LIST.length;if(await fetchList(true)){PG=LIST.length;list();var row=$("list").querySelectorAll(".row")[n];if(row)row.focus({preventScroll:true})}else t.disabled=false});
 
 async function loadMe(user){
 if(!user){ME=null;ACC();return}
@@ -559,7 +575,7 @@ $("sh").onsubmit=async function(e){e.preventDefault();var f=e.target,c=D.filter(
 if(!ME){AU.step=1;AU.tab="in";AU.type="par";auth();toast("Connectez-vous pour publier un avis.");return}
 var r=await sb.from("reviews").insert({company_id:c.uuid,author_id:ME.aid,author_name:$("a1").value.trim(),rating:+$("a3").value,body:$("a4").value.trim()});
 if(r.error){toast(r.error.code==="23505"?"Vous avez déjà donné votre avis sur cette entreprise.":r.error.code==="42501"?"Vous ne pouvez pas noter votre propre entreprise.":"Avis non publié : "+r.error.message);return}
-var u=c.uuid;await loadData();var n=D.filter(function(x){return x.uuid===u})[0];if(n){open(n.id);thanks()}toast("Avis publié. Merci !")};
+var u=c.uuid;await loadData();var n=D.filter(function(x){return x.uuid===u})[0];if(n){await open(n.id);thanks()}toast("Avis publié. Merci !")};
 
 $("pc").onsubmit=async function(e){e.preventDefault();var f=e.target;if(f.id==="pf"){saveDesc(f);return}if(f.id==="rqf"){reqVer(f);return}var c=mc(),x=c.r[+f.dataset.i];
 var r=await sb.from("review_replies").insert({review_id:x[5],company_id:c.uuid,body:f.querySelector("textarea").value.trim()});
@@ -708,7 +724,7 @@ $("sh").addEventListener("click",function(e){var f=$("rf"),c=f&&D.filter(functio
 if(t.id==="imp"&&c){if(!ME){AU.step=1;AU.tab="in";AU.type="par";auth();toast("Connectez-vous pour signaler une usurpation.");return}impAsk(c);return}
 if(t.id==="cp"&&c){var u=location.origin+location.pathname+"#fiche-"+pid(c);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(function(){toast("Lien copié.")},function(){toast(u)});else toast(u);return}
 var b=t.closest("[data-rp]");if(b&&c){if(!ME){AU.step=1;AU.tab="in";AU.type="par";auth();toast("Connectez-vous pour signaler un avis.");return}rpt(c,+b.dataset.rp)}});
-function openHash(){var m=/^#fiche-(.+)$/.exec(location.hash);if(!m)return;var c=D.filter(function(x){return x.pid===decodeURIComponent(m[1])})[0];if(c)open(c.id)}
+async function openHash(){var m=/^#fiche-(.+)$/.exec(location.hash);if(!m)return;var p=decodeURIComponent(m[1]),c=D.filter(function(x){return x.pid===p})[0];if(!c){var r=await sb.from("companies").select(CL).eq("public_id",p).limit(1);if(r.data&&r.data[0])c=upsert(r.data[0])}if(c)open(c.id)}
 window.addEventListener("hashchange",openHash);
 sb.auth.getSession().then(async function(r){var u=r.data.session&&r.data.session.user;if(u)await loadMe(u);else await loadData();if(location.hash==="#espace"){if(ME){if(ME.t==="ent")dash();else myspace()}else setH("")}openHash()});
 })();
