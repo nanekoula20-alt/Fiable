@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Fiable – La confiance, notée</title>
-<meta name="claude:search" content="Fiable est un site d’avis et de notation des entreprises du Gabon, pensé contre l’arnaque, sur le modèle de Trustpilot. On cherche une entreprise, on lit les avis, on laisse une note, ou on inscrit son entreprise. Palette verte et jaune, annuaire en liste, sceau « Vérifié », offres Gratuit, Pro et Business.">
+<meta name="claude:search" content="Fiable est un site d’avis et de notation des entreprises du Gabon, pensé contre l’arnaque, sur le modèle de Trustpilot. On cherche une entreprise, on lit les avis, on laisse une note, ou on inscrit son entreprise. Palette verte et jaune, annuaire en liste, badges « Certifié » (bleu ciel, RCCM/NIF) et « Vérifié » (doré, 10 000 abonnés), offres Gratuit, Pro et Business.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Fiable : des avis vérifiés sur les entreprises du Gabon. Vérifiez une entreprise avant de payer.">
 <meta name="theme-color" content="#f2f5f3">
@@ -54,9 +54,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--g);outline:0;box-shad
 .row b{display:block;font-size:17px}
 .m{color:var(--mut);font-size:14px}
 .st{color:#e8a200;letter-spacing:2px}
-.vb{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;border:1.5px solid var(--y);background:transparent;color:var(--fg);white-space:nowrap;vertical-align:middle}
-.vb .ckm{color:#c99a00;flex:none}
-.nv{background:var(--sf);color:var(--mut);font-weight:500}
+.vb{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--fg);white-space:nowrap;vertical-align:middle}
+.vb .ckm{flex:none}
+.vb.vc{background:#20d5ec;border-color:#0fb3cf;color:#04252e}
+.vb.vv{background:#f2c230;border-color:#d4a62a;color:#2b2000}
+.vb.nv{background:var(--sf);color:var(--mut);font-weight:500}
 section{padding:36px 0}
 h2{font-size:clamp(26px,5vw,36px);margin-bottom:6px}
 .ba{display:flex;gap:8px;flex-wrap:wrap}
@@ -131,9 +133,9 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--mut);fon
 .pg.wl #pc>*{animation:up .45s ease-out backwards}
 .pg.wl #pc>*:nth-child(2){animation-delay:.06s}.pg.wl #pc>*:nth-child(3){animation-delay:.12s}.pg.wl #pc>*:nth-child(n+4){animation-delay:.18s}
 .rb{background:none;color:var(--mut);padding:2px 0;margin-top:8px;font-size:12px;font-weight:500;text-decoration:underline;border-radius:0;display:block}
-.ag{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13px;line-height:1.45}
-.ag input{width:auto;margin-top:3px;flex:none}
-.ag a,.m a{color:var(--g)}
+.ck{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13px;line-height:1.45}
+.ck input{width:auto;margin-top:3px;flex:none}
+.ck a,.m a{color:var(--g)}
 .av{border-radius:50%;object-fit:cover;background:var(--g);color:var(--gt);display:inline-grid;place-items:center;font:800 16px "Schibsted Grotesk",system-ui,sans-serif;flex:none}
 .cvr{position:relative;aspect-ratio:3/1;min-height:96px;border-radius:14px;background:linear-gradient(135deg,var(--g),#1f9d62);background-size:cover;background-position:center}
 .apr{width:80px;height:80px;margin:-40px 0 0 14px;border:4px solid var(--bg);border-radius:50%;background:var(--bg);position:relative}
@@ -141,25 +143,18 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--mut);fon
 .up{position:relative;cursor:pointer;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14px;font-weight:600;display:inline-block}
 .up input{position:absolute;opacity:0;width:1px;height:1px;padding:0;border:0}
 .up:focus-within{outline:3px solid var(--y);outline-offset:2px}
-.fia{display:block;overflow:visible}
-.fb{transform-box:fill-box;transform-origin:50% 100%}
-.fia.fl .fb{animation:fl 4.2s ease-in-out infinite}
-@keyframes fl{50%{transform:translateY(-6px) rotate(1.5deg)}}
-.eye{transform-box:fill-box;transform-origin:center;animation:bk 5.5s infinite}
-@keyframes bk{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
-.pu{transition:transform .12s ease-out}
-.fia .mo{display:none}
-.fia[data-m="ok"] .m-ok,.fia[data-m="oh"] .m-oh,.fia[data-m="wo"] .m-wo{display:inline}
-.ckm2{stroke-dasharray:46;animation:dr3 .6s .3s ease-out backwards}
-@keyframes dr3{from{stroke-dashoffset:46}}
-.fia[data-m="wo"] .ckm2{opacity:.25;animation:none}
-.fia.hop .fb{animation:hop .6s cubic-bezier(.3,1.6,.5,1)}
-@keyframes hop{35%{transform:translateY(-16px) scale(.94,1.08) rotate(-5deg)}70%{transform:scale(1.08,.92)}}
-.fia.hp{cursor:pointer}
-.seal2{width:200px;justify-self:center}
 .fres{display:flex;align-items:center;gap:14px}
+.spn{width:18px;height:18px;border:2.5px solid var(--line);border-top-color:var(--g);border-radius:50%;flex:none;animation:spnr .8s linear infinite}
+@keyframes spnr{to{transform:rotate(360deg)}}
+.seal2{width:200px;justify-self:center}
 .cd{font:800 20px "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:.04em;background:var(--sf);padding:2px 8px;border-radius:8px}
-.vb.ic{display:inline-block;line-height:1.3;background:var(--g);border:1.5px solid var(--g);color:#fff;padding:3px 12px;width:max-content;min-width:max-content;max-width:none;height:auto;overflow:visible;flex:none;border-radius:99px;box-sizing:border-box;white-space:nowrap;vertical-align:middle}
+.vbx{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px;background:var(--sf)}
+.vbx>b{font-size:15px}
+.idnet{border:1px solid var(--line);border-radius:14px;padding:10px 14px 12px;margin:0;display:grid;grid-template-columns:1fr 150px;gap:8px 12px}
+.idnet legend{padding:0 6px;font-weight:700;font-size:14px}
+.idnet>div{display:grid;gap:4px;align-content:start}
+#idf{max-width:none}
+@media(max-width:520px){.idnet{grid-template-columns:1fr}}
 #sh .ckm path,#pc .ckm path{stroke-dasharray:16;animation:dr2 .5s .2s ease-out backwards}
 @keyframes dr2{from{stroke-dashoffset:16}}
 .sk{height:84px;border-radius:16px;margin:10px 0;background:linear-gradient(90deg,var(--sf) 25%,var(--line) 50%,var(--sf) 75%);background-size:200% 100%;animation:shm 1.4s linear infinite}
@@ -292,8 +287,628 @@ footer{background:var(--ink);color:#b9c7bf;border:0;padding:56px 0 40px}
 .fc{border-top:1px solid #1f3329;padding-top:20px}
 .sh{border-radius:18px}
 </style>
+<style>.eapp{
+  --ff:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --line-strong:#b9c9c1;--g-hover:#095b35;--star:#c28709;--focus:#b8860b;
+  --tint-green:#e7f3ec;--tint-green-fg:#0b6b3f;
+  --tint-blue:#e1f5fa;--tint-blue-fg:#075b6a;
+  --tint-gold:#f9eed1;--tint-gold-fg:#6a4d07;
+  --tint-warn:#fbf0d4;--tint-warn-fg:#725207;
+  --tint-neutral:#edf2ef;--tint-neutral-fg:#394940;
+  --note-a:#fbf3dd;--note-b:#fffdf7;--note-bd:#eadbb3;
+  --cert-bd:#a9dfeb;--ver-bd:#e6cf8f;
+  --hero-a:#06382a;--hero-b:#0b5738;
+  --shadow:0 1px 2px rgba(10,31,24,.04),0 18px 38px -30px rgba(10,31,24,.32);
+  --shadow-sm:0 1px 2px rgba(10,31,24,.05);
+  position:relative;width:100%;background:var(--bg);color:var(--fg);
+  font:14.5px/1.5 var(--ff);letter-spacing:-.005em;color-scheme:light;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .eapp{
+    --line-strong:#365147;--g-hover:#57dba0;--star:#f2c230;--focus:#f2c230;
+    --tint-green:#102e21;--tint-green-fg:#6fe0a8;
+    --tint-blue:#0c2c34;--tint-blue-fg:#67d9eb;
+    --tint-gold:#332a10;--tint-gold-fg:#f2c230;
+    --tint-warn:#332a11;--tint-warn-fg:#f4cb5a;
+    --tint-neutral:#1a2a23;--tint-neutral-fg:#c8d8cf;
+    --note-a:#2a2514;--note-b:#141d17;--note-bd:#463d20;
+    --cert-bd:#1d4e5a;--ver-bd:#4c401b;
+    --hero-a:#0b2a20;--hero-b:#114030;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 38px -28px rgba(0,0,0,.85);
+    --shadow-sm:0 1px 2px rgba(0,0,0,.3);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"] .eapp{
+  --line-strong:#365147;--g-hover:#57dba0;--star:#f2c230;--focus:#f2c230;
+  --tint-green:#102e21;--tint-green-fg:#6fe0a8;
+  --tint-blue:#0c2c34;--tint-blue-fg:#67d9eb;
+  --tint-gold:#332a10;--tint-gold-fg:#f2c230;
+  --tint-warn:#332a11;--tint-warn-fg:#f4cb5a;
+  --tint-neutral:#1a2a23;--tint-neutral-fg:#c8d8cf;
+  --note-a:#2a2514;--note-b:#141d17;--note-bd:#463d20;
+  --cert-bd:#1d4e5a;--ver-bd:#4c401b;
+  --hero-a:#0b2a20;--hero-b:#114030;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 38px -28px rgba(0,0,0,.85);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.3);
+  color-scheme:dark;
+}
+.eapp.ep{width:auto;min-height:0;background:transparent;font:inherit;letter-spacing:normal;color:inherit}
+.eapp .ic{
+  width:18px;height:18px;flex:none;display:block;
+  fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+}
+.eapp .topbar{position:sticky;top:0;z-index:8;background:var(--bg);padding-top:env(safe-area-inset-top,0px)}
+.eapp .sheet{position:fixed;overflow:auto;overscroll-behavior:contain;padding-bottom:60px;z-index:60}
+.eapp .top-pub{margin:16px 0 8px;padding:14px 16px 8px;border-radius:16px;background:var(--sf2);border:1px solid var(--line)}
+.eapp .top-pub-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:2px}
+.eapp .top-pub-head h3{margin:0;font-size:16px;font-weight:800;letter-spacing:-.02em;color:var(--fg)}
+.eapp .top-pub-head span{font-size:11.5px;color:var(--mut)}
+.eapp .top-pub .tweet-txt,.eapp .top-pub .tweet-quote{margin-left:46px}
+.eapp .top-pub .tweet:last-child{padding-bottom:8px}
+.eapp .limit{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin:12px 0 0 48px;padding:11px 14px;border-radius:12px;background:var(--tint-warn);border:1px solid color-mix(in srgb,var(--y) 34%,var(--line))}
+.eapp .limit b{display:block;font-size:12.5px;font-weight:800;color:var(--tint-warn-fg)}
+.eapp .limit span{display:block;font-size:12px;line-height:1.45;color:var(--mut);margin-top:2px}
+.eapp .tform{display:grid;gap:7px;width:100%;margin-top:auto}
+.eapp .tform label{font-size:11.5px;font-weight:700;color:var(--fg);margin-top:6px}
+.eapp .tform input{min-height:38px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--sf);color:var(--fg);font:500 13px/1.3 var(--ff)}
+.eapp .tform input:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 3px color-mix(in srgb,var(--g) 18%,transparent)}
+.eapp .tform .btn{width:100%}
+.eapp .trust-opt .tmsg{margin:0;font-size:12.5px;color:var(--mut)}
+.eapp .trust-opt .tmsg.bad{color:var(--bad)}
+.eapp .rev-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:10px 0 0 48px}
+.eapp .rmini{appearance:none;border:0;background:none;padding:0;color:var(--mut);font:600 11.5px/1.4 var(--ff);text-decoration:underline;text-underline-offset:2px;cursor:pointer;white-space:nowrap}
+.eapp .rmini:hover{color:var(--fg)}
+.eapp .tweet-av{color:#fff;font-size:12px;font-weight:800;letter-spacing:0}
+.eapp .empty .btn{margin-top:2px}
+.eapp .trust-opt .btn[data-idn]{margin-top:auto}
+.eapp .btn[disabled]{opacity:.6;cursor:default}
+.eapp .plan-chip.gratuit{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.17)}
+.eapp .plan-chip .ic{width:12px;height:12px}
+#pg.ent .pt{display:none}
+#pg.ent .dw{max-width:none;margin:0;padding:0}
+#pubSheet.sheet{position:fixed}
+/* Neutralise les règles globales du site qui collisionnent avec les classes du tableau de bord */
+.eapp .hero{display:block;padding:0}
+.eapp form{max-width:none}
+.eapp button{padding:0;border-radius:0}
+.eapp .rb{padding:2px 0;border-radius:0}
+
+.eapp *{box-sizing:border-box}
+.eapp button,.eapp a,.eapp select,.eapp textarea{font-family:var(--ff)}
+.eapp a{color:inherit}
+.eapp button{cursor:pointer}
+.eapp button:focus-visible,.eapp a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.eapp .topbar{border-bottom:1px solid var(--line);background:var(--bg)}
+.eapp .topbar-in{
+  max-width:1180px;margin:0 auto;padding:0 28px;height:66px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.eapp .brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--fg);border-radius:10px;flex:none}
+.eapp .brand svg{display:block;flex:none}
+.eapp .brand-txt{font-size:21px;font-weight:800;letter-spacing:-.045em;line-height:1}
+.eapp .brand-pill{
+  margin-left:3px;padding:4px 9px;border-radius:999px;background:var(--tint-green);color:var(--tint-green-fg);
+  font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.2;white-space:nowrap;
+}
+.eapp .top-actions{display:flex;align-items:center;gap:4px;min-width:0}
+.eapp .tlink{
+  appearance:none;border:0;background:none;display:inline-flex;align-items:center;gap:6px;
+  padding:8px 10px;border-radius:9px;color:var(--mut);font-size:13px;font-weight:600;letter-spacing:-.005em;line-height:1.2;
+  white-space:nowrap;transition:background-color .15s,color .15s;
+}
+.eapp .tlink:hover{background:var(--sf);color:var(--fg)}
+.eapp .tlink .ic{width:16px;height:16px}
+.eapp .tlink.tedit.on{background:var(--tint-green);color:var(--tint-green-fg)}
+.eapp .tlink.tedit.on:hover{background:var(--tint-green);color:var(--tint-green-fg)}
+.eapp .tsep{width:1px;height:18px;background:var(--line);margin:0 2px;flex:none}
+.eapp .editbar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;
+  padding:13px 16px;border-radius:16px;background:var(--tint-green);border:1px solid color-mix(in srgb,var(--g) 34%,var(--line));color:var(--fg);
+}
+.eapp .editbar[hidden]{display:none}
+.eapp .editbar-info{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
+.eapp .editbar-ico{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none;background:var(--g);color:var(--gt)}
+.eapp .editbar-ico .ic{width:17px;height:17px}
+.eapp .editbar-info b{display:block;font-size:13.5px;font-weight:800;line-height:1.3}
+.eapp .editbar-info span{display:block;font-size:12.5px;line-height:1.42;color:var(--mut);text-wrap:pretty}
+.eapp .editbar-actions{display:flex;align-items:center;gap:8px;flex:none}
+.eapp .editbar .btn .ic{width:15px;height:15px}
+.eapp .wrap{max-width:1180px;margin:0 auto;padding:26px 28px 44px;display:flex;flex-direction:column;gap:18px}
+.eapp .grid{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(300px,1fr);gap:18px;align-items:start}
+.eapp .col-main,.eapp .col-side{display:flex;flex-direction:column;gap:18px;min-width:0}
+.eapp .hero{
+  position:relative;overflow:hidden;border-radius:22px;color:#fff;
+  background:linear-gradient(150deg,var(--hero-a) 0%,var(--hero-b) 100%);
+  box-shadow:0 22px 48px -30px rgba(6,56,42,.65);
+}
+.eapp .hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(520px 320px at 6% 120%,rgba(63,207,142,.16),rgba(63,207,142,0) 72%);
+}
+.eapp .cover{position:relative;height:188px;background:#0b5c45;overflow:hidden}
+.eapp .cover::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,23,14,.26) 0%,rgba(4,23,14,0) 40%,rgba(4,23,14,.34) 100%)}
+.eapp .cover-art{position:absolute;inset:0;background-size:cover;background-position:center}
+.eapp .cover-art svg{display:block;width:100%;height:100%}
+.eapp .cover-art.has-img svg{display:none}
+.eapp .media-btn{
+  position:absolute;right:18px;top:16px;z-index:2;appearance:none;display:none;align-items:center;gap:7px;
+  padding:8px 12px;min-height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.28);
+  background:rgba(6,24,18,.62);color:#fff;font-size:12.5px;font-weight:700;line-height:1.2;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background-color .15s,border-color .15s;
+}
+.eapp .media-btn:hover{background:rgba(6,24,18,.8);border-color:rgba(255,255,255,.48)}
+.eapp .media-btn .ic{width:16px;height:16px}
+.eapp.editing .media-btn{display:inline-flex}
+.eapp .hero-body{
+  position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(248px,300px);
+  gap:20px;align-items:start;padding:0 32px 26px;
+}
+.eapp .pfp-wrap{position:relative;margin-top:-48px;flex:none}
+.eapp .pfp{
+  width:98px;height:98px;border-radius:24px;overflow:hidden;background:#0b6b3f;
+  border:4px solid #0a3c2d;box-shadow:0 14px 28px -16px rgba(0,0,0,.55);
+  background-size:cover;background-position:center;
+}
+.eapp .pfp svg{display:block;width:100%;height:100%}
+.eapp .pfp.has-img svg{display:none}
+.eapp.editing .pfp{border-color:#f2c230}
+.eapp .pfp-edit{
+  position:absolute;right:-8px;bottom:-8px;width:34px;height:34px;border-radius:50%;
+  display:none;place-items:center;border:3px solid var(--hero-a);background:#f2c230;color:#2b2000;
+  box-shadow:0 8px 18px -8px rgba(0,0,0,.6);transition:transform .12s;
+}
+.eapp .pfp-edit:hover{transform:scale(1.06)}
+.eapp .pfp-edit .ic{width:15px;height:15px;stroke-width:2.1}
+.eapp.editing .pfp-edit{display:grid}
+.eapp .hero-main{position:relative;z-index:1;min-width:0;padding-top:16px}
+.eapp .hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.eapp .hero-id{min-width:0}
+.eapp .hero h1{margin:0;font-size:clamp(30px,3.4vw,42px);font-weight:800;line-height:1.02;letter-spacing:-.045em;color:#fff;text-wrap:balance}
+.eapp .hero-meta{margin-top:7px;font-size:13.5px;font-weight:500;color:rgba(255,255,255,.74);display:flex;align-items:center;gap:7px}
+.eapp .hero-meta span{opacity:.6}
+.eapp .hero-chips{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:none;padding-top:4px}
+.eapp .hero-desc{margin:12px 0 0;max-width:64ch;font-size:13.5px;line-height:1.55;color:rgba(255,255,255,.8);text-wrap:pretty}
+.eapp .hero-edit,.eapp .hero-desc-edit{display:none}
+.eapp.editing #companyName,.eapp.editing #heroMeta,.eapp.editing #heroDesc{display:none}
+.eapp.editing .hero-edit{display:grid;gap:10px;margin-top:6px;max-width:520px}
+.eapp.editing .hero-desc-edit{display:block;margin-top:12px;max-width:640px}
+.eapp .fld{display:flex;flex-direction:column;gap:5px;min-width:0}
+.eapp .fld>span{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:10px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:rgba(255,255,255,.64)}
+.eapp .fld em{font-style:normal;letter-spacing:.02em;font-weight:700;color:rgba(255,255,255,.5);font-variant-numeric:tabular-nums}
+.eapp .fld input,.eapp .hero-desc-edit textarea{
+  appearance:none;width:100%;min-height:40px;padding:9px 12px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.08);color:#fff;
+  font:600 14px/1.35 var(--ff);letter-spacing:-.005em;transition:border-color .15s,background-color .15s,box-shadow .15s;
+}
+.eapp .fld input#edName{font-size:20px;font-weight:800;letter-spacing:-.03em;min-height:46px}
+.eapp .hero-desc-edit textarea{resize:vertical;min-height:86px;font-weight:500;line-height:1.5}
+.eapp .fld input::placeholder,.eapp .hero-desc-edit textarea::placeholder{color:rgba(255,255,255,.44)}
+.eapp .fld input:focus,.eapp .hero-desc-edit textarea:focus{outline:none;border-color:#f2c230;background:rgba(255,255,255,.13);box-shadow:0 0 0 3px rgba(242,194,48,.22)}
+.eapp .fld-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.eapp .media-specs{display:none;list-style:none;margin:14px 0 0;padding:11px 13px;border-radius:12px;border:1px dashed rgba(255,255,255,.26);background:rgba(0,0,0,.16);gap:7px}
+.eapp.editing .media-specs{display:grid}
+.eapp .media-specs li{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline;font-size:11.5px;line-height:1.45;color:rgba(255,255,255,.68)}
+.eapp .media-specs b{color:#f2c230;font-weight:700;white-space:nowrap}
+.eapp .plan-chip{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;white-space:nowrap;
+  font-size:12px;font-weight:700;line-height:1.2;color:#fff;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.17);
+}
+.eapp .plan-chip i{display:block;width:6px;height:6px;border-radius:50%;background:#f2c230;flex:none}
+.eapp .vb{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 10px 4px 8px;border-radius:999px;
+  font-size:12px;font-weight:800;line-height:1.2;letter-spacing:.005em;white-space:nowrap;border:1px solid transparent;
+}
+.eapp .vb .ic{width:13px;height:13px;stroke-width:2.7}
+.eapp .vb.vc{background:#20d5ec;color:#04252e;border-color:#0fb3cf}
+.eapp .vb.vv{background:#f2c230;color:#2b2000;border-color:#d4a62a}
+.eapp .vb.vn{background:rgba(255,255,255,.1);color:rgba(255,255,255,.86);border-color:rgba(255,255,255,.2)}
+.eapp .vb.lg{font-size:14px;padding:7px 14px 7px 11px;gap:6px}
+.eapp .vb.lg .ic{width:15px;height:15px}
+.eapp .idcard{
+  position:relative;z-index:1;align-self:start;width:100%;min-width:0;margin-top:18px;padding:16px 18px 15px;border-radius:16px;
+  background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.15);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.eapp .idlabel{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.58)}
+.eapp .idrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:5px}
+.eapp .idrow code{font:600 20px/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.03em;color:#fff;white-space:nowrap}
+.eapp .idcopy{
+  appearance:none;width:36px;height:36px;border-radius:10px;flex:none;display:grid;place-items:center;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;transition:background-color .15s,border-color .15s;
+}
+.eapp .idcopy:hover{background:rgba(255,255,255,.19);border-color:rgba(255,255,255,.32)}
+.eapp .idcopy .ic{width:17px;height:17px}
+.eapp .idcard p{margin:8px 0 0;font-size:12px;line-height:1.5;color:rgba(255,255,255,.64);text-wrap:pretty}
+.eapp .kpis{display:grid;grid-template-columns:1.25fr 1fr 1fr 1.08fr;gap:14px}
+.eapp .kpi{
+  display:flex;flex-direction:column;min-width:0;padding:17px 19px 15px;border-radius:18px;
+  background:var(--sf);border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.eapp .kpi-note{background:linear-gradient(140deg,var(--note-a) 0%,var(--note-b) 88%);border-color:var(--note-bd)}
+.eapp .kpi-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px;font-size:12.5px;font-weight:600;color:var(--mut)}
+.eapp .kpi-ico{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;flex:none}
+.eapp .kpi-ico .ic{width:16px;height:16px}
+.eapp .kpi-ico.gold{background:rgba(212,166,42,.18);color:var(--star);font-size:14px;line-height:1}
+.eapp .kpi-ico.green{background:var(--tint-green);color:var(--tint-green-fg)}
+.eapp .kpi-ico.warn{background:var(--tint-warn);color:var(--tint-warn-fg)}
+.eapp .kpi-ico.blue{background:var(--tint-blue);color:var(--tint-blue-fg)}
+.eapp .kpi-val{
+  display:flex;align-items:baseline;gap:2px;margin:0;color:var(--fg);
+  font-size:36px;font-weight:800;line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums;
+}
+.eapp .kpi-val span{font-size:14.5px;font-weight:700;color:var(--mut);letter-spacing:-.01em}
+.eapp .kpi-foot{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:10px;min-height:22px;font-size:12px;color:var(--mut);line-height:1.35}
+.eapp .kpi-prog{height:6px;margin-top:12px;border-radius:999px;background:color-mix(in srgb,var(--line) 65%,transparent);overflow:hidden}
+.eapp .kpi-prog i{display:block;height:100%;border-radius:999px;background:var(--g);transition:width .35s ease}
+.eapp .chip{
+  display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;white-space:nowrap;
+  font-size:11px;font-weight:700;line-height:1.45;letter-spacing:.005em;
+}
+.eapp .chip.green{background:var(--tint-green);color:var(--tint-green-fg)}
+.eapp .chip.gold{background:var(--tint-gold);color:var(--tint-gold-fg)}
+.eapp .chip.warn{background:var(--tint-warn);color:var(--tint-warn-fg)}
+.eapp .chip.neutral{background:var(--tint-neutral);color:var(--tint-neutral-fg)}
+.eapp .chip.blue{background:var(--tint-blue);color:var(--tint-blue-fg)}
+.eapp .stars{position:relative;display:inline-block;font-size:13px;line-height:1;letter-spacing:1px;white-space:nowrap;vertical-align:1px}
+.eapp .stars-bg{color:color-mix(in srgb,var(--line-strong) 72%,transparent)}
+.eapp .stars-fg{position:absolute;left:0;top:0;bottom:0;overflow:hidden;color:var(--star);white-space:nowrap}
+.eapp .card{
+  min-width:0;padding:22px 24px;border-radius:20px;background:var(--sf);border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.eapp .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px}
+.eapp .card h2{margin:0;color:var(--fg);font-size:21px;font-weight:800;line-height:1.15;letter-spacing:-.035em}
+.eapp .card h2.h-sm{font-size:17.5px;letter-spacing:-.03em}
+.eapp .sub{margin:5px 0 0;font-size:13px;line-height:1.45;color:var(--mut);text-wrap:pretty}
+.eapp .filters{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--sf2);border:1px solid var(--line);flex:none}
+.eapp .fbtn{
+  appearance:none;border:0;background:none;display:inline-flex;align-items:center;gap:5px;
+  padding:6px 12px;min-height:28px;border-radius:999px;color:var(--mut);
+  font-size:12px;font-weight:700;line-height:1.2;letter-spacing:-.005em;white-space:nowrap;transition:background-color .15s,color .15s;
+}
+.eapp .fbtn:hover{color:var(--fg)}
+.eapp .fbtn.on{background:var(--fg);color:var(--bg)}
+.eapp .fbtn .n{font-variant-numeric:tabular-nums;opacity:.72}
+.eapp .rlist{display:flex;flex-direction:column}
+.eapp .rev{padding:18px 0;border-top:1px solid var(--line)}
+.eapp .rev:first-child{border-top:0;padding-top:6px}
+.eapp .rev:last-child{padding-bottom:2px}
+.eapp .rev-head{display:flex;align-items:center;gap:10px}
+.eapp .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:12.5px;font-weight:800;letter-spacing:.01em}
+.eapp .av.green{background:var(--tint-green);color:var(--tint-green-fg)}
+.eapp .av.blue{background:var(--tint-blue);color:var(--tint-blue-fg)}
+.eapp .av.gold{background:var(--tint-gold);color:var(--tint-gold-fg)}
+.eapp .av.neutral{background:var(--tint-neutral);color:var(--tint-neutral-fg)}
+.eapp .rev-who{display:flex;flex-direction:column;flex:1;min-width:0}
+.eapp .rev-who b{font-size:14px;font-weight:700;line-height:1.25}
+.eapp .rev-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:1px;font-size:12px;color:var(--mut);line-height:1.4}
+.eapp .rev-meta .stars{font-size:11.5px}
+.eapp .rev-meta .dot{opacity:.55}
+.eapp .rev-head>.chip{flex:none}
+.eapp .rev-txt{margin:9px 0 0 48px;font-size:14px;line-height:1.55;color:var(--fg);text-wrap:pretty}
+.eapp .rform{display:flex;flex-direction:column;gap:9px;margin:12px 0 0 48px}
+.eapp .rtype{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.eapp .rt{
+  appearance:none;display:flex;align-items:flex-start;gap:9px;text-align:left;padding:9px 11px;border-radius:12px;min-width:0;
+  border:1px solid var(--line);background:var(--sf2);color:var(--mut);
+  transition:border-color .15s,background-color .15s,box-shadow .15s,color .15s;
+}
+.eapp .rt:hover{border-color:var(--line-strong);color:var(--fg)}
+.eapp .rt .ic{width:16px;height:16px;margin-top:1px;flex:none}
+.eapp .rt span{display:flex;flex-direction:column;gap:1px;min-width:0}
+.eapp .rt b{font-size:12.5px;font-weight:800;line-height:1.3;letter-spacing:-.005em;color:var(--fg)}
+.eapp .rt small{font-size:11.5px;line-height:1.38;color:var(--mut);text-wrap:pretty}
+.eapp .rt.on{border-color:var(--g);background:var(--tint-green);box-shadow:0 0 0 2px color-mix(in srgb,var(--g) 18%,transparent)}
+.eapp .rt.on .ic,.eapp .rt.on b{color:var(--tint-green-fg)}
+.eapp .rfield{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+.eapp .rform textarea{
+  appearance:none;display:block;width:100%;min-height:58px;max-height:150px;resize:vertical;
+  padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--sf2);color:var(--fg);
+  font-size:13.5px;font-weight:500;line-height:1.45;letter-spacing:-.005em;transition:border-color .15s,box-shadow .15s,background-color .15s;
+}
+.eapp .rform textarea::placeholder{color:var(--mut);opacity:.82}
+.eapp .rform textarea:focus{outline:none;border-color:var(--g);background:var(--sf);box-shadow:0 0 0 3px color-mix(in srgb,var(--g) 17%,transparent)}
+.eapp .btn{
+  appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:42px;padding:0 16px;border-radius:11px;border:1px solid transparent;
+  font-size:13.5px;font-weight:700;line-height:1.1;letter-spacing:-.01em;white-space:nowrap;
+  transition:background-color .15s,border-color .15s,color .15s,transform .1s;
+}
+.eapp .btn:active{transform:translateY(1px)}
+.eapp .btn.primary{background:var(--g);color:var(--gt)}
+.eapp .btn.primary:hover{background:var(--g-hover)}
+.eapp .btn.outline{background:var(--sf);border-color:var(--line-strong);color:var(--fg)}
+.eapp .btn.outline:hover{border-color:var(--g);color:var(--g)}
+.eapp .btn.sm{min-height:38px;padding:0 14px;border-radius:10px;font-size:13px}
+.eapp .reply{margin:11px 0 0 48px;padding:11px 14px;border-radius:12px;background:var(--tint-green);border:1px solid color-mix(in srgb,var(--g) 22%,var(--line))}
+.eapp .reply.public{background:var(--tint-gold);border-color:color-mix(in srgb,var(--y) 36%,var(--line))}
+.eapp .reply b{display:flex;align-items:center;gap:5px;margin-bottom:4px;font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--tint-green-fg)}
+.eapp .reply.public b{color:var(--tint-gold-fg)}
+.eapp .reply b .ic{width:12px;height:12px;stroke-width:2.2}
+.eapp .reply p{margin:0;font-size:13.5px;line-height:1.5;color:var(--fg);text-wrap:pretty}
+.eapp .rnote{display:block;margin-top:6px;font-size:11.5px;line-height:1.4;color:var(--mut)}
+.eapp .chip .ic{width:11px;height:11px;stroke-width:2.2}
+.eapp .rfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:2px;padding-top:14px;border-top:1px solid var(--line)}
+.eapp .rfoot .sub{margin:0}
+.eapp .linkbtn{
+  appearance:none;border:0;background:none;padding:0;display:inline-flex;align-items:center;gap:5px;
+  color:var(--g);font-size:13px;font-weight:700;line-height:1.3;letter-spacing:-.005em;text-decoration:none;white-space:nowrap;
+}
+.eapp .linkbtn:hover{text-decoration:underline;text-underline-offset:3px}
+.eapp .linkbtn .ic{width:15px;height:15px}
+.eapp .empty{display:flex;flex-direction:column;align-items:flex-start;padding:10px 0 12px}
+.eapp .empty .ok{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;margin-bottom:9px;background:var(--tint-green);color:var(--tint-green-fg)}
+.eapp .empty .ok .ic{width:19px;height:19px}
+.eapp .empty b{font-size:14.5px;font-weight:700}
+.eapp .empty p{margin:3px 0 12px;font-size:13px;color:var(--mut)}
+.eapp .trust-panel{
+  display:flex;flex-direction:column;gap:15px;padding:20px;border-radius:16px;border:1px solid var(--line);
+  background:var(--sf2);
+}
+.eapp .trust-panel.cert{background:linear-gradient(135deg,var(--tint-blue) 0%,var(--sf) 82%);border-color:var(--cert-bd)}
+.eapp .trust-panel.ver{background:linear-gradient(135deg,var(--tint-gold) 0%,var(--sf) 82%);border-color:var(--ver-bd)}
+.eapp .trust-main{display:flex;align-items:flex-start;gap:14px}
+.eapp .trust-mark{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none}
+.eapp .trust-mark .ic{width:23px;height:23px}
+.eapp .trust-panel.cert .trust-mark{background:var(--tint-blue-fg);color:var(--tint-blue)}
+.eapp .trust-panel.ver .trust-mark{background:var(--tint-gold-fg);color:var(--tint-gold)}
+.eapp .trust-copy{min-width:0}
+.eapp .trust-badges{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:8px}
+.eapp .trust-title{font-size:15.5px;font-weight:800;line-height:1.3;letter-spacing:-.02em;color:var(--fg);text-wrap:pretty}
+.eapp .trust-copy p{margin:4px 0 0;font-size:13.5px;line-height:1.55;color:var(--mut);text-wrap:pretty}
+.eapp .trust-copy p b{color:var(--fg);font-weight:700}
+.eapp .trust-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;
+  padding-top:13px;border-top:1px dashed color-mix(in srgb,var(--line-strong) 78%,transparent);
+}
+.eapp .note{display:inline-flex;align-items:flex-start;gap:7px;font-size:12.5px;line-height:1.45;color:var(--mut);max-width:46ch;text-wrap:pretty}
+.eapp .note .ic{width:15px;height:15px;margin-top:1px;color:var(--mut)}
+.eapp .trust-options{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.eapp .trust-opt{
+  display:flex;flex-direction:column;align-items:flex-start;gap:11px;min-width:0;padding:18px;border-radius:16px;
+  background:var(--sf2);border:1px solid var(--line);
+}
+.eapp .to-top{display:flex;align-items:center;gap:10px}
+.eapp .to-ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none}
+.eapp .to-ico .ic{width:19px;height:19px}
+.eapp .to-ico.blue{background:var(--tint-blue);color:var(--tint-blue-fg)}
+.eapp .to-ico.gold{background:var(--tint-gold);color:var(--tint-gold-fg)}
+.eapp .to-top b{display:block;font-size:13.5px;font-weight:700;line-height:1.3}
+.eapp .to-top small{display:block;font-size:11.5px;color:var(--mut);line-height:1.35}
+.eapp .trust-opt p{margin:0;font-size:12.5px;line-height:1.5;color:var(--mut);text-wrap:pretty}
+.eapp .trust-opt .btn{margin-top:auto}
+.eapp .trust-rule{margin:13px 0 0}
+.eapp .dist .card-head{align-items:flex-start;margin-bottom:6px}
+.eapp .dist .score{display:flex;align-items:baseline;gap:2px;color:var(--fg);font-size:26px;font-weight:800;line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.eapp .dist .score span{font-size:12.5px;font-weight:700;color:var(--mut);letter-spacing:0}
+.eapp .bars{display:grid;gap:10px;margin-top:16px}
+.eapp .bar{display:grid;grid-template-columns:13px 13px minmax(0,1fr) 22px;align-items:center;gap:8px;font-size:12.5px;line-height:1;color:var(--mut);font-variant-numeric:tabular-nums}
+.eapp .bar .bnum{font-weight:700;color:var(--fg);text-align:right}
+.eapp .bar .star{width:13px;height:13px;color:var(--star);fill:currentColor;stroke:none}
+.eapp .track{height:8px;border-radius:999px;background:color-mix(in srgb,var(--line) 62%,transparent);overflow:hidden}
+.eapp .track i{display:block;height:100%;border-radius:999px;background:var(--g)}
+.eapp .bcount{text-align:right}
+.eapp .tools .chip.gold{align-self:flex-start;flex:none;margin-top:1px}
+.eapp .tool-list{display:grid;gap:2px;margin-top:4px}
+.eapp .tool{display:flex;align-items:center;gap:10px;padding:7px 0;min-width:0}
+.eapp .tool-ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--tint-green);color:var(--tint-green-fg)}
+.eapp .tool-ico .ic{width:17px;height:17px}
+.eapp .tool-txt{display:flex;flex-direction:column;flex:1;min-width:0}
+.eapp .tool-txt b{font-size:13.5px;font-weight:700;line-height:1.3}
+.eapp .tool-txt small{font-size:12px;line-height:1.35;color:var(--mut)}
+.eapp .tool>.chip{flex:none}
+.eapp .invite{margin-top:12px;padding-top:14px;border-top:1px solid var(--line)}
+.eapp .invite-label{margin-bottom:7px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.eapp .invite-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 7px 7px 12px;border-radius:11px;background:var(--sf2);border:1px solid var(--line)}
+.eapp .invite-row code{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--fg);font:500 12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.eapp .icon-sq{
+  appearance:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex:none;
+  background:var(--sf);border:1px solid var(--line);color:var(--mut);transition:border-color .15s,color .15s;
+}
+.eapp .icon-sq:hover{border-color:var(--g);color:var(--g)}
+.eapp .icon-sq .ic{width:15px;height:15px}
+.eapp .acct-list{display:grid;margin-top:9px}
+.eapp .acct{
+  appearance:none;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--fg);
+  font-size:13.5px;font-weight:600;line-height:1.3;text-align:left;
+}
+.eapp .acct>span{display:inline-flex;align-items:center;gap:9px}
+.eapp .acct .ic{width:17px;height:17px;color:var(--mut)}
+.eapp .acct .chev{width:15px;height:15px;color:var(--mut);transition:transform .15s}
+.eapp .acct:hover .chev{transform:translateX(2px)}
+.eapp .acct:hover>span{text-decoration:underline;text-underline-offset:3px}
+.eapp .acct.danger{color:var(--bad)}
+.eapp .acct.danger .ic{color:var(--bad)}
+.eapp .pubfeed .card-head{align-items:flex-start;margin-bottom:6px}
+.eapp .pubfeed .linkbtn{flex:none;margin-top:2px}
+.eapp .pub-empty{display:flex;align-items:flex-start;gap:11px;margin-top:8px;padding:13px 14px;border-radius:13px;background:var(--sf2);border:1px dashed var(--line-strong)}
+.eapp .pub-empty .ic{width:18px;height:18px;color:var(--mut);margin-top:1px;flex:none}
+.eapp .pub-empty p{margin:0;font-size:12.5px;line-height:1.5;color:var(--mut);text-wrap:pretty}
+.eapp .pub-empty b{display:block;font-size:13px;color:var(--fg);font-weight:700}
+.eapp .tweet{padding:14px 0;border-top:1px solid var(--line)}
+.eapp .tweet:first-child{border-top:0;padding-top:8px}
+.eapp .tweet:last-child{padding-bottom:2px}
+.eapp .tweet-head{display:flex;align-items:center;gap:10px;min-width:0}
+.eapp .tweet-av{width:36px;height:36px;border-radius:50%;overflow:hidden;flex:none;background:#0b6b3f;background-size:cover;background-position:center;display:grid;place-items:center}
+.eapp .tweet-av svg{width:100%;height:100%;display:block}
+.eapp .tweet-av.has-img svg{display:none}
+.eapp .tweet-who{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;flex:1}
+.eapp .tweet-who b{font-size:13.5px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+.eapp .tweet-who .vb{transform:scale(.86);transform-origin:left center}
+.eapp .tweet-handle{font-size:12px;color:var(--mut)}
+.eapp .tweet-pin{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--mut);flex:none;white-space:nowrap}
+.eapp .tweet-pin .ic{width:13px;height:13px}
+.eapp .tweet-txt{margin:9px 0 0 46px;font-size:14px;line-height:1.55;color:var(--fg);text-wrap:pretty}
+.eapp .tweet-quote{margin:10px 0 0 46px;padding:11px 13px;border-radius:13px;border:1px solid var(--line);background:var(--sf2)}
+.eapp .tq-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--mut)}
+.eapp .tq-head b{font-size:12.5px;font-weight:700;color:var(--fg)}
+.eapp .tq-head .stars{font-size:11px}
+.eapp .tweet-quote p{margin:5px 0 0;font-size:13px;line-height:1.5;color:var(--mut);text-wrap:pretty}
+.eapp .sheet{position:absolute;inset:0;z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:34px 24px;background:rgba(4,14,10,.64);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.eapp .sheet[hidden]{display:none}
+.eapp .sheet-card{width:min(760px,100%);background:var(--bg);color:var(--fg);border-radius:22px;border:1px solid var(--line);box-shadow:0 40px 90px -30px rgba(0,0,0,.6);overflow:hidden}
+.eapp .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 20px;border-bottom:1px solid var(--line);background:var(--sf)}
+.eapp .sheet-kicker{font-size:10px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
+.eapp .sheet-head h2{margin:0;font-size:18px;font-weight:800;letter-spacing:-.03em;line-height:1.15;color:var(--fg)}
+.eapp .sheet-close{width:34px;height:34px}
+.eapp .pub-cover{position:relative;height:168px;background:#0b5c45;overflow:hidden}
+.eapp .pub-cover .cover-art{position:absolute;inset:0}
+.eapp .pub-cover::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,23,14,.2) 0%,rgba(4,23,14,0) 45%,rgba(4,23,14,.3) 100%)}
+.eapp .pub-info{padding:0 22px 18px;background:var(--sf);border-bottom:1px solid var(--line)}
+.eapp .pub-pfp{position:relative;width:82px;height:82px;border-radius:20px;overflow:hidden;margin-top:-42px;border:4px solid var(--sf);background:#0b6b3f;background-size:cover;background-position:center;box-shadow:0 10px 22px -12px rgba(0,0,0,.45)}
+.eapp .pub-pfp svg{display:block;width:100%;height:100%}
+.eapp .pub-pfp.has-img svg{display:none}
+.eapp .pub-name{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.eapp .pub-name h3{margin:0;font-size:21px;font-weight:800;letter-spacing:-.035em;line-height:1.1;color:var(--fg)}
+.eapp .pub-meta{margin-top:4px;font-size:12.5px;color:var(--mut)}
+.eapp .pub-desc{margin:9px 0 0;font-size:13.5px;line-height:1.55;color:var(--fg);max-width:62ch;text-wrap:pretty}
+.eapp .pub-feed{padding:16px 22px 18px;background:var(--bg)}
+.eapp .pub-feed-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.eapp .pub-feed-head h4{margin:0;font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:var(--fg)}
+.eapp .pub-feed-head span{font-size:11.5px;color:var(--mut)}
+.eapp .pub-note{display:flex;align-items:center;gap:7px;margin:0 0 4px;font-size:12px;line-height:1.45;color:var(--mut)}
+.eapp .pub-note .ic{width:14px;height:14px;flex:none}
+.eapp .pub-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}
+.eapp .pub-foot b{color:var(--fg);font-weight:700}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.eapp .reveal{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+.eapp .kpis .kpi:nth-child(1){animation-delay:.04s}
+.eapp .kpis .kpi:nth-child(2){animation-delay:.08s}
+.eapp .kpis .kpi:nth-child(3){animation-delay:.12s}
+.eapp .kpis .kpi:nth-child(4){animation-delay:.16s}
+.eapp .col-main>.card:nth-child(1){animation-delay:.10s}
+.eapp .col-main>.card:nth-child(2){animation-delay:.16s}
+.eapp .col-side>.card:nth-child(1){animation-delay:.12s}
+.eapp .col-side>.card:nth-child(2){animation-delay:.18s}
+.eapp .col-side>.card:nth-child(3){animation-delay:.24s}
+@media(max-width:1040px){
+  .eapp .wrap{padding:22px 22px 40px}
+  .eapp .hero-body{grid-template-columns:auto minmax(0,1fr)}
+  .eapp .idcard{grid-column:1/-1;margin-top:0}
+  .eapp .kpis{grid-template-columns:1fr 1fr}
+  .eapp .grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+  .eapp .topbar-in{padding:0 14px;height:60px;gap:6px}
+.eapp .brand{gap:7px}
+.eapp .brand svg{width:27px;height:27px}
+.eapp .brand-txt{font-size:19px}
+.eapp .brand-pill{display:none}
+.eapp .top-actions{gap:2px}
+.eapp .tlink{padding:8px 7px;font-size:12px;gap:5px}
+.eapp .tlink .ic{width:15px;height:15px}
+.eapp .tlink[data-act="fiche"] span,.eapp .tlink[data-act="logout"] span{display:none}
+.eapp .tsep{display:none}
+.eapp .wrap{padding:16px 16px 36px;gap:14px}
+.eapp .editbar{flex-direction:column;align-items:stretch;gap:10px;padding:12px 13px}
+.eapp .editbar-info{align-items:flex-start}
+.eapp .editbar-actions .btn{flex:1}
+.eapp .fld-row{grid-template-columns:1fr}
+.eapp .hero{border-radius:20px}
+.eapp .cover{height:148px}
+.eapp .media-btn{right:12px;top:12px;padding:7px 10px;font-size:12px}
+.eapp .hero-body{grid-template-columns:1fr;gap:13px;padding:0 16px 18px}
+.eapp .pfp-wrap{z-index:2;width:max-content;margin-top:-42px}
+.eapp .pfp{width:84px;height:84px;border-radius:21px}
+.eapp .hero-main{padding-top:0}
+.eapp .hero-top{flex-direction:column;gap:9px}
+.eapp .hero h1{font-size:31px;line-height:1.04}
+.eapp .hero-meta{font-size:13px;margin-top:6px}
+.eapp .hero-chips{padding-top:0}
+.eapp .hero-desc{font-size:13px;margin-top:10px}
+.eapp .idcard{padding:14px 16px 13px;margin-top:2px}
+.eapp .idrow code{font-size:19px}
+.eapp .idcard p{font-size:11.5px;margin-top:6px}
+.eapp .kpis{grid-template-columns:1fr 1fr;gap:10px}
+.eapp .kpi{padding:15px 15px 13px;border-radius:16px}
+.eapp .kpi-head{font-size:12px;margin-bottom:9px;gap:6px}
+.eapp .kpi-ico{width:28px;height:28px;border-radius:9px}
+.eapp .kpi-val{font-size:31px}
+.eapp .kpi-foot{font-size:11.5px;gap:6px;margin-top:8px}
+.eapp .grid{grid-template-columns:1fr;gap:14px}
+.eapp .col-main,.eapp .col-side{gap:14px}
+.eapp .card{padding:18px 16px;border-radius:18px}
+.eapp .card h2{font-size:19.5px}
+.eapp .card h2.h-sm{font-size:17px}
+.eapp .card-head{gap:10px}
+.eapp .reviews .card-head{flex-direction:column;align-items:stretch;gap:12px}
+.eapp .filters{align-self:flex-start}
+.eapp .rev{padding:16px 0}
+.eapp .rev:first-child{padding-top:4px}
+.eapp .rev-txt{margin-left:0;font-size:13.5px;margin-top:10px}
+.eapp .rform{margin-left:0;margin-top:11px}
+.eapp .rtype{grid-template-columns:1fr;gap:7px}
+.eapp .rfield{grid-template-columns:1fr;gap:8px}
+.eapp .rform .btn{width:100%}
+.eapp .reply{margin-left:0;padding:10px 12px}
+.eapp .rfoot{flex-direction:column;align-items:flex-start;gap:5px}
+.eapp .trust-panel{padding:16px}
+.eapp .trust-main{flex-direction:column;gap:11px}
+.eapp .trust-mark{width:42px;height:42px;border-radius:13px}
+.eapp .trust-title{font-size:14.5px}
+.eapp .trust-copy p{font-size:13px}
+.eapp .trust-foot{flex-direction:column;align-items:flex-start;gap:10px}
+.eapp .trust-options{grid-template-columns:1fr;gap:12px}
+.eapp .trust-opt{padding:16px}
+.eapp .bars{gap:9px}
+.eapp .tool{padding:6px 0}
+.eapp .pubfeed .card-head{flex-direction:column;align-items:flex-start;gap:6px}
+.eapp .tweet-pin{display:none}
+.eapp .tweet-txt,.eapp .tweet-quote{margin-left:0}
+.eapp .sheet{padding:10px}
+.eapp .sheet-card{border-radius:18px}
+.eapp .sheet-head{padding:12px 14px}
+.eapp .pub-cover{height:112px}
+.eapp .pub-info{padding:0 15px 14px}
+.eapp .pub-pfp{width:70px;height:70px;border-radius:17px;margin-top:-36px}
+.eapp .pub-name h3{font-size:18px}
+.eapp .pub-feed{padding:13px 15px 15px}
+  .eapp .top-pub .tweet-txt,.eapp .top-pub .tweet-quote{margin-left:0}
+  .eapp .limit{margin-left:0}
+  .eapp .rev-actions{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .eapp *,.eapp *::before,.eapp *::after{animation:none!important;transition:none!important}
+}
+
+
+/* Ajustements intégration production */
+#pubSheet.sheet{position:fixed}
+.eapp .rev-actions .rb{margin-top:0}
+.eapp .trust-opt .btn[data-eidn]{margin-top:auto}
+.eapp.ep .top-pub{margin-top:0}
+.eapp .rform,.eapp .tform{max-width:none}
+.eapp .hero-edit input,.eapp .hero-desc-edit textarea{max-width:100%}
+.eapp .top-pub .tweet:first-of-type{padding-top:2px}
+</style>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-badge" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M19 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h4"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M15 8l4 4-4 4"/><path d="M19 12H9"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 15a2 2 0 0 1-2 2H9l-5 4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M4 17l5-5 4 4 7-8"/><path d="M15 8h5v5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5"/><path d="m21 3-6.5 18-4-8.5L2 8.5z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M2 20h20"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M5 20h14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6.5 7l.8 12a1 1 0 0 0 1 .9h7.4a1 1 0 0 0 1-.9l.8-12"/><path d="M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.3l1.1-1.8h6.2L16.2 6h1.3A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.2"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="m13.5 6.5 3 3"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v4"/><path d="M8 4h8l-1 6 3 3H6l3-3z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</svg>
+
 <header><div class="w"><a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 96 96" aria-hidden="true"><rect x="6" y="6" width="84" height="84" rx="22" fill="#0b6b3f" style="stroke:var(--g);stroke-width:4"/><rect x="24" y="22" width="14" height="52" rx="7" fill="#fff"/><rect x="24" y="22" width="38" height="14" rx="7" fill="#fff"/><path d="M38 52L48 62L66 44" fill="none" stroke="#f2c230" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>Fiable</a><a class="btn cta" href="#inscrire">Inscrire mon entreprise</a><button class="mb" id="mb" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="dr"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button></div></header>
 <main id="top">
 <section class="hero2"><div class="w hg">
@@ -308,7 +923,7 @@ footer{background:var(--ink);color:#b9c7bf;border:0;padding:56px 0 40px}
 <div class="sp-h"><span class="av" style="width:46px;height:46px;font-size:21px">M</span><div><b>Mbolo Auto Services</b><span class="t">Garage automobile à Libreville</span></div></div>
 <div class="sp-n"><b>4,7</b><div><span class="st">★★★★<i class="hs">☆<i>★</i></i></span><small>128 avis</small></div></div>
 <blockquote>Devis respecté, voiture rendue le jour promis.<cite>Clarisse, cliente</cite></blockquote>
-<div class="sp-f"><span class="vb"><svg class="ckm" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Vérifiée</span><span class="sp-id">FIA-E-248100</span></div>
+<div class="sp-f"><span class="vb vc"><svg class="ckm" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Certifié</span><span class="sp-id">FIA-E-248100</span></div>
 <svg class="seal" viewBox="0 0 200 200"><defs><radialGradient id="sg" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#f7de83"/><stop offset=".55" stop-color="#e2b93f"/><stop offset="1" stop-color="#b98a1c"/></radialGradient></defs><circle cx="100" cy="100" r="92" fill="#0b6b3f"/><circle cx="100" cy="100" r="82" fill="url(#sg)"/><circle cx="100" cy="100" r="70" fill="none" stroke="#7a5a10" stroke-opacity=".45" stroke-width="2"/><path d="M62 103l26 26 52-57" fill="none" stroke="#2b2200" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </div></div>
 </div></section>
@@ -325,15 +940,15 @@ footer{background:var(--ink);color:#b9c7bf;border:0;padding:56px 0 40px}
 </div></section>
 
 <section id="tarifs" class="band"><div class="w">
-<div class="shd"><h2>Des outils pour les entreprises, jamais pour la note.</h2><p>Le badge de vérification est gratuit : il s’obtient après contrôle de notre équipe. Un avis ne s’achète pas et ne se supprime pas.</p></div>
+<div class="shd"><h2>Des outils pour les entreprises, jamais pour la note.</h2><p>Les badges sont gratuits et s’obtiennent après contrôle de notre équipe : « Certifié » avec un RCCM ou NIF, « Vérifié » dès 10 000 abonnés cumulés sur Facebook et/ou TikTok. Un avis ne s’achète pas et ne se supprime pas.</p></div>
 <div class="pr">
-<article class="pl fr"><h3>Gratuit</h3><p class="for">Pour exister et être trouvé.</p><div class="p"><b>0</b>FCFA</div><ul><li>Fiche publique : logo, couverture, description</li><li>Badge de vérification, gratuit après contrôle</li><li>3 réponses publiques aux avis par mois</li><li>Lien de la fiche à partager</li></ul><button class="o" data-pay="Gratuit">Commencer</button></article>
+<article class="pl fr"><h3>Gratuit</h3><p class="for">Pour exister et être trouvé.</p><div class="p"><b>0</b>FCFA</div><ul><li>Fiche publique : logo, couverture, description</li><li>Badges « Certifié » et « Vérifié », gratuits après contrôle</li><li>3 réponses publiques aux avis par mois</li><li>Lien de la fiche à partager</li></ul><button class="o" data-pay="Gratuit">Commencer</button></article>
 <article class="pl hl"><h3>Pro</h3><p class="for">Pour un seul lieu : restaurant, agence, boutique.</p><div class="p"><b>20 000</b>FCFA par mois</div><ul><li class="inc">Tout ce qui est dans Gratuit</li><li>Réponses illimitées aux avis</li><li>Alerte à chaque nouvel avis<i>bientôt</i></li><li>Invitations d’avis par lien, SMS et QR code<i>bientôt</i></li><li>Statistiques et widget pour votre site<i>bientôt</i></li></ul><div class="ba"><button data-pay="Pro">Choisir Pro</button><button class="o" data-more="Pro">En savoir plus</button></div></article>
 <article class="pl pm"><h3>Business</h3><p class="for">Pour plusieurs agences ou une équipe.</p><div class="p"><b>60 000</b>FCFA par mois</div><ul><li class="inc">Tout ce qui est dans Pro</li><li>Messages privés aux auteurs d’avis</li><li>Plusieurs agences et plusieurs utilisateurs<i>bientôt</i></li><li>Comparaison avec la concurrence<i>bientôt</i></li><li>Certificat de fiabilité en PDF<i>bientôt</i></li><li>API et gestionnaire dédié<i>bientôt</i></li></ul><div class="ba"><button data-pay="Business">Choisir Business</button><button class="o" data-more="Business">En savoir plus</button></div></article>
 </div></div></section>
 
 <section id="inscrire" class="band wh"><div class="w ig">
-<div><h2>Inscrire mon entreprise</h2><p class="m">L’inscription est gratuite. Ajoutez votre RCCM pour demander le badge « Vérifiée » : il est gratuit et attribué après contrôle.</p></div>
+<div><h2>Inscrire mon entreprise</h2><p class="m">L’inscription est gratuite. Ajoutez votre RCCM pour demander le badge « Certifié » (bleu ciel). Sans RCCM ni NIF, demandez « Vérifié » (doré) avec au moins 10 000 abonnés sur Facebook et/ou TikTok. Les deux sont gratuits et attribués après contrôle.</p></div>
 <form id="reg">
 <div><label for="rn">Nom de l’entreprise</label><input id="rn" required></div>
 <div><label for="rs">Secteur</label><select id="rs"></select></div>
@@ -345,7 +960,7 @@ footer{background:var(--ink);color:#b9c7bf;border:0;padding:56px 0 40px}
 
 <section id="apropos" class="band"><div class="w ag">
 <h2>Des avis vérifiés, qui ne s’achètent pas et ne se suppriment pas.</h2>
-<div><p class="ab">Fiable est né d’un constat simple : trop de personnes se font piéger en payant une entreprise qu’elles ne connaissent pas. Nous rassemblons les avis de vrais clients pour que chacun sache à qui il a affaire avant de payer.</p><p class="ab">Les entreprises financent nos outils, jamais leur note. Le badge de vérification est gratuit et attribué à la main par notre équipe.</p></div>
+<div><p class="ab">Fiable est né d’un constat simple : trop de personnes se font piéger en payant une entreprise qu’elles ne connaissent pas. Nous rassemblons les avis de vrais clients pour que chacun sache à qui il a affaire avant de payer.</p><p class="ab">Les entreprises financent nos outils, jamais leur note. Les badges « Certifié » et « Vérifié » sont gratuits et attribués à la main par notre équipe.</p></div>
 </div></section>
 </main>
 <footer><div class="w fg"><div><div class="fl">Fiable</div><p class="m" style="margin:6px 0 0;color:#8fa398">La confiance, notée.</p></div><div class="fk"><a href="#annuaire">Annuaire</a><a href="#tarifs">Tarifs</a><a href="#apropos">À propos</a><a href="docs.html#charte">Charte des avis</a><a href="docs.html#cgu">Conditions d’utilisation</a><a href="docs.html#confid">Confidentialité</a><a href="docs.html#legal">Mentions légales</a></div></div><div class="w"><p class="fc">© 2026 Fiable. Tous droits réservés à l’équipe Fiable.</p></div></footer>
@@ -376,18 +991,18 @@ D.forEach(function(c,i){c.pid="FIA-E-"+(248100+i*371)});
 function $(i){return document.getElementById(i)}
 function acct(){return '<div style="margin-top:32px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px"><button class="o" id="dl" style="font-size:13px;padding:7px 14px">Télécharger mes données</button><button class="o" id="dd" style="font-size:13px;padding:7px 14px">Supprimer mon compte</button></div>'}
 var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches,NEWN=0,TH=[];
-function fia(s,m,x){return '<svg class="fia'+(x||"")+'" data-m="'+(m||"ok")+'" viewBox="0 0 120 140" width="'+s+'" height="'+Math.round(s*7/6)+'" role="img" aria-label="Fia, la mascotte de Fiable"><g class="fb"><path d="M60 8C78 18 96 21 108 21V70C108 102 86 126 60 136C34 126 12 102 12 70V21C24 21 42 18 60 8Z" fill="#0b6b3f"/><path d="M60 18C74 25 88 28 98 29V70C98 96 80 116 60 125C40 116 22 96 22 70V29C32 28 46 25 60 18Z" fill="#0f8a52"/><g class="eye"><ellipse cx="44" cy="58" rx="9" ry="11" fill="#fff"/><circle class="pu" cx="45" cy="60" r="4.6" fill="#10261a"/></g><g class="eye"><ellipse cx="76" cy="58" rx="9" ry="11" fill="#fff"/><circle class="pu" cx="77" cy="60" r="4.6" fill="#10261a"/></g><circle cx="33" cy="77" r="6" fill="#ffb4a8" opacity=".45"/><circle cx="87" cy="77" r="6" fill="#ffb4a8" opacity=".45"/><path class="mo m-ok" d="M47 80Q60 94 73 80" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><ellipse class="mo m-oh" cx="60" cy="86" rx="6" ry="7.5" fill="#10261a"/><path class="mo m-wo" d="M48 90Q60 79 72 90" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path class="ckm2" d="M47 106L56 115L75 95" fill="none" stroke="#f2c230" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></svg>'}
 function cu(root){if(RM)return;root.querySelectorAll("[data-cu]").forEach(function(e){var to=parseFloat(e.dataset.cu),t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/700);e.textContent=(to*(1-Math.pow(1-k,3))).toFixed(1);if(k<1)requestAnimationFrame(f)})(t0)})}
 function newCount(){var u=TH.reduce(function(a,t){return a+(+t.unread||0)},0);return newRev()+u}
 function newRev(){if(!ME||ME.t!=="ent")return 0;var c=D.filter(function(x){return x.id===ME.cid})[0];if(!c)return 0;var s;try{s=localStorage.getItem("fiable_seen_"+ME.aid)}catch(e){}var b=new Date(s||c.cr||0);return c.r.filter(function(x){return x[6]&&new Date(x[6])>b}).length}
 function seen(){try{localStorage.setItem("fiable_seen_"+ME.aid,new Date().toISOString())}catch(e){}}
-function vbox(c){var h='<h3 style="margin:26px 0 8px">Vérification</h3>';
-if(c.ok)return h+'<p style="margin:0">'+badge(c)+' <span class="m">Votre numéro a été contrôlé.</span></p>';
+function vbox(c){var h='<h3 style="margin:26px 0 8px">Badges de confiance</h3>';
+if(c.vs==="approved")return h+'<p style="margin:0">'+badge(c)+' <span class="m">RCCM/NIF contrôlé par notre équipe'+(c.rc?' : '+esc(c.rc):'')+'.</span></p>';
+h+='<div class="vbx"><b>Badge « Certifié » <span class="m">· avec RCCM ou NIF</span></b><p class="m" style="margin:4px 0 8px">Gratuit. Fournissez votre numéro RCCM ou NIF : notre équipe contrôle le numéro et l’existence de l’entreprise.</p>';
 if(c.vs==="pending")h+='<p class="m" style="margin:0">Demande en cours : nous contrôlons votre RCCM ou NIF.</p>';
-else h+='<form id="rqf" class="sr"><input id="rqn" placeholder="Numéro RCCM ou NIF" required minlength="5" maxlength="40" aria-label="Numéro RCCM ou NIF"><button>Demander</button></form>'+(c.vs==="rejected"?'<p class="m" style="color:var(--bad);margin:8px 0 0">Votre dernière demande a été refusée. Vérifiez le numéro et réessayez.</p>':'');
-if(c.is==="confirmed")h+='<p style="margin:12px 0 0">'+badge(c)+'</p>';
-else if(c.is==="pending"||c.is==="rejected")h+='<div id="idp" class="m" style="margin-top:12px"></div>';
-else h+='<button class="o" data-idn style="margin-top:12px;font-size:14px">Ni RCCM ni NIF ? Confirmer mon identité</button>';
+else h+='<form id="rqf" class="sr"><input id="rqn" placeholder="Numéro RCCM ou NIF" required minlength="5" maxlength="40" aria-label="Numéro RCCM ou NIF"><button>Demander</button></form>'+(c.vs==="rejected"?'<p class="m" style="color:var(--bad);margin:8px 0 0">Votre dernière demande de badge « Certifié » a été refusée. Vérifiez le numéro et réessayez.</p>':'');
+h+='</div>';
+if(c.is==="confirmed")h+='<div class="vbx"><b>Badge « Vérifié »</b><p style="margin:6px 0 0">'+badge(c)+' <span class="m">Pages Facebook/TikTok contrôlées : 10 000 abonnés ou plus.</span></p><p class="m" style="margin:6px 0 0">Le badge « Certifié » reste prioritaire si vous obtenez un RCCM ou NIF.</p></div>';
+else{h+='<div class="vbx"><b>Badge « Vérifié » <span class="m">· sans RCCM ni NIF</span></b><p class="m" style="margin:4px 0 8px">Réservé aux entreprises sans RCCM ni NIF qui totalisent au moins 10 000 abonnés sur leurs pages Facebook et/ou TikTok. Vous fournissez les liens : notre équipe contrôle les pages et les abonnés, puis décide d’attribuer ou non le badge.</p>'+(c.is==="pending"||c.is==="rejected"?'<div id="idp" class="m"></div>':'<button class="o" data-idn style="font-size:14px">Demander le badge « Vérifié »</button>')+'</div>'}
 return h}
 function su(u){return/^(https:\/\/[^\s"'()<>\\]+|cover-[a-z]+\.webp)$/.test(u||"")?u:""}
 var COV=["btp","restauration","automobile","sante"];
@@ -402,7 +1017,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 function avg(c){if(c.nb!=null)return c.nb?c.rs/c.nb:0;return c.r.length?c.r.reduce(function(a,x){return a+x[1]},0)/c.r.length:0}
 function stars(n){var k=Math.round(n*2)/2,f=Math.floor(k);return "★★★★★".slice(0,f)+(k>f?'<i class="hs">☆<i>★</i></i>':"")+"☆☆☆☆☆".slice(0,5-Math.ceil(k))}
 function toast(m){var t=$("t");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display="none"},2600)}
-function badge(c){return c.ok?'<span class="vb"><svg class="ckm" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Vérifiée</span>':(c.is==="confirmed"?'<span class="vb ic">Confirmé</span>':'<span class="vb nv">Non vérifiée</span>')}
+function badge(c){var ck='<svg class="ckm" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';return c.vs==="approved"?'<span class="vb vc">'+ck+'Certifié</span>':(c.is==="confirmed"?'<span class="vb vv">'+ck+'Vérifié</span>':'<span class="vb nv">Non vérifié</span>')}
 var PG=10,CHS,LIST=[],TOTAL=0,SECTS=[];
 function usedSect(){return SECTS}
 function chips(){var u=usedSect(),el=$("chips"),x=el.scrollLeft;if(cur!=="Tous"&&u.indexOf(cur)<0)cur="Tous";CHS=u.join("|");el.innerHTML=["Tous"].concat(u).map(function(s){return '<button class="chip" aria-pressed="'+(s===cur)+'" data-s="'+esc(s)+'">'+esc(s)+'</button>'}).join("");el.scrollLeft=x}
@@ -410,12 +1025,12 @@ function rank(c){return(c.r.reduce(function(a,x){return a+x[1]},0)+10.5)/(c.r.le
 function list(){
 if(usedSect().join("|")!==CHS)chips();
 var a=LIST;
-$("list").innerHTML=a.length?a.map(function(c){var m=avg(c);return '<button class="row" data-id="'+c.id+'"><div class="sc">'+(m?m.toFixed(1):"–")+'<small>'+(c.nb!=null?c.nb:c.r.length)+' avis</small></div><div><b style="display:flex;align-items:center;gap:8px">'+av(c.av,c.n,26)+'<span>'+esc(c.n)+'</span></b><span class="m">'+esc(c.s)+' – '+esc(c.v)+'</span>'+(c.ds?'<div class="m ds">'+esc(c.ds)+'</div>':'')+'<div class="st">'+(m?stars(m):"")+'</div><div style="margin-top:6px">'+badge(c)+'</div></div></button>'}).join("")+(TOTAL>a.length?'<button class="o" id="more" style="width:100%;margin-top:16px">Voir plus ('+(TOTAL-a.length)+')</button>':""):'<div class="fres">'+fia(64,"wo")+'<p class="m">Aucune entreprise trouvée. Inscrivez-la ci-dessous pour recevoir ses premiers avis.</p></div>'}
+$("list").innerHTML=a.length?a.map(function(c){var m=avg(c);return '<button class="row" data-id="'+c.id+'"><div class="sc">'+(m?m.toFixed(1):"–")+'<small>'+(c.nb!=null?c.nb:c.r.length)+' avis</small></div><div><b style="display:flex;align-items:center;gap:8px">'+av(c.av,c.n,26)+'<span>'+esc(c.n)+'</span></b><span class="m">'+esc(c.s)+' – '+esc(c.v)+'</span>'+(c.ds?'<div class="m ds">'+esc(c.ds)+'</div>':'')+'<div class="st">'+(m?stars(m):"")+'</div><div style="margin-top:6px">'+badge(c)+'</div></div></button>'}).join("")+(TOTAL>a.length?'<button class="o" id="more" style="width:100%;margin-top:16px">Voir plus ('+(TOTAL-a.length)+')</button>':""):'<div class="fres"><p class="m">Aucune entreprise trouvée. Inscrivez-la ci-dessous pour recevoir ses premiers avis.</p></div>'}
 function open(id){
 var c=D.filter(function(x){return x.id===id})[0],m=avg(c);
 $("sh").innerHTML='<div style="position:relative"><div class="cvr"'+bg(c.cv||dcv(c.s))+'>'+(!c.cv&&dcv(c.s)?'<span class="ill">Image d’illustration</span>':'')+'</div><button class="o" id="x" aria-label="Fermer" style="position:absolute;top:8px;right:8px;background:var(--bg)">Fermer</button></div><div class="apr">'+av(c.av,c.n,72)+'</div><h2 style="margin-top:8px">'+esc(c.n)+'</h2><p class="m">'+esc(c.s)+' – '+esc(c.v)+' '+badge(c)+'</p><p><span class="st">'+(m?stars(m):"")+'</span> <b>'+(m?'<span data-cu="'+m.toFixed(1)+'">'+m.toFixed(1)+'</span> sur 5':"Pas encore d’avis")+'</b></p>'
-+'<p class="m" style="margin:-6px 0 8px">Identifiant Fiable : <b>'+pid(c)+'</b></p><button class="rb" id="cp" style="margin:-4px 0 10px">Copier le lien de cette fiche</button>'+(c.ok?(c.rc?'<p class="m">RCCM / NIF contrôlé : <b>'+esc(c.rc)+'</b>. Comparez-le aux documents de l’entreprise.</p>':''):c.is==="confirmed"?'<p class="m">Activité réelle confirmée par Fiable. Son RCCM ou NIF n’est pas vérifié.</p>':'<p class="m">Cette entreprise n’a pas encore vérifié son RCCM : prudence avant tout paiement d’avance.</p>')+(c.ds?'<h3 style="margin:16px 0 6px">Ce que fait l’entreprise</h3><p style="margin:0 0 10px;white-space:pre-line">'+esc(c.ds)+'</p>':'<p class="m">Cette entreprise n’a pas encore décrit son service.</p>')
-+c.r.map(function(x,i){return '<div class="rv"><b>'+esc(x[0])+'</b> <span class="st">'+stars(x[1])+'</span><br>'+esc(x[2])+(x[3]?'<div class="m" style="margin-top:6px;padding-left:10px;border-left:3px solid var(--g)"><b>Réponse de l’entreprise :</b> '+esc(x[3])+'</div>':'')+(x[5]?'<button class="rb" data-rp="'+i+'">'+(ME&&x[4]===ME.uid?'Une entreprise me met la pression':'Signaler cet avis')+'</button>':'')+'</div>'}).join("")
++'<p class="m" style="margin:-6px 0 8px">Identifiant Fiable : <b>'+pid(c)+'</b></p><button class="rb" id="cp" style="margin:-4px 0 10px">Copier le lien de cette fiche</button>'+(c.vs==="approved"?(c.rc?'<p class="m">Badge « Certifié » : RCCM / NIF contrôlé : <b>'+esc(c.rc)+'</b>. Comparez-le aux documents de l’entreprise.</p>':'<p class="m">Badge « Certifié » : entreprise contrôlée par Fiable.</p>'):c.is==="confirmed"?'<p class="m">Badge « Vérifié » : activité réelle confirmée par Fiable, sans RCCM ni NIF, grâce à ses pages Facebook/TikTok totalisant au moins 10 000 abonnés.</p>':'<p class="m">Aucun badge : cette entreprise n’a pas encore fait contrôler son RCCM/NIF ni ses pages. Prudence avant tout paiement d’avance.</p>')+(c.ds?'<h3 style="margin:16px 0 6px">Ce que fait l’entreprise</h3><p style="margin:0 0 10px;white-space:pre-line">'+esc(c.ds)+'</p>':'<p class="m">Cette entreprise n’a pas encore décrit son service.</p>')+'<div id="pubTop"></div>'
++c.r.map(function(x,i){return '<div class="rv"><b>'+esc(x[0])+'</b> <span class="st">'+stars(x[1])+'</span><br>'+esc(x[2])+(x[3]&&x[8]!=="public"?'<div class="m" style="margin-top:6px;padding-left:10px;border-left:3px solid var(--g)"><b>Réponse de l’entreprise :</b> '+esc(x[3])+'</div>':'')+(x[5]?'<button class="rb" data-rp="'+i+'">'+(ME&&x[4]===ME.uid?'Une entreprise me met la pression':'Signaler cet avis')+'</button>':'')+'</div>'}).join("")
 +'<h3 style="margin:22px 0 10px">Donner votre avis</h3><form id="rf" data-id="'+id+'"><div><label for="a1">Votre prénom</label><input id="a1" required></div><div><label id="a3l">Note</label><input type="hidden" id="a3" value="5"><div class="stp" role="radiogroup" aria-labelledby="a3l">'+[1,2,3,4,5].map(function(v){return '<button type="button" role="radio" class="sb on" data-v="'+v+'" aria-checked="'+(v===5)+'" aria-label="'+v+' sur 5">★</button>'}).join("")+' <span class="m" id="stl">5 – Excellent</span></div></div><div><label for="a4">Votre expérience</label><textarea id="a4" rows="3" required minlength="10"></textarea></div><p class="m" style="margin:0">Connexion obligatoire : votre avis est lié à votre compte vérifié, seul votre prénom s’affiche. En publiant, vous acceptez la <a href="docs.html#charte" target="_blank" rel="noopener">charte des avis</a>.</p><button>Publier mon avis</button></form><p style="margin:14px 0 0"><button class="rb" id="imp">Cette fiche usurpe votre entreprise ? Signalez-le</button></p>';
 $("mo").classList.add("on");
 try{history.replaceState(null,"","#fiche-"+pid(c))}catch(_){}cu($("sh"));
@@ -428,7 +1043,7 @@ $("sh").onsubmit=function(e){e.preventDefault();var f=e.target,c=D.filter(functi
 if(!ME){AU.step=1;AU.tab="in";AU.type="par";auth();toast("Connectez-vous pour publier un avis.");return}if(ME.t==="ent"&&ME.cid===c.id){toast("Vous ne pouvez pas noter votre propre entreprise.");return}c.r.push([$("a1").value.trim(),+$("a3").value,$("a4").value.trim(),"",ME.uid]);list();open(c.id);toast("Avis publié. Merci !")};
 $("reg").onsubmit=function(e){e.preventDefault();var rr=$("rr").value.trim();
 D.unshift({id:nid++,n:$("rn").value.trim(),s:$("rs").value,v:$("rc").value.trim(),ok:0,r:[]});
-e.target.reset();cur="Tous";chips();list();toast(rr?"Entreprise inscrite. Vérification du RCCM en cours.":"Entreprise inscrite.");location.hash="annuaire"};
+e.target.reset();cur="Tous";chips();list();toast("Entreprise inscrite.");location.hash="annuaire"};
 document.querySelectorAll("[data-pay]").forEach(function(b){b.onclick=function(){if(b.dataset.pay==="Gratuit"){if(ME){ME.t==="ent"?dash(1):myspace(1);return}location.hash="inscrire";toast("C’est gratuit : inscrivez votre entreprise ci-dessous.")}else toast("Offre "+b.dataset.pay+" : le paiement Mobile Money sera branché ici.")}});
 var INFO={Pro:{p:"20 000 FCFA par mois",s:"Pour une entreprise avec un seul lieu : un restaurant, une agence, une boutique.",l:[["Répondre à tous les avis","Sans limite. Vous pouvez remercier ou vous expliquer en public, mais jamais supprimer un avis."],["Être prévenu tout de suite (bientôt)","Une alerte à chaque nouvel avis, pour réagir vite."],["Demander des avis à vos clients (bientôt)","Envoyez un lien par SMS ou affichez un QR code dans votre boutique."],["Suivre votre note (bientôt)","Voir si elle monte ou baisse, et afficher votre note sur votre propre site."]]},Business:{p:"60 000 FCFA par mois",s:"Pour une entreprise avec plusieurs agences ou une équipe. Tout ce qui est dans Pro est inclus.",l:[["Messages privés aux auteurs d’avis","Réglez un litige discrètement : seul l’auteur de l’avis voit votre message. Il peut répondre, bloquer l’entreprise ou signaler la conversation."],["Plusieurs agences (bientôt)","Chaque agence a sa propre note. Le dirigeant voit tout au même endroit."],["Plusieurs personnes sur le compte (bientôt)","Chacun se connecte avec son accès : le directeur voit tout, un responsable répond seulement aux avis de son agence."],["Comparer avec la concurrence (bientôt)","Voir la note des entreprises du même secteur et comment elle évolue."],["Un certificat de fiabilité (bientôt)","Un document PDF à montrer à un client, un partenaire ou une banque."],["Relier Fiable à vos outils (bientôt)","Pour les équipes techniques : vos avis peuvent alimenter vos logiciels (on parle d’API)."],["Un interlocuteur dédié","Une personne chez Fiable pour vous accompagner."]]}};
 function more(k){var i=INFO[k];
@@ -452,7 +1067,7 @@ var ME=null,AU={tab:"in",type:"ent",ch:"mail",step:1,n:"",p:"",s:SECT[0],v:"",ci
 function mc(){return D.filter(function(x){return x.id===ME.cid})[0]}
 function ACC(){var c=document.querySelector(".cta"),n=document.querySelector('.dn a[href="#inscrire"]'),z=$("inscrire");var k=newCount(),pl=k?' <span class="np" aria-label="'+k+' nouveautés">'+k+'</span>':'';$("acc").innerHTML=ME?"Mon espace"+pl:"Se connecter";c.innerHTML=ME?"Mon espace"+pl:"Inscrire mon entreprise";c.setAttribute("href",ME?"#compte":"#inscrire");if(n)n.style.display=ME?"none":"";if(z)z.style.display=ME?"none":""}
 function myspace(first){var mine=[];D.forEach(function(c){c.r.forEach(function(x,i){if(x[4]===ME.uid)mine.push([c,i,x])})});
-var h='<h1 style="font-size:clamp(26px,6vw,36px);margin:22px 0 8px">Mon espace</h1><p class="m" style="margin:0">Compte particulier vérifié par e-mail ou WhatsApp.</p>'+uedit()+inbox()+'<div class="idc"><span class="m">Mon identifiant Fiable</span><b>'+ME.uid+'</b><span class="m">Il prouve que votre compte existe. Il ne montre ni votre nom ni vos coordonnées.</span></div><h3 style="margin:26px 0 4px">Mes avis ('+mine.length+')</h3>'+(mine.length?mine.map(function(t){var c=t[0],x=t[2];return '<div class="rv"><b>'+esc(c.n)+'</b> <span class="st">'+stars(x[1])+'</span><br>'+esc(x[2])+(x[3]?'<div class="m" style="margin-top:6px;padding-left:10px;border-left:3px solid var(--g)"><b>Réponse de l’entreprise :</b> '+esc(x[3])+'</div>':'')+'<div style="margin-top:8px"><button class="o" data-del="'+c.id+':'+t[1]+'" style="padding:5px 12px;font-size:13px">Supprimer mon avis</button></div></div>'}).join(""):'<p class="m">Vous n’avez pas encore publié d’avis. Trouvez une entreprise dans l’annuaire et partagez votre expérience.</p>')+'<h3 style="margin:26px 0 4px">Ce que vous pouvez faire</h3>'+[["Noter une entreprise et commenter",1],["Modifier ou supprimer vos propres avis",1],["Signaler un avis ou une entreprise suspecte",1],["Répondre aux avis et voir des statistiques",0]].map(function(t){return '<div class="lk"><span>'+t[0]+'</span>'+(t[1]?'<span class="tg" style="background:var(--g);color:var(--gt)">Oui</span>':'<span class="tg">Réservé aux entreprises</span>')+'</div>'}).join("");
+var h='<h1 style="font-size:clamp(26px,6vw,36px);margin:22px 0 8px">Mon espace</h1><p class="m" style="margin:0">Compte particulier vérifié par e-mail ou WhatsApp.</p>'+uedit()+inbox()+'<div class="idc"><span class="m">Mon identifiant Fiable</span><b>'+ME.uid+'</b><span class="m">Il prouve que votre compte existe. Il ne montre ni votre nom ni vos coordonnées.</span></div><h3 style="margin:26px 0 4px">Mes avis ('+mine.length+')</h3>'+(mine.length?mine.map(function(t){var c=t[0],x=t[2];return '<div class="rv"><b>'+esc(c.n)+'</b> <span class="st">'+stars(x[1])+'</span><br>'+esc(x[2])+(x[3]?(x[8]==="public"?'<div class="m" style="margin-top:6px;padding-left:10px;border-left:3px solid var(--y)"><b>Réponse publique de l’entreprise :</b> '+esc(x[3])+'</div>':'<div class="m" style="margin-top:6px;padding-left:10px;border-left:3px solid var(--g)"><b>Réponse de l’entreprise :</b> '+esc(x[3])+'</div>'):'')+'<div style="margin-top:8px"><button class="o" data-del="'+c.id+':'+t[1]+'" style="padding:5px 12px;font-size:13px">Supprimer mon avis</button></div></div>'}).join(""):'<p class="m">Vous n’avez pas encore publié d’avis. Trouvez une entreprise dans l’annuaire et partagez votre expérience.</p>')+'<h3 style="margin:26px 0 4px">Ce que vous pouvez faire</h3>'+[["Noter une entreprise et commenter",1],["Modifier ou supprimer vos propres avis",1],["Signaler un avis ou une entreprise suspecte",1],["Répondre aux avis et voir des statistiques",0]].map(function(t){return '<div class="lk"><span>'+t[0]+'</span>'+(t[1]?'<span class="tg" style="background:var(--g);color:var(--gt)">Oui</span>':'<span class="tg">Réservé aux entreprises</span>')+'</div>'}).join("");
 $("pc").innerHTML=h+acct();$("pg").classList.add("on");document.body.style.overflow="hidden";if(first)$("pg").scrollTop=0}
 $("vf").onsubmit=function(e){e.preventDefault();var v=$("vi").value.trim().toUpperCase(),o="",c=D.filter(function(x){return pid(x)===v})[0];
 if(c)o='<b>Identifiant valide : entreprise</b><br>'+esc(c.n)+' – '+esc(c.v)+' '+badge(c)+'<br><span class="m">Cet identifiant correspond bien à une entreprise inscrite sur Fiable.</span>';
@@ -489,7 +1104,7 @@ $("pc").innerHTML=h+acct();$("pg").classList.add("on");document.body.style.overf
 $("pc").onclick=function(e){var t=e.target.closest("button");if(!t||!ME)return;var c=mc();
 if(t.hasAttribute("data-up"))more("Pro");
 else if(t.hasAttribute("data-demo")){c.pl=c.pl==="Pro"?"Gratuit":"Pro";dash()}
-else if(t.hasAttribute("data-ver"))toast("Demande envoyée : nous contrôlerons votre RCCM.");
+else if(t.hasAttribute("data-ver"))toast("Cette option est disponible avec l’offre Pro.");
 else if(t.hasAttribute("data-del")){var p=t.dataset.del.split(":"),cc=D.filter(function(x){return x.id===+p[0]})[0];cc.r.splice(+p[1],1);myspace();list();toast("Avis supprimé.")}
 else if(t.hasAttribute("data-cp"))cp(t.dataset.cp)};
 $("pc").onsubmit=function(e){e.preventDefault();var f=e.target,c=mc();c.r[+f.dataset.i][3]=f.querySelector("textarea").value.trim();c.rp=(c.rp||0)+1;dash();toast("Réponse publiée.")};
@@ -506,8 +1121,8 @@ var sb=supabase.createClient(SB_URL,SB_KEY),IDM={},IDN=0;
 function lid(u){return IDM[u]||(IDM[u]=++IDN)}
 D.length=0;$("list").innerHTML='<p class="m">Chargement…</p>';
 
-var CL="id,public_id,name,sector,city,verified,plan,owner_id,created_at,rccm,verification_status,identity_status,avatar_url,cover_url,description,review_count,rating_sum",RV="id,author_id,author_name,rating,body,status,created_at,review_replies(body,created_at)",SEQ=0;
-function mkR(x){var rr=Array.isArray(x.review_replies)?x.review_replies[0]:x.review_replies;return[x.author_name,x.rating,x.body,rr?rr.body:"",(ME&&x.author_id===ME.aid)?ME.uid:x.author_id,x.id,x.created_at,rr?rr.created_at:""]}
+var CL="id,public_id,name,sector,city,verified,plan,owner_id,created_at,rccm,verification_status,identity_status,avatar_url,cover_url,description,review_count,rating_sum",RV="id,author_id,author_name,rating,body,status,created_at,review_replies(body,created_at,kind)",RV0="id,author_id,author_name,rating,body,status,created_at,review_replies(body,created_at)",SEQ=0;
+function mkR(x){var rr=Array.isArray(x.review_replies)?x.review_replies[0]:x.review_replies;return[x.author_name,x.rating,x.body,rr?rr.body:"",(ME&&x.author_id===ME.aid)?ME.uid:x.author_id,x.id,x.created_at,rr?rr.created_at:"",rr?(rr.kind==="public"?"public":"direct"):""]}
 function upsert(c){var k=D.filter(function(x){return x.uuid===c.id})[0];if(!k){k={id:lid(c.id),uuid:c.id,r:[],rp:0,off:0,full:0,got:0};D.push(k)}
 return Object.assign(k,{rc:c.rccm||"",cr:c.created_at,vs:c.verification_status||"none",is:c.identity_status||"none",av:c.avatar_url||"",cv:c.cover_url||"",ds:c.description||"",n:c.name,s:c.sector,v:c.city,ok:c.verified?1:0,pid:c.public_id,pl:c.plan.charAt(0).toUpperCase()+c.plan.slice(1),owner:c.owner_id,nb:c.review_count,rs:c.rating_sum})}
 function addR(k,rows){var have={};k.r.forEach(function(x){have[x[5]]=1});(rows||[]).forEach(function(x){if(x.status==="published"&&!have[x.id])k.r.push(mkR(x))});k.r.sort(function(a,b){return a[6]<b[6]?1:-1})}
@@ -520,10 +1135,13 @@ async function loadData(){D.length=0;LIST=[];
 var s=await sb.rpc("used_sectors");SECTS=SECT.filter(function(x){return(s.data||[]).indexOf(x)>=0});
 if(!await fetchList(false))return;
 if(ME){var o=await sb.from("companies").select(CL+",reviews("+RV+")").eq("owner_id",ME.aid).order("created_at").limit(1);
+if(o.error&&/kind/i.test(o.error.message||""))o=await sb.from("companies").select(CL+",reviews("+RV0+")").eq("owner_id",ME.aid).order("created_at").limit(1);
 if(o.data&&o.data[0]){var k=upsert(o.data[0]),m0=new Date();m0.setDate(1);m0.setHours(0,0,0,0);k.r=[];addR(k,o.data[0].reviews);k.full=1;k.rp=k.r.filter(function(x){return x[7]&&new Date(x[7])>=m0}).length;ME.t="ent";ME.cid=k.id}
-else{ME.t="par";ME.cid=0;var m=await sb.from("companies").select(CL+",reviews!inner("+RV+")").eq("reviews.author_id",ME.aid);(m.data||[]).forEach(function(c){addR(upsert(c),c.reviews)})}}
+else{ME.t="par";ME.cid=0;var m=await sb.from("companies").select(CL+",reviews!inner("+RV+")").eq("reviews.author_id",ME.aid);
+if(m.error&&/kind/i.test(m.error.message||""))m=await sb.from("companies").select(CL+",reviews!inner("+RV0+")").eq("reviews.author_id",ME.aid);(m.data||[]).forEach(function(c){addR(upsert(c),c.reviews)})}}
 list()}
 async function getRev(k){var r=await sb.from("reviews").select(RV).eq("company_id",k.uuid).eq("status","published").order("created_at",{ascending:false}).order("id").range(k.off,k.off+19);
+if(r.error&&/kind/i.test(r.error.message||""))r=await sb.from("reviews").select(RV0).eq("company_id",k.uuid).eq("status","published").order("created_at",{ascending:false}).order("id").range(k.off,k.off+19);
 if(r.error){toast("Avis indisponibles pour le moment.");return}k.off+=r.data.length;k.got=1;addR(k,r.data)}
 var op0=open;open=async function(id){var k=D.filter(function(x){return x.id===id})[0];if(!k)return;if(!k.full&&!k.got&&k.nb)await getRev(k);op0(id);
 if(!k.full&&k.off<k.nb){var h=$("rf")&&$("rf").previousElementSibling;if(h){h.insertAdjacentHTML("beforebegin",'<button class="o" id="mrv" style="width:100%;margin-top:12px">Voir plus d’avis</button>');$("mrv").onclick=async function(e){e.stopPropagation();this.disabled=true;var y=$("mo").scrollTop;await getRev(k);await open(id);$("mo").scrollTop=y}}}};
@@ -556,7 +1174,7 @@ AU.step=1;$("mo").classList.remove("on");ACC();
 if(ME&&ME.t==="ent")dash(1);else if(ME)myspace(1)}
 
 auth=function(){var s=AU,up=s.tab==="up",en=s.type==="ent";
-$("sh").innerHTML='<div style="display:flex;justify-content:space-between;gap:10px"><h2>'+(up?"Créer un compte":"Se connecter")+'</h2><button class="o" id="x4">Fermer</button></div><div class="seg" style="margin:14px 0">'+[["in","Connexion"],["up","Créer un compte"]].map(function(t){return '<button class="o" data-tab="'+t[0]+'" aria-pressed="'+(s.tab===t[0])+'">'+t[1]+'</button>'}).join("")+'</div><div class="seg" style="margin-bottom:14px">'+[["par","Particulier"],["ent","Entreprise"]].map(function(t){return '<button class="o" data-ty="'+t[0]+'" aria-pressed="'+(s.type===t[0])+'">'+t[1]+'</button>'}).join("")+'</div><form id="af">'+(s.step===1?(up&&en?'<div><label for="au1">Nom de l’entreprise</label><input id="au1" required value="'+esc(s.n)+'"></div><div><label for="au4">Secteur</label><select id="au4">'+SECT.map(function(x){return '<option'+(x===s.s?' selected':'')+'>'+x+'</option>'}).join("")+'</select></div><div><label for="au5">Ville</label><input id="au5" required value="'+esc(s.v)+'"></div><div><label for="au7">Décrivez clairement votre service</label><textarea id="au7" rows="3" required minlength="30" maxlength="600" placeholder="Que vendez-vous ou faites-vous, et pour qui ?">'+esc(s.d||"")+'</textarea></div>':'')+'<div><label for="au2">Votre adresse e-mail</label><input id="au2" type="email" required placeholder="nom@exemple.com" value="'+esc(s.p)+'"></div>'+(up?'<label class="ag"><input type="checkbox" id="au6" required'+(s.ok?' checked':'')+'><span>J’accepte les <a href="docs.html#cgu" target="_blank" rel="noopener">conditions d’utilisation</a> et la <a href="docs.html#charte" target="_blank" rel="noopener">charte des avis</a>.</span></label>':'')+'<button>Recevoir mon code</button><p class="m" style="margin:0">Le code arrive par e-mail. L’envoi par WhatsApp sera disponible bientôt.</p>':'<p class="m" style="margin:0">Un code a été envoyé par e-mail à '+esc(s.p)+'. Pensez à regarder dans les courriers indésirables.</p><div><label for="au3">Code reçu par e-mail</label><input id="au3" inputmode="numeric" maxlength="10" minlength="4" required></div><button>'+(up?"Créer mon compte":"Me connecter")+'</button>')+'</form>';
+$("sh").innerHTML='<div style="display:flex;justify-content:space-between;gap:10px"><h2>'+(up?"Créer un compte":"Se connecter")+'</h2><button class="o" id="x4">Fermer</button></div><div class="seg" style="margin:14px 0">'+[["in","Connexion"],["up","Créer un compte"]].map(function(t){return '<button class="o" data-tab="'+t[0]+'" aria-pressed="'+(s.tab===t[0])+'">'+t[1]+'</button>'}).join("")+'</div><div class="seg" style="margin-bottom:14px">'+[["par","Particulier"],["ent","Entreprise"]].map(function(t){return '<button class="o" data-ty="'+t[0]+'" aria-pressed="'+(s.type===t[0])+'">'+t[1]+'</button>'}).join("")+'</div><form id="af">'+(s.step===1?(up&&en?'<div><label for="au1">Nom de l’entreprise</label><input id="au1" required value="'+esc(s.n)+'"></div><div><label for="au4">Secteur</label><select id="au4">'+SECT.map(function(x){return '<option'+(x===s.s?' selected':'')+'>'+x+'</option>'}).join("")+'</select></div><div><label for="au5">Ville</label><input id="au5" required value="'+esc(s.v)+'"></div><div><label for="au7">Décrivez clairement votre service</label><textarea id="au7" rows="3" required minlength="30" maxlength="600" placeholder="Que vendez-vous ou faites-vous, et pour qui ?">'+esc(s.d||"")+'</textarea></div>':'')+'<div><label for="au2">Votre adresse e-mail</label><input id="au2" type="email" required placeholder="nom@exemple.com" value="'+esc(s.p)+'"></div>'+(up?'<label class="ck"><input type="checkbox" id="au6" required'+(s.ok?' checked':'')+'><span>J’ai 18 ans ou plus et j’accepte les <a href="docs.html#cgu" target="_blank" rel="noopener">conditions d’utilisation</a>, la <a href="docs.html#charte" target="_blank" rel="noopener">charte des avis</a> et la <a href="docs.html#confid" target="_blank" rel="noopener">politique de confidentialité</a>.</span></label>':'')+'<button>Recevoir mon code</button><p class="m" style="margin:0">Le code arrive par e-mail. L’envoi par WhatsApp sera disponible bientôt.</p>':'<p class="m" style="margin:0">Un code a été envoyé par e-mail à '+esc(s.p)+'. Pensez à regarder dans les courriers indésirables.</p><div><label for="au3">Code reçu par e-mail</label><input id="au3" inputmode="numeric" maxlength="10" minlength="4" required></div><button>'+(up?"Créer mon compte":"Me connecter")+'</button>')+'</form>';
 $("mo").classList.add("on");
 $("x4").onclick=function(){$("mo").classList.remove("on")};
 $("sh").querySelectorAll("[data-tab]").forEach(function(b){b.onclick=function(){AU.tab=b.dataset.tab;AU.step=1;auth()}});
@@ -564,7 +1182,7 @@ $("sh").querySelectorAll("[data-ty]").forEach(function(b){b.onclick=function(){A
 $("af").onsubmit=async function(e){e.preventDefault();e.stopPropagation();
 var btn=$("af").querySelector("button");btn.disabled=true;
 if(AU.step===1){AU.p=$("au2").value.trim();if(up&&en){AU.n=$("au1").value.trim();AU.s=$("au4").value;AU.v=$("au5").value.trim();AU.d=$("au7").value.trim()}
-var r=await sb.auth.signInWithOtp({email:AU.p,options:{shouldCreateUser:up,data:Object.assign({account_type:en?"entreprise":"particulier"},up?{terms_accepted_at:new Date().toISOString(),terms_version:"2026-12-11"}:{})}});
+var r=await sb.auth.signInWithOtp({email:AU.p,options:{shouldCreateUser:up,data:Object.assign({account_type:en?"entreprise":"particulier"},up?{terms_accepted_at:new Date().toISOString(),terms_version:"2026-12-22"}:{})}});
 if(r.error){btn.disabled=false;toast(/not allowed|signups/i.test(r.error.message)?"Aucun compte avec cet e-mail : choisissez « Créer un compte ».":"Envoi impossible : "+r.error.message);return}
 AU.step=2;auth();return}
 var v=await sb.auth.verifyOtp({email:AU.p,token:$("au3").value.trim(),type:"email"});
@@ -587,7 +1205,7 @@ $("pc").onclick=async function(e){var t=e.target.closest("button");
 if(t&&t.hasAttribute("data-del")){var p=t.dataset.del.split(":"),cc=D.filter(function(x){return x.id===+p[0]})[0],x=cc&&cc.r[+p[1]];
 if(x){var r=await sb.from("reviews").delete().eq("id",x[5]);if(r.error)toast("Suppression impossible : "+r.error.message);else{await loadData();myspace();toast("Avis supprimé.")}}return}
 if(t&&t.hasAttribute("data-rp")){rpt(mc(),+t.dataset.rp,function(){$("mo").classList.remove("on")});return}
-if(t&&t.hasAttribute("data-ver")){toast("La vérification du RCCM sera activée prochainement.");return}
+if(t&&t.hasAttribute("data-ver")){toast("Cette option est disponible avec l’offre Pro.");return}
 return oc0.call(this,e)};
 
 var od=dash;dash=function(f){var n=f?newRev():0;od(f);var b=$("pc").querySelector("[data-demo]");if(b)b.remove();var c=mc();if(c&&(c.is==="pending"||c.is==="rejected"))idFill();
@@ -600,13 +1218,13 @@ AU.tab="up";AU.type="ent";AU.step=1;AU.n=$("rn").value.trim();AU.s=$("rs").value
 auth();toast("Créez votre compte entreprise pour finaliser l’inscription.")};
 
 $("vf").onsubmit=async function(e){e.preventDefault();var v=$("vi").value.trim().toUpperCase(),o,t0=Date.now();
-$("vr").innerHTML='<div class="rv fres" style="border:1px solid var(--line);border-radius:14px;padding:14px">'+fia(48,"oh")+'<span class="m">Vérification…</span></div>';
+$("vr").innerHTML='<div class="rv fres" style="border:1px solid var(--line);border-radius:14px;padding:14px"><span class="spn" aria-hidden="true"></span><span class="m">Vérification…</span></div>';
 var r=await sb.rpc("verify_public_id",{p_id:v}),d=r.data;await new Promise(function(z){setTimeout(z,Math.max(0,600-(Date.now()-t0)))});
 if(r.error)o='<b>Vérification impossible</b><br><span class="m">Réessayez dans un instant.</span>';
-else if(d&&d.found&&d.kind==="entreprise")o='<b>Identifiant valide : entreprise</b><br>'+esc(d.name)+' – '+esc(d.city)+' '+(d.verified?'<span class="vb">Vérifiée</span>':d.identity?'<span class="vb ic">Confirmé</span>':'<span class="vb nv">Non vérifiée</span>')+(d.status==="suspended"?'<br><b style="color:var(--bad)">Compte suspendu</b>':'')+'<br><span class="m">Inscrite sur Fiable depuis '+esc(d.since)+'.</span>';
+else if(d&&d.found&&d.kind==="entreprise")o='<b>Identifiant valide : entreprise</b><br>'+esc(d.name)+' – '+esc(d.city)+' '+(d.verified?'<span class="vb vc">Certifié</span>':d.identity?'<span class="vb vv">Vérifié</span>':'<span class="vb nv">Non vérifié</span>')+(d.status==="suspended"?'<br><b style="color:var(--bad)">Compte suspendu</b>':'')+'<br><span class="m">Inscrite sur Fiable depuis '+esc(d.since)+'.</span>';
 else if(d&&d.found)o='<b>Identifiant valide : membre</b><br><span class="m">Compte particulier vérifié, membre depuis '+esc(d.since)+(d.status==="suspended"?". Compte suspendu.":".")+' Aucune information personnelle n’est affichée.</span>';
 else o='<b style="color:var(--bad)">Identifiant introuvable</b><br><span class="m">Aucun compte Fiable ne porte ce numéro. Prudence : ce n’est peut-être ni une entreprise ni un membre de Fiable.</span>';
-var mo=r.error?"oh":(d&&d.found?"ok":"wo");$("vr").innerHTML='<div class="rv fres" style="border:1px solid var(--line);border-radius:14px;padding:14px">'+fia(56,mo,mo==="ok"?" hop":"")+'<div>'+o+'</div></div>'};
+$("vr").innerHTML='<div class="rv fres" style="border:1px solid var(--line);border-radius:14px;padding:14px"><div>'+o+'</div></div>'};
 
 var ol=logout;logout=function(){sb.auth.signOut();ol();loadData()};
 function cfOff(){$("cf").classList.remove("on");$("po").focus()}
@@ -691,24 +1309,39 @@ $("mo").classList.remove("on");logout();toast("Votre compte a été supprimé.")
 async function reqVer(f){var n=$("rqn").value.trim(),c=mc(),b=f.querySelector("button");if(n.length<5){toast("Saisissez votre numéro RCCM ou NIF.");return}b.disabled=true;
 var r=await sb.rpc("request_verification",{p_company:c.uuid,p_rccm:n});
 if(r.error){b.disabled=false;toast(r.error.message);return}
-toast("Demande envoyée. Nous contrôlons votre numéro.");await loadData();dash()}
+toast("Demande envoyée. Nous contrôlons votre RCCM ou NIF.");await loadData();dash()}
 async function idFill(){var r=await sb.rpc("my_identity"),d=r.data,e=$("idp");if(!e||!d)return;
-if(d.status==="pending")e.innerHTML='Demande envoyée. Publiez ce code sur votre page (bio ou publication) : <b class="cd">'+esc(d.code)+'</b><br>Nous vous écrirons ensuite sur WhatsApp.';
-else if(d.status==="rejected")e.innerHTML='Votre demande d’identité a été refusée'+(d.admin_note?' : '+esc(d.admin_note):'.')+'<br><button class="o" data-idn style="margin-top:8px;font-size:14px">Refaire une demande</button>'}
-function idAsk(){$("sh").innerHTML='<div style="display:flex;justify-content:space-between;gap:10px"><h2>Confirmer mon identité</h2><button class="o" id="x7">Annuler</button></div><p class="m" style="margin:8px 0 12px">Pour les activités sans RCCM ni NIF : nous vérifions que votre activité existe vraiment.</p><form id="idf"><div><label for="iw">Numéro WhatsApp</label><input id="iw" type="tel" required placeholder="+241 …" autocomplete="tel"></div><div><label for="ip">Lien de votre page (Facebook, Instagram, TikTok…)</label><input id="ip" type="url" required placeholder="https://…"></div><div><label for="ie">Autre preuve (facultatif)</label><textarea id="ie" rows="2" maxlength="300" placeholder="Lien d’une photo de votre boutique, d’une facture, de votre compte marchand…"></textarea></div><button>Envoyer ma demande</button></form>';
+if(d.status==="pending")e.innerHTML='<p style="margin:0;color:var(--fg)">Demande envoyée. Notre équipe vérifie vos liens et le nombre d’abonnés. Pour prouver que la page est bien la vôtre, publiez ce code sur votre page (bio ou publication) : <b class="cd">'+esc(d.code)+'</b><br>Nous vous écrirons ensuite sur WhatsApp.</p>';
+else if(d.status==="rejected")e.innerHTML='Votre demande de badge « Vérifié » a été refusée'+(d.admin_note?' : '+esc(d.admin_note):'.')+'<br><button class="o" data-idn style="margin-top:8px;font-size:14px">Refaire une demande</button>'}
+function idAsk(){$("sh").innerHTML='<div style="display:flex;justify-content:space-between;gap:10px"><h2>Demander le badge « Vérifié »</h2><button class="o" id="x7">Annuler</button></div><p class="m" style="margin:8px 0 12px">Pour les entreprises sans RCCM ni NIF. Il faut au moins <b>10 000 abonnés cumulés</b> sur vos pages Facebook et/ou TikTok. Fournissez les liens exacts de vos pages : notre équipe vérifie les comptes et le nombre d’abonnés, puis décide d’attribuer ou non le badge « Vérifié ».</p><form id="idf"><div><label for="iw">Numéro WhatsApp (pour vous joindre)</label><input id="iw" type="tel" required placeholder="+241 …" autocomplete="tel"></div><fieldset class="idnet"><legend>Page Facebook <span class="m">(facultatif)</span></legend><div><label for="ifb">Lien de la page</label><input id="ifb" type="url" maxlength="120" placeholder="https://www.facebook.com/…" inputmode="url"></div><div><label for="ifn">Abonnés</label><input id="ifn" type="number" min="1" max="99999999" step="1" inputmode="numeric" placeholder="Ex. 6500"></div></fieldset><fieldset class="idnet"><legend>Page TikTok <span class="m">(facultatif)</span></legend><div><label for="itt">Lien de la page</label><input id="itt" type="url" maxlength="120" placeholder="https://www.tiktok.com/@…" inputmode="url"></div><div><label for="itn">Abonnés</label><input id="itn" type="number" min="1" max="99999999" step="1" inputmode="numeric" placeholder="Ex. 4500"></div></fieldset><p id="idsum" class="m" role="status" aria-live="polite" style="margin:0">Total : 0 abonné — minimum 10 000.</p><button id="idb" disabled>Envoyer ma demande</button></form>';
 $("mo").classList.add("on");$("x7").onclick=function(){$("mo").classList.remove("on")};
-$("idf").onsubmit=async function(e){e.preventDefault();e.stopPropagation();var b=this.querySelector("button");b.disabled=true;
-var r=await sb.rpc("request_identity",{p_whatsapp:$("iw").value.trim(),p_page:$("ip").value.trim(),p_extra:$("ie").value.trim()||null});
+function fmtN(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
+function idParse(){var nets=[{n:"Facebook",u:$("ifb").value.trim(),c:$("ifn").value.trim(),dom:["facebook.com","fb.com"]},{n:"TikTok",u:$("itt").value.trim(),c:$("itn").value.trim(),dom:["tiktok.com"]}],on=[],total=0,msg="",ok=true;
+nets.forEach(function(x){
+ if(!x.u&&!x.c)return;
+ if(!x.u||!x.c){ok=false;msg="Pour "+x.n+", indiquez le lien de la page et le nombre d’abonnés.";return}
+ if(!/^\d+$/.test(x.c)||+x.c<1){ok=false;msg="Nombre d’abonnés "+x.n+" invalide.";return}
+ var u;try{u=new URL(x.u)}catch(_){u=null}
+ if(!u||u.protocol!=="https:"||!x.dom.some(function(d){return u.hostname===d||u.hostname.slice(-(d.length+1))==="."+d})){ok=false;msg="Lien "+x.n+" invalide : il doit commencer par https:// et pointer vers "+x.n+".";return}
+ x.count=+x.c;total+=x.count;on.push(x)});
+if(ok&&!on.length){ok=false;msg="Renseignez au moins une page Facebook ou TikTok."}
+if(ok&&total<10000){ok=false;msg="Il manque "+fmtN(10000-total)+" abonnés pour atteindre 10 000 (total actuel : "+fmtN(total)+")."}
+return{ok:ok,msg:msg,on:on,total:total}}
+function idUpd(){var p=idParse();$("idsum").textContent=p.ok?"Total : "+fmtN(p.total)+" abonnés — seuil de 10 000 atteint.":"Total : "+fmtN(p.total)+" abonné"+(p.total>1?"s":"")+(p.msg?" · "+p.msg:".");$("idsum").style.color=p.ok?"var(--g)":"var(--mut)";$("idb").disabled=!p.ok}
+$("idf").oninput=idUpd;idUpd();
+$("idf").onsubmit=async function(e){e.preventDefault();e.stopPropagation();var p=idParse();if(!p.ok){toast(p.msg||"Vérifiez les informations saisies.");return}
+var b=$("idb");b.disabled=true;
+var extra="Abonnés : "+p.on.map(function(x){return x.n+" "+x.count}).join(", ")+" — total "+p.total+"."+(p.on[1]?" Autre lien : "+p.on[1].u:"");
+var r=await sb.rpc("request_identity",{p_whatsapp:$("iw").value.trim(),p_page:p.on[0].u,p_extra:extra});
 if(r.error){b.disabled=false;toast(r.error.message);return}
-$("sh").innerHTML='<div class="fres">'+fia(72,"ok"," hop")+'<div><b>Demande envoyée</b><br>Publiez ce code sur votre page, dans la bio ou une publication : <b class="cd">'+esc(r.data.code)+'</b><div class="m" style="margin-top:6px">Nous vous écrirons ensuite sur WhatsApp pour confirmer.</div></div></div><button id="x8" style="margin-top:14px">Terminer</button>';
-$("x8").onclick=async function(){$("mo").classList.remove("on");await loadData();dash()}}}
-function thanks(){$("sh").insertAdjacentHTML("afterbegin",'<div class="thx" role="status">'+fia(40,"ok"," hop")+'<b>Merci pour votre avis !</b></div>');var t=$("sh").querySelector(".thx");setTimeout(function(){t.classList.add("out");setTimeout(function(){t.remove()},400)},2600)}
+$("sh").innerHTML='<div class="fres"><div><b>Demande envoyée</b><br>Publiez ce code sur la page fournie (bio ou publication) : <b class="cd">'+esc(r.data.code)+'</b><div class="m" style="margin-top:6px">Notre équipe vérifie vos liens et le nombre d’abonnés, puis décide d’attribuer ou non le badge « Vérifié ». Nous vous écrirons sur WhatsApp si besoin.</div></div></div><button id="x8" style="margin-top:14px">Terminer</button>';
+$("x8").onclick=async function(){$("mo").classList.remove("on");await loadData();dash()}}
+}
+function thanks(){$("sh").insertAdjacentHTML("afterbegin",'<div class="thx" role="status"><b>Merci pour votre avis !</b></div>');var t=$("sh").querySelector(".thx");setTimeout(function(){t.classList.add("out");setTimeout(function(){t.remove()},400)},2600)}
 function setStar(b){var v=+b.dataset.v;$("a3").value=v;b.parentNode.querySelectorAll(".sb").forEach(function(x,i){x.classList.toggle("on",i<v);x.setAttribute("aria-checked",i+1===v);if(i<v){x.classList.remove("pop");void x.offsetWidth;x.style.animationDelay=(i*40)+"ms";x.classList.add("pop")}});$("stl").textContent=["","1 – À éviter","2 – Mauvais","3 – Moyen","4 – Bien","5 – Excellent"][v]}
 var ld0=loadData;loadData=async function(){await ld0.apply(this,arguments);if(ME)await loadThreads();else{TH=[];ACC()}};
 var om=myspace;myspace=function(f){om(f);if(f)setH("espace")};
 
-if(!RM){var raf=0;document.addEventListener("pointermove",function(e){if(raf)return;raf=requestAnimationFrame(function(){raf=0;document.querySelectorAll(".fia.lk").forEach(function(s){var r=s.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(1,d/160)*3.2;s.querySelectorAll(".pu").forEach(function(p){p.style.transform="translate("+(dx/d*k).toFixed(1)+"px,"+(dy/d*k).toFixed(1)+"px)"})})})},{passive:true})}
-document.addEventListener("click",function(e){var s=e.target.closest&&e.target.closest(".fia.hp");if(!s)return;s.classList.remove("hop");void s.getBoundingClientRect();s.classList.add("hop");s.dataset.m="oh";setTimeout(function(){s.dataset.m="ok"},600)});
 setTimeout(function(){var l=$("list");if(l&&l.querySelector(".sk"))l.innerHTML='<p class="m">Chargement impossible pour le moment. Vérifiez votre connexion puis rechargez la page.</p>'},10000);
 function impAsk(c){$("sh").innerHTML='<div style="display:flex;justify-content:space-between;gap:10px"><h2>Signaler une usurpation</h2><button class="o" id="xi">Retour</button></div><p class="m" style="margin:6px 0 12px">Fiche : <b>'+esc(c.n)+'</b> ('+esc(pid(c))+')</p><form id="impf"><div><label for="imm">Que s’est-il passé ?</label><textarea id="imm" rows="4" required minlength="20" maxlength="800" placeholder="Ex. : cette fiche utilise le nom et le numéro de mon entreprise, mais je ne l’ai pas créée."></textarea></div><div><label for="imc">Comment vous joindre (facultatif)</label><input id="imc" maxlength="120" placeholder="WhatsApp ou e-mail"></div><button>Envoyer le signalement</button></form>';
 $("xi").onclick=function(){open(c.id)};
@@ -726,6 +1359,546 @@ if(t.id==="cp"&&c){var u=location.origin+location.pathname+"#fiche-"+pid(c);if(n
 var b=t.closest("[data-rp]");if(b&&c){if(!ME){AU.step=1;AU.tab="in";AU.type="par";auth();toast("Connectez-vous pour signaler un avis.");return}rpt(c,+b.dataset.rp)}});
 async function openHash(){var m=/^#fiche-(.+)$/.exec(location.hash);if(!m)return;var p=decodeURIComponent(m[1]),c=D.filter(function(x){return x.pid===p})[0];if(!c){var r=await sb.from("companies").select(CL).eq("public_id",p).limit(1);if(r.data&&r.data[0])c=upsert(r.data[0])}if(c)open(c.id)}
 window.addEventListener("hashchange",openHash);
+
+/* ===================== Intégration espace entreprise v1 ===================== */
+/* ===================== Espace entreprise v1 ===================== */
+var ENTP={editing:false,draft:null,filter:"todo",sheet:false,busy:false};
+var ENTLIM={pfp:{max:1048576,mo:"1 Mo"},cover:{max:3145728,mo:"3 Mo"}};
+var EPFP_SVG='<svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="pfA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f7a55"/><stop offset="1" stop-color="#063528"/></linearGradient></defs><rect width="200" height="200" fill="url(#pfA)"/><path d="M40 104 100 54l60 50" fill="none" stroke="#f2c230" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><rect x="60" y="104" width="80" height="58" rx="6" fill="#fff"/><rect x="90" y="126" width="20" height="36" rx="3" fill="#0b6b3f"/><rect x="70" y="118" width="14" height="14" rx="3" fill="#0b6b3f" opacity=".82"/><rect x="116" y="118" width="14" height="14" rx="3" fill="#0b6b3f" opacity=".82"/></svg>';
+var ECOVER_SVG='<svg viewBox="0 0 1280 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="cvA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07382b"/><stop offset=".55" stop-color="#0b5c45"/><stop offset="1" stop-color="#147a63"/></linearGradient><radialGradient id="cvSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe7a3" stop-opacity=".95"/><stop offset=".35" stop-color="#f2c230" stop-opacity=".55"/><stop offset="1" stop-color="#f2c230" stop-opacity="0"/></radialGradient><linearGradient id="cvHaze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd76a" stop-opacity=".18"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></linearGradient><linearGradient id="cvCity1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d6a55"/><stop offset="1" stop-color="#0a4f40"/></linearGradient><linearGradient id="cvCity2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#052b21"/><stop offset="1" stop-color="#073a2c"/></linearGradient></defs><rect width="1280" height="360" fill="url(#cvA)"/><circle cx="1005" cy="112" r="210" fill="url(#cvSun)"/><circle cx="1005" cy="112" r="46" fill="#ffe9ad" opacity=".92"/><rect y="170" width="1280" height="120" fill="url(#cvHaze)"/><path d="M0 250 C180 205 320 225 500 240 C690 256 860 212 1040 224 C1140 231 1220 246 1280 238 V360 H0Z" fill="#0a4638" opacity=".85"/><g fill="url(#cvCity1)" opacity=".8"><rect x="70" y="196" width="52" height="164" rx="4"/><rect x="132" y="228" width="38" height="132" rx="3"/><rect x="190" y="180" width="44" height="180" rx="4"/><rect x="252" y="242" width="64" height="118" rx="3"/><rect x="336" y="210" width="34" height="150" rx="3"/><rect x="590" y="220" width="46" height="140" rx="3"/><rect x="646" y="192" width="36" height="168" rx="3"/><rect x="700" y="236" width="58" height="124" rx="3"/><rect x="1120" y="206" width="40" height="154" rx="3"/><rect x="1170" y="236" width="52" height="124" rx="3"/></g><g fill="url(#cvCity2)"><rect x="0" y="286" width="1280" height="74"/><rect x="112" y="232" width="86" height="128" rx="5"/><rect x="142" y="214" width="26" height="22" rx="4"/><rect x="236" y="252" width="118" height="108" rx="5"/><rect x="386" y="218" width="72" height="142" rx="5"/><rect x="404" y="200" width="36" height="22" rx="4"/><rect x="486" y="264" width="150" height="96" rx="5"/><rect x="690" y="246" width="96" height="114" rx="5"/><rect x="760" y="230" width="22" height="20" rx="4"/><rect x="828" y="272" width="170" height="88" rx="5"/><rect x="1042" y="242" width="74" height="118" rx="5"/><rect x="1066" y="226" width="26" height="20" rx="4"/><rect x="1154" y="266" width="126" height="94" rx="5"/></g><g fill="#f2c230" opacity=".78"><rect x="128" y="250" width="9" height="12" rx="2"/><rect x="146" y="250" width="9" height="12" rx="2"/><rect x="164" y="250" width="9" height="12" rx="2"/><rect x="146" y="274" width="9" height="12" rx="2"/><rect x="128" y="298" width="9" height="12" rx="2" opacity=".6"/><rect x="256" y="270" width="10" height="12" rx="2"/><rect x="278" y="270" width="10" height="12" rx="2"/><rect x="300" y="270" width="10" height="12" rx="2" opacity=".55"/><rect x="278" y="296" width="10" height="12" rx="2"/><rect x="322" y="296" width="10" height="12" rx="2" opacity=".6"/><rect x="400" y="238" width="9" height="12" rx="2"/><rect x="418" y="238" width="9" height="12" rx="2" opacity=".6"/><rect x="436" y="238" width="9" height="12" rx="2"/><rect x="418" y="262" width="9" height="12" rx="2"/><rect x="400" y="286" width="9" height="12" rx="2" opacity=".55"/><rect x="506" y="282" width="12" height="13" rx="2"/><rect x="532" y="282" width="12" height="13" rx="2" opacity=".65"/><rect x="558" y="282" width="12" height="13" rx="2"/><rect x="584" y="282" width="12" height="13" rx="2" opacity=".5"/><rect x="532" y="310" width="12" height="13" rx="2" opacity=".7"/><rect x="584" y="310" width="12" height="13" rx="2" opacity=".55"/><rect x="706" y="262" width="10" height="12" rx="2"/><rect x="726" y="262" width="10" height="12" rx="2" opacity=".55"/><rect x="746" y="262" width="10" height="12" rx="2"/><rect x="726" y="288" width="10" height="12" rx="2" opacity=".6"/><rect x="850" y="288" width="12" height="12" rx="2"/><rect x="878" y="288" width="12" height="12" rx="2" opacity=".55"/><rect x="906" y="288" width="12" height="12" rx="2"/><rect x="934" y="288" width="12" height="12" rx="2" opacity=".6"/><rect x="962" y="288" width="12" height="12" rx="2" opacity=".45"/><rect x="1056" y="258" width="9" height="12" rx="2"/><rect x="1078" y="258" width="9" height="12" rx="2" opacity=".6"/><rect x="1078" y="284" width="9" height="12" rx="2"/><rect x="1172" y="282" width="11" height="12" rx="2"/><rect x="1196" y="282" width="11" height="12" rx="2" opacity=".55"/><rect x="1220" y="282" width="11" height="12" rx="2"/></g></svg>';
+var ENT_LOGO='<svg width="30" height="30" viewBox="0 0 96 96" aria-hidden="true"><rect x="4" y="4" width="88" height="88" rx="24" fill="#0b6b3f"/><rect x="24" y="22" width="14" height="52" rx="7" fill="#fff"/><rect x="24" y="22" width="38" height="14" rx="7" fill="#fff"/><path d="M38 52L48 62L66 44" fill="none" stroke="#f2c230" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var ENT_PUB_EMPTY='<div class="pub-empty"><svg class="ic" aria-hidden="true"><use href="#i-pin"></use></svg><p><b>Aucune réponse publique pour l’instant.</b>Choisissez « Réponse publique » en répondant à un avis : l’avis du client et votre réponse s’afficheront ici et en tête de votre profil public.</p></div>';
+
+function entC(){return ME&&ME.t==="ent"?mc():null}
+function entView(){var c=entC(),d=ENTP.editing&&ENTP.draft?ENTP.draft:null;return {n:d?d.name:c.n,s:d?d.sector:c.s,v:d?d.city:c.v,ds:d?d.desc:(c.ds||""),av:d?d.pfpSrc:(c.av||""),cv:d?d.coverSrc:(c.cv||""),vs:c.vs,is:c.is,rc:c.rc,pl:c.pl||"Gratuit"}}
+function entFmt(n){return Number(n).toFixed(1).replace(".",",")}
+function entAgo(x){if(!x)return "";var t=new Date(x).getTime();if(isNaN(t))return "";var s=Math.max(0,(Date.now()-t)/1000);if(s<45)return "À l’instant";if(s<3600)return "Il y a "+Math.max(1,Math.round(s/60))+" min";if(s<86400)return "Il y a "+Math.round(s/3600)+" h";if(s<172800)return "Hier";var d=Math.round(s/86400);if(d<30)return "Il y a "+d+" jours";return new Date(t).toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"})}
+function entInitials(n){var p=String(n||"?").trim().split(/\s+/);return (p[0].charAt(0)+(p[1]?p[1].charAt(0):"")).toUpperCase()||"?"}
+function entStars(n){n=Math.max(0,Math.min(5,Number(n)||0));return '<span class="stars" role="img" aria-label="Note : '+String(n).replace(".",",")+' sur 5"><span class="stars-bg" aria-hidden="true">★★★★★</span><span class="stars-fg" aria-hidden="true" style="width:'+(n*20)+'%">★★★★★</span></span>'}
+function entBadge(c,lg){var kind=c.vs==="approved"?"cert":(c.is==="confirmed"?"ver":"none"),m={cert:["vc","Certifié"],ver:["vv","Vérifié"],none:["vn","Non vérifié"]}[kind];return '<span class="vb '+m[0]+(lg?" lg":"")+'">'+(kind==="none"?"":'<svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg>')+m[1]+'</span>'}
+function entMonthStart(){var m=new Date();m.setDate(1);m.setHours(0,0,0,0);return m}
+function entUsed(c){var m0=entMonthStart();return (c.r||[]).filter(function(x){return x[7]&&new Date(x[7])>=m0}).length}
+function entSlug(n){return String(n||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+
+function entPub(k){
+  var out=[],seen={};
+  function add(id,name,rating,text,body,created,rwhen){
+    if(!body||id==null||seen["r"+id])return;seen["r"+id]=1;
+    out.push({id:id,name:name||"Client",rating:+rating||0,text:text||"",body:body||"",created:created||"",rwhen:rwhen||created||""});
+  }
+  (k.pub||[]).forEach(function(p){add(p.reviewId,p.name,p.rating,p.text,p.body,p.created,p.rwhen)});
+  (k.r||[]).forEach(function(x){if(x[3]&&x[8]==="public")add(x[5],x[0],x[1],x[2],x[3],x[7]||x[6],x[6])});
+  out.sort(function(a,b){return (a.created||"")<(b.created||"")?1:-1});
+  return out;
+}
+function entTweet(v,p){
+  var a=v.av?'<span class="tweet-av" style="background-image:url(&quot;'+esc(v.av)+'&quot;)"></span>':'<span class="tweet-av" aria-hidden="true">'+esc(entInitials(v.n))+'</span>';
+  return '<article class="tweet"><div class="tweet-head">'+a+'<div class="tweet-who"><b>'+esc(v.n||"Votre entreprise")+'</b>'+entBadge(v)+'<span class="tweet-handle">· '+esc(entAgo(p.created)||"Récemment")+'</span></div><span class="tweet-pin"><svg class="ic" aria-hidden="true"><use href="#i-pin"></use></svg>Profil public</span></div><p class="tweet-txt">'+esc(p.body)+'</p><blockquote class="tweet-quote"><div class="tq-head"><b>'+esc(p.name)+'</b>'+entStars(p.rating)+'<span>· '+esc(entAgo(p.rwhen||p.created))+'</span></div><p>'+esc(p.text)+'</p></blockquote></article>';
+}
+function entTopPub(k){
+  var list=entPub(k);
+  if(!list.length)return "";
+  var v={n:k.n,av:k.av,vs:k.vs,is:k.is};
+  return '<div class="eapp ep"><div class="top-pub"><div class="top-pub-head"><h3>Réponses publiques</h3><span>En tête du profil · visibles par tous</span></div>'+list.map(function(p){return entTweet(v,p)}).join("")+'</div></div>';
+}
+
+function entRevoke(){
+  var d=ENTP.draft;if(!d)return;
+  if(d.pfpObj){try{URL.revokeObjectURL(d.pfpObj)}catch(_){}}
+  if(d.coverObj){try{URL.revokeObjectURL(d.coverObj)}catch(_){}}
+}
+function entPaintMedia(){
+  var v=entView(),p=$("pfp"),ca=$("coverArt");
+  if(p){
+    if(v.av){p.classList.add("has-img");p.innerHTML="";p.style.backgroundImage='url("'+v.av.replace(/"/g,"%22")+'")'}
+    else{p.classList.remove("has-img");p.innerHTML=EPFP_SVG;p.style.backgroundImage=""}
+  }
+  if(ca){
+    if(v.cv){ca.classList.add("has-img");ca.innerHTML="";ca.style.backgroundImage='url("'+v.cv.replace(/"/g,"%22")+'")'}
+    else{ca.classList.remove("has-img");ca.innerHTML=ECOVER_SVG;ca.style.backgroundImage=""}
+  }
+}
+function entHandlePhoto(kind,file){
+  if(!file||!ENTP.editing||!ENTP.draft)return;
+  if(!/^image\/(jpeg|png|webp)$/.test(file.type)){toast("Format non accepté : choisissez un JPG, PNG ou WebP.");return}
+  var lim=ENTLIM[kind];
+  if(file.size>lim.max){toast("Fichier trop lourd ("+(file.size/1048576).toFixed(1).replace(".",",")+" Mo) : "+lim.mo+" maximum pour "+(kind==="pfp"?"la photo de profil.":"la couverture."));return}
+  var url=URL.createObjectURL(file),im=new Image();
+  im.onload=function(){
+    var w=im.naturalWidth,h=im.naturalHeight,r=w/h,msg="";
+    if(kind==="pfp"){
+      if(w<400||h<400)msg="Photo de profil trop petite ("+w+"×"+h+" px) : 400×400 px minimum.";
+      else if(Math.abs(r-1)>0.08)msg="La photo de profil doit être carrée (1:1).";
+    }else{
+      if(w<1200||h<675)msg="Couverture trop petite ("+w+"×"+h+" px) : 1600×900 px conseillé, 1200×675 px minimum.";
+      else if(Math.abs(r-16/9)>0.12)msg="La couverture doit être au format 16:9 (ex. 1600×900 px).";
+    }
+    if(msg){URL.revokeObjectURL(url);toast(msg);return}
+    if(!ENTP.draft){URL.revokeObjectURL(url);return}
+    var d=ENTP.draft;
+    if(kind==="pfp"){if(d.pfpObj)URL.revokeObjectURL(d.pfpObj);d.pfpObj=url;d.pfpSrc=url;d.pfpFile=file}
+    else{if(d.coverObj)URL.revokeObjectURL(d.coverObj);d.coverObj=url;d.coverSrc=url;d.coverFile=file}
+    entPaintMedia();
+    toast(kind==="pfp"?"Photo de profil mise à jour : pensez à enregistrer.":"Photo de couverture mise à jour : pensez à enregistrer.");
+  };
+  im.onerror=function(){URL.revokeObjectURL(url);toast("Image illisible : choisissez un autre fichier.")};
+  im.src=url;
+}
+function entLoadImg(file){return new Promise(function(res,rej){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){URL.revokeObjectURL(u);res(im)};im.onerror=function(){URL.revokeObjectURL(u);rej(new Error("Image illisible."))};im.src=u})}
+function entCanvasBlob(file,kind){
+  return entLoadImg(file).then(function(im){
+    var W=kind==="pfp"?512:1600,H=kind==="pfp"?512:900,cv=document.createElement("canvas");cv.width=W;cv.height=H;
+    var g=cv.getContext("2d"),sw=im.naturalWidth,sh=im.naturalHeight,sa=sw/sh,ta=W/H,cw,ch,sx,sy;
+    if(sa>ta){ch=sh;cw=sh*ta;sx=(sw-cw)/2;sy=0}else{cw=sw;ch=sw/ta;sx=0;sy=(sh-ch)/2}
+    g.fillStyle="#fff";g.fillRect(0,0,W,H);g.drawImage(im,sx,sy,cw,ch,0,0,W,H);
+    return new Promise(function(res,rej){cv.toBlob(function(b){b?res(b):rej(new Error("Recadrage impossible."))},"image/jpeg",0.88)});
+  });
+}
+function entOpenSheet(){
+  if(!ME||!entC())return;
+  var sh=$("pubSheet"),b=$("pubBody");
+  if(!sh||!b)return;
+  ENTP.sheet=true;b.innerHTML=entPublicHTML();sh.hidden=false;sh.scrollTop=0;
+  try{$("pubClose").focus({preventScroll:true})}catch(_){}
+}
+function entCloseSheet(){
+  if(!ENTP.sheet)return;
+  ENTP.sheet=false;
+  var sh=$("pubSheet");if(sh)sh.hidden=true;
+  try{var t=$("pubPreviewBtn");if(t)t.focus({preventScroll:true})}catch(_){}
+}
+function entPublicHTML(){
+  var v=entView(),c=entC(),list=entPub(c);
+  var meta=[v.s,v.v].filter(Boolean).map(esc).join(" · ");
+  var feed=list.length?'<p class="pub-note"><svg class="ic" aria-hidden="true"><use href="#i-info"></use></svg><span>En haut du profil : tout visiteur voit l’avis du client et la réponse de l’entreprise.</span></p>'+list.map(function(p){return entTweet(v,p)}).join(""):ENT_PUB_EMPTY;
+  var pfp=v.av?'<div class="pub-pfp has-img" style="background-image:url(&quot;'+esc(v.av)+'&quot;)"></div>':'<div class="pub-pfp">'+EPFP_SVG+'</div>';
+  var cover=v.cv?'<div class="cover-art has-img" style="background-image:url(&quot;'+esc(v.cv)+'&quot;)"></div>':'<div class="cover-art">'+ECOVER_SVG+'</div>';
+  var m=avg(c),n=c.r.length;
+  var foot=m?'<b>'+entFmt(m)+'/5</b> · '+n+' avis client'+(n>1?'s':''):'<b>Pas encore d’avis</b>';
+  return '<div class="pub-cover">'+cover+'</div><div class="pub-info">'+pfp+'<div class="pub-name"><h3>'+esc(v.n||"Votre entreprise")+'</h3>'+entBadge(v)+'</div>'+(meta?'<div class="pub-meta">'+meta+'</div>':'')+(v.ds?'<p class="pub-desc">'+esc(v.ds)+'</p>':'')+'</div><div class="pub-feed"><div class="pub-feed-head"><h4>Réponses publiques</h4><span>Visibles par tous</span></div>'+feed+'<div class="pub-foot"><span>'+foot+'</span><span>Profil public Fiable</span></div></div>';
+}
+
+/* ===================== Rendu de l’espace entreprise v1 ===================== */
+function entTone(n){var s=String(n||"?"),h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return ["green","blue","gold","neutral"][h%4]}
+function entReplyKind(x){return x[3]?(x[8]==="public"?"public":"direct"):""}
+function entIsPro(c){return c.pl==="Pro"||c.pl==="Business"}
+
+function entPublicFeedHTML(k){
+  var list=entPub(k);
+  if(!list.length)return ENT_PUB_EMPTY;
+  var v={n:k.n,av:k.av,vs:k.vs,is:k.is};
+  return list.map(function(p){return entTweet(v,p)}).join("");
+}
+
+function entTrustHTML(c){
+  var RULES='<a class="linkbtn" href="docs.html#charte" target="_blank" rel="noopener"><span>Règles des badges</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"></use></svg></a>';
+  if(c.vs==="approved"){
+    return '<div class="trust-panel cert"><div class="trust-main"><span class="trust-mark" aria-hidden="true"><svg class="ic"><use href="#i-badge"></use></svg></span><div class="trust-copy"><div class="trust-badges">'+entBadge(c,true)+'<span class="chip green">Attribué</span></div><div class="trust-title">RCCM/NIF contrôlé par l’équipe Fiable</div><p>'+(c.rc?'Numéro vérifié : <b>'+esc(c.rc)+'</b>. ':'')+'Votre fiche porte le badge « Certifié ».</p></div></div><div class="trust-foot"><span class="note"><svg class="ic" aria-hidden="true"><use href="#i-info"></use></svg><span>Le badge « Vérifié » n’est pas cumulable : « Certifié » reste prioritaire.</span></span>'+RULES+'</div></div>';
+  }
+  if(c.is==="confirmed"){
+    return '<div class="trust-panel ver"><div class="trust-main"><span class="trust-mark" aria-hidden="true"><svg class="ic"><use href="#i-badge"></use></svg></span><div class="trust-copy"><div class="trust-badges">'+entBadge(c,true)+'<span class="chip green">Attribué</span></div><div class="trust-title">10 000 abonnés ou plus sur Facebook et/ou TikTok</div><p>Pages contrôlées par l’équipe Fiable. Votre fiche porte le badge « Vérifié ».</p></div></div><div class="trust-foot"><span class="note"><svg class="ic" aria-hidden="true"><use href="#i-info"></use></svg><span>Le badge « Certifié » reste prioritaire si vous fournissez un RCCM ou un NIF.</span></span>'+RULES+'</div></div>';
+  }
+  var cert='<div class="trust-opt"><div class="to-top"><span class="to-ico blue" aria-hidden="true"><svg class="ic"><use href="#i-badge"></use></svg></span><div><b>Badge « Certifié »</b><small>Avec RCCM ou NIF</small></div></div><p>Gratuit. Fournissez votre numéro RCCM ou NIF : notre équipe contrôle le numéro et l’existence de l’entreprise.</p>';
+  if(c.vs==="pending")cert+='<p class="tmsg">Demande en cours : nous contrôlons votre RCCM ou NIF.</p>';
+  else{
+    if(c.vs==="rejected")cert+='<p class="tmsg bad">Votre dernière demande de badge « Certifié » a été refusée. Vérifiez le numéro et réessayez.</p>';
+    cert+='<form id="rqf" class="sr tform"><label for="rqn">Numéro RCCM ou NIF</label><input id="rqn" placeholder="Ex. RG LBR 2023 B 1234" required minlength="5" maxlength="40" autocomplete="off"><button class="btn primary sm" type="submit">Demander le badge « Certifié »</button></form>';
+  }
+  cert+='</div>';
+  var ver='<div class="trust-opt"><div class="to-top"><span class="to-ico gold" aria-hidden="true"><svg class="ic"><use href="#i-badge"></use></svg></span><div><b>Badge « Vérifié »</b><small>Sans RCCM ni NIF</small></div></div><p>Réservé aux entreprises sans RCCM ni NIF qui totalisent au moins 10 000 abonnés sur leurs pages Facebook et/ou TikTok.</p>';
+  if(c.is==="pending"||c.is==="rejected")ver+='<div id="idp" class="m"></div>';
+  else ver+='<button class="btn outline sm" type="button" data-eidn>Demander le badge « Vérifié »</button>';
+  ver+='</div>';
+  return '<div class="trust-options">'+cert+ver+'</div><div class="trust-foot trust-rule"><span class="note"><svg class="ic" aria-hidden="true"><use href="#i-info"></use></svg><span>Les deux badges ne se cumulent pas : « Certifié » est prioritaire. Chaque badge est attribué à la main par l’équipe Fiable.</span></span>'+RULES+'</div>';
+}
+
+function entReviewHTML(c,x,idx){
+  var rk=entReplyKind(x),un=!rk,chip,action;
+  if(un)chip='<span class="chip warn">À répondre</span>';
+  else if(rk==="public")chip='<span class="chip gold"><svg class="ic" aria-hidden="true"><use href="#i-pin"></use></svg>Réponse publique</span>';
+  else chip='<span class="chip green">Répondu</span>';
+  if(rk){
+    if(rk==="public")action='<div class="reply public"><b><svg class="ic" aria-hidden="true"><use href="#i-pin"></use></svg>Réponse publique</b><p>'+esc(x[3])+'</p><span class="rnote">Affichée aussi en tête de votre profil public, visible par tous.</span></div>';
+    else action='<div class="reply"><b>Réponse à l’avis</b><p>'+esc(x[3])+'</p><span class="rnote">Affichée sous l’avis de l’utilisateur.</span></div>';
+  }else{
+    action='<form class="rform" data-id="'+esc(x[5])+'" data-idx="'+idx+'"><div class="rtype" role="group" aria-label="Choisir la façon de répondre à '+esc(x[0])+'"><button class="rt on" type="button" data-rtype="direct" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-chat"></use></svg><span><b>Répondre à l’avis</b><small>S’affiche sous l’avis de l’utilisateur</small></span></button><button class="rt" type="button" data-rtype="public" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-pin"></use></svg><span><b>Réponse publique</b><small>L’avis et votre réponse en tête de votre profil, visibles par tous</small></span></button></div><div class="rfield"><textarea rows="2" maxlength="600" required minlength="2" placeholder="Écrire une réponse…" aria-label="Votre réponse à '+esc(x[0])+'"></textarea><button class="btn primary sm" type="submit">Publier</button></div></form>';
+  }
+  var acts='';
+  if(x[5]){
+    acts+='<button class="rb" type="button" data-rp="'+idx+'">Signaler cet avis</button>';
+    if(c.pl==="Business")acts+='<button class="rb" type="button" data-epm="'+idx+'">Écrire en privé</button>';
+    else acts+='<button class="rb" type="button" data-epml>Écrire en privé · offre Business</button>';
+  }
+  return '<article class="rev" data-id="'+esc(x[5])+'"><div class="rev-head"><span class="av '+entTone(x[0])+'" aria-hidden="true">'+esc(entInitials(x[0]))+'</span><div class="rev-who"><b>'+esc(x[0])+'</b><span class="rev-meta">'+entStars(x[1])+'<span class="dot" aria-hidden="true">·</span>'+esc(entAgo(x[6])||"Date inconnue")+'</span></div>'+chip+'</div><p class="rev-txt">'+esc(x[2])+'</p>'+action+(acts?'<div class="rev-actions">'+acts+'</div>':'')+'</article>';
+}
+
+function entListHTML(c){
+  var n=c.r.length,un=c.r.filter(function(x){return !x[3]}).length,list;
+  if(ENTP.filter==="todo"){
+    list=c.r.filter(function(x){return !x[3]});
+    if(!list.length){
+      if(!n)return '<div class="empty"><span class="ok" aria-hidden="true"><svg class="ic"><use href="#i-chat"></use></svg></span><b>Aucun avis pour l’instant.</b><p>Invitez vos premiers clients à donner leur avis sur Fiable : ils apparaîtront ici.</p></div>';
+      return '<div class="empty"><span class="ok" aria-hidden="true"><svg class="ic"><use href="#i-check"></use></svg></span><b>Vous avez répondu à tous les avis à traiter.</b><p>Les nouveaux avis à traiter apparaîtront ici.</p><button class="btn outline sm" type="button" data-act="filter-all">Voir tous les avis</button></div>';
+    }
+  }else list=c.r;
+  if(!list.length)return '<div class="empty"><span class="ok" aria-hidden="true"><svg class="ic"><use href="#i-chat"></use></svg></span><b>Aucun avis pour l’instant.</b><p>Invitez vos premiers clients à donner leur avis sur Fiable : ils apparaîtront ici.</p></div>';
+  return list.map(function(x){return entReviewHTML(c,x,c.r.indexOf(x))}).join("");
+}
+function entFootHTML(c){
+  var n=c.r.length,un=c.r.filter(function(x){return !x[3]}).length;
+  if(!n)return '';
+  var btn=ENTP.filter==="todo"?'<button class="linkbtn" type="button" data-act="filter-all"><span>Afficher tous les avis ('+n+')</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"></use></svg></button>':(un?'<button class="linkbtn" type="button" data-act="filter-todo"><span>Revenir aux avis à répondre ('+un+')</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"></use></svg></button>':'<span class="sub">Tous les avis sont répondus.</span>');
+  return btn+'<span class="sub">'+n+' avis publié'+(n>1?'s':'')+'</span>';
+}
+function entUpdateList(){
+  var c=entC();if(!c||!$("reviewList"))return;
+  var n=c.r.length,un=c.r.filter(function(x){return !x[3]}).length;
+  $("reviewList").innerHTML=entListHTML(c);
+  $("reviewFoot").innerHTML=entFootHTML(c);
+  var t=$("cTodo"),a=$("cAll");if(t)t.textContent=un;if(a)a.textContent=n;
+  document.querySelectorAll(".filters [data-filter]").forEach(function(b){
+    var on=b.dataset.filter===ENTP.filter;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");
+  });
+}
+
+function entStats(c){
+  var n=c.r.length,un=0,sum=0,m0=entMonthStart(),month=0,dist={5:0,4:0,3:0,2:0,1:0};
+  c.r.forEach(function(x){
+    var r=Math.max(1,Math.min(5,Math.round(+x[1]||0)));sum+=+x[1]||0;dist[r]++;
+    if(!x[3])un++;
+    if(x[6]&&new Date(x[6])>=m0)month++;
+  });
+  return {n:n,un:un,sum:sum,m:n?sum/n:0,rate:n?Math.round((n-un)/n*100):0,month:month,dist:dist};
+}
+function entBarsHTML(c){
+  var st=entStats(c),n=st.n;
+  return [5,4,3,2,1].map(function(k){
+    var cnt=st.dist[k],w=n?Math.round(cnt/n*100):0;
+    return '<div class="bar"><span class="bnum">'+k+'</span><svg class="ic star" aria-hidden="true"><use href="#i-star"></use></svg><div class="track"><i style="width:'+w+'%"></i></div><span class="bcount">'+cnt+'</span></div>';
+  }).join("");
+}
+function entLimitHTML(c){
+  if(entIsPro(c))return '';
+  var left=Math.max(0,3-entUsed(c));
+  if(left>0)return '<div class="limit" style="margin:12px 0 0"><div><b>Offre Gratuit : il vous reste '+left+' réponse'+(left>1?'s':'')+' ce mois-ci.</b><span>Les réponses directes et publiques sont comptées ensemble.</span></div><button class="btn outline sm" type="button" data-act="up">Passer à Pro</button></div>';
+  return '<div class="limit" style="margin:12px 0 0"><div><b>Limite de 3 réponses par mois atteinte.</b><span>Passez à Pro pour répondre sans limite à tous vos avis.</span></div><button class="btn primary sm" type="button" data-act="up">Passer à Pro</button></div>';
+}
+function entToolsHTML(c){
+  var pro=entIsPro(c),inv=entSlug(c.n),tools=[["i-bell","Alertes WhatsApp","À chaque nouvel avis"],["i-send","Invitations d’avis","Envoyées à vos clients"],["i-chart","Statistiques détaillées","Évolution de votre note"]];
+  var h='<div class="tool-list">'+tools.map(function(t){
+    return '<div class="tool"><span class="tool-ico" aria-hidden="true"><svg class="ic"><use href="#'+t[0]+'"></use></svg></span><span class="tool-txt"><b>'+t[1]+'</b><small>'+t[2]+'</small></span>'+(pro?'<span class="chip green">Actif</span>':'<button class="linkbtn" type="button" data-act="up"><span>Passer à Pro</span></button>')+'</div>';
+  }).join("")+'</div>';
+  if(pro)h+='<div class="invite"><div class="invite-label">Lien d’invitation</div><div class="invite-row"><code id="inviteLink">/avis/'+esc(inv)+'</code><button class="icon-sq" type="button" data-act="copy-invite" aria-label="Copier le lien d’invitation" title="Copier le lien"><svg class="ic" aria-hidden="true"><use href="#i-copy"></use></svg></button></div></div>';
+  else h+='<button class="btn primary sm" type="button" data-act="up" style="width:100%;margin-top:12px">Découvrir l’offre Pro</button>';
+  return h;
+}
+
+function entDashHTML(c){
+  var v=entView(),st=entStats(c),m=st.n?st.m:0,pro=entIsPro(c),plan=esc(c.pl||"Gratuit");
+  var chipPlan='<span class="plan-chip"><i aria-hidden="true"></i>Offre '+plan+'</span>';
+  var heroChips=entBadge(c)+chipPlan;
+  var noteFoot=st.n?entStars(m)+'<span>'+st.n+' avis</span>':'<span class="chip neutral">Pas encore d’avis</span>';
+  var kpis='<section class="kpis reveal" aria-label="Indicateurs clés">'
+    +'<article class="kpi kpi-note"><div class="kpi-head"><span>Note moyenne</span><span class="kpi-ico gold" aria-hidden="true">★</span></div><div class="kpi-val">'+(st.n?entFmt(m)+'<span>/5</span>':'–')+'</div><div class="kpi-foot">'+noteFoot+'</div></article>'
+    +'<article class="kpi"><div class="kpi-head"><span>Avis reçus</span><span class="kpi-ico green" aria-hidden="true"><svg class="ic"><use href="#i-chat"></use></svg></span></div><div class="kpi-val">'+st.n+'</div><div class="kpi-foot"><span class="chip '+(st.month?'green':'neutral')+'">'+(st.month?'+'+st.month+' ce mois-ci':'Aucun ce mois-ci')+'</span></div></article>'
+    +'<article class="kpi"><div class="kpi-head"><span>Sans réponse</span><span class="kpi-ico warn" aria-hidden="true"><svg class="ic"><use href="#i-clock"></use></svg></span></div><div class="kpi-val" id="kpiUn">'+st.un+'</div><div class="kpi-foot"><span class="chip '+(st.un?'warn':'green')+'" id="kpiUnChip">'+(st.un?'À traiter':'Tout est répondu')+'</span></div></article>'
+    +'<article class="kpi"><div class="kpi-head"><span>Taux de réponse</span><span class="kpi-ico blue" aria-hidden="true"><svg class="ic"><use href="#i-trend"></use></svg></span></div><div class="kpi-val"><span id="kpiRate">'+st.rate+'</span><span>%</span></div><div class="kpi-prog" aria-hidden="true"><i id="kpiBar" style="width:'+st.rate+'%"></i></div><div class="kpi-foot"><span id="kpiRateSub">'+(st.n?(st.n-st.un)+' avis sur '+st.n:'Aucun avis pour l’instant')+'</span></div></article>'
+    +'</section>';
+  var toolsSub=pro?(c.pl==="Business"?"Inclus avec l’offre Business":"Inclus avec l’offre Pro"):"Disponibles avec l’offre Pro";
+  var h='<div class="eapp'+(ENTP.editing?' editing':'')+'" id="entApp">'
+    +'<header class="topbar"><div class="topbar-in"><a class="brand" href="#" data-act="home" aria-label="Fiable, espace entreprise">'+ENT_LOGO+'<span class="brand-txt">Fiable</span><span class="brand-pill">Entreprise</span></a><div class="top-actions"><button class="tlink tedit" type="button" id="editToggle" aria-pressed="'+(ENTP.editing?'true':'false')+'" title="Activer le mode éditeur"><svg class="ic" aria-hidden="true"><use href="#i-edit"></use></svg><span>Mode éditeur</span></button><button class="tlink" type="button" data-act="fiche" title="Voir ma fiche publique" aria-label="Voir ma fiche publique"><svg class="ic" aria-hidden="true"><use href="#i-ext"></use></svg><span>Voir ma fiche</span></button><span class="tsep" aria-hidden="true"></span><button class="tlink" type="button" data-act="logout" title="Se déconnecter" aria-label="Se déconnecter"><svg class="ic" aria-hidden="true"><use href="#i-out"></use></svg><span>Se déconnecter</span></button></div></div></header>'
+    +'<div class="wrap"><div id="entNew"></div>'
+    +'<div class="editbar" id="editbar"'+(ENTP.editing?'':' hidden')+'><div class="editbar-info"><span class="editbar-ico" aria-hidden="true"><svg class="ic"><use href="#i-edit"></use></svg></span><div><b>Mode éditeur</b><span>Modifiez la description, le nom, le secteur, la ville et les photos. L’aperçu se met à jour en direct.</span></div></div><div class="editbar-actions"><button class="btn outline sm" type="button" id="editCancel">Annuler</button><button class="btn primary sm" type="button" id="editSave"><svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg>Enregistrer</button></div></div>'
+    +'<section class="hero reveal" id="hero" aria-labelledby="companyName"><div class="cover" id="cover"><div class="cover-art" id="coverArt"></div><button class="media-btn" type="button" id="coverBtn" data-editor-only><svg class="ic" aria-hidden="true"><use href="#i-camera"></use></svg><span>Changer la couverture</span></button></div>'
+    +'<div class="hero-body"><div class="pfp-wrap"><div class="pfp" id="pfp" role="img" aria-label="Photo de profil de l’entreprise"></div><button class="pfp-edit" type="button" id="pfpBtn" data-editor-only aria-label="Changer la photo de profil" title="Changer la photo de profil (1:1, 400×400 px min, 1 Mo max)"><svg class="ic" aria-hidden="true"><use href="#i-camera"></use></svg></button></div>'
+    +'<div class="hero-main"><div class="hero-top"><div class="hero-id"><h1 id="companyName">'+esc(v.n)+'</h1><div class="hero-meta" id="heroMeta">'+esc(v.s)+' <span aria-hidden="true">·</span> '+esc(v.v)+'</div><div class="hero-edit"><label class="fld"><span>Nom de l’entreprise</span><input id="edName" type="text" maxlength="60" autocomplete="organization" value="'+esc(v.n)+'"></label><div class="fld-row"><label class="fld"><span>Secteur</span><input id="edSector" type="text" maxlength="30" value="'+esc(v.s)+'"></label><label class="fld"><span>Ville</span><input id="edCity" type="text" maxlength="30" value="'+esc(v.v)+'"></label></div></div></div><div class="hero-chips" id="heroChips">'+heroChips+'</div></div>'
+    +'<p class="hero-desc" id="heroDesc"'+(v.ds?'':' hidden')+'>'+esc(v.ds)+'</p>'
+    +'<div class="hero-desc-edit"><label class="fld" for="edDesc"><span>Description de l’entreprise <em id="descCount">'+v.ds.length+'/280</em></span></label><textarea id="edDesc" rows="3" maxlength="280" placeholder="Présentez votre entreprise, vos services et ce qui vous distingue…">'+esc(v.ds)+'</textarea></div>'
+    +'<ul class="media-specs" data-editor-only aria-label="Normes des photos"><li><b>Photo de profil</b><span>JPG, PNG ou WebP · carré 1:1 · 400 × 400 px min · 1 Mo max</span></li><li><b>Photo de couverture</b><span>JPG, PNG ou WebP · 16:9 · 1600 × 900 px conseillé · 3 Mo max</span></li></ul></div>'
+    +'<div class="idcard"><div class="idlabel">Identifiant Fiable</div><div class="idrow"><code id="fid">'+esc(c.pid||"")+'</code><button class="idcopy" type="button" data-act="copy-id" aria-label="Copier l’identifiant Fiable" title="Copier l’identifiant"><svg class="ic" aria-hidden="true"><use href="#i-copy"></use></svg></button></div><p>À afficher sur votre site et vos documents : vos clients peuvent le vérifier sur Fiable.</p></div></div>'
+    +'<input type="file" id="pfpInput" accept="image/jpeg,image/png,image/webp" hidden><input type="file" id="coverInput" accept="image/jpeg,image/png,image/webp" hidden></section>'
+    +kpis
+    +'<div class="grid"><div class="col-main">'
+    +'<section class="card pubfeed reveal" aria-labelledby="pubfeedTitle"><div class="card-head"><div><h2 class="h-sm" id="pubfeedTitle">En tête de votre profil public</h2><p class="sub">Les réponses publiques affichent l’avis du client et votre réponse, visibles par tous sur votre fiche.</p></div><button class="linkbtn" type="button" id="pubPreviewBtn" data-act="preview"><span>Aperçu public</span><svg class="ic" aria-hidden="true"><use href="#i-ext"></use></svg></button></div><div id="pubFeed">'+entPublicFeedHTML(c)+'</div></section>'
+    +'<section class="card reviews reveal" aria-labelledby="reviewsTitle"><div class="card-head"><div><h2 id="reviewsTitle">Avis des clients</h2><p class="sub">Répondez sous l’avis de l’utilisateur, ou publiquement en tête de votre profil.</p></div><div class="filters" role="group" aria-label="Filtrer les avis"><button class="fbtn on" type="button" data-filter="todo" aria-pressed="true">À répondre <span class="n" id="cTodo">'+st.un+'</span></button><button class="fbtn" type="button" data-filter="all" aria-pressed="false">Tous les avis <span class="n" id="cAll">'+st.n+'</span></button></div></div>'+entLimitHTML(c)+'<div class="rlist" id="reviewList"></div><div class="rfoot" id="reviewFoot"></div></section>'
+    +'<section class="card trust reveal" aria-labelledby="trustTitle"><div class="card-head"><div><h2 id="trustTitle">Badges de confiance</h2><p class="sub">Gratuits, attribués à la main par l’équipe Fiable après contrôle.</p></div></div><div id="trustBody">'+entTrustHTML(c)+'</div></section>'
+    +'</div><aside class="col-side" aria-label="Synthèse et outils">'
+    +'<section class="card dist reveal" aria-labelledby="distTitle"><div class="card-head"><div><h2 class="h-sm" id="distTitle">Répartition des notes</h2><p class="sub">Sur '+st.n+' avis publié'+(st.n>1?'s':'')+'</p></div><div class="score">'+(st.n?entFmt(m):'–')+(st.n?'<span>/5</span>':'')+'</div></div><div class="bars" id="bars" role="img" aria-label="Répartition des notes">'+entBarsHTML(c)+'</div></section>'
+    +'<section class="card tools reveal" aria-labelledby="toolsTitle"><div class="card-head"><div><h2 class="h-sm" id="toolsTitle">Vos outils</h2><p class="sub">'+toolsSub+'</p></div><span class="chip '+(pro?'gold':'neutral')+'">'+esc(c.pl||"Gratuit")+'</span></div>'+entToolsHTML(c)+'</section>'
+    +'<section class="card account reveal" aria-labelledby="accountTitle"><h2 class="h-sm" id="accountTitle">Mon compte</h2><div class="acct-list"><button class="acct" type="button" data-act="data"><span><svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg>Télécharger mes données</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"></use></svg></button><button class="acct danger" type="button" data-act="delete"><span><svg class="ic" aria-hidden="true"><use href="#i-trash"></use></svg>Supprimer mon compte</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"></use></svg></button></div></section>'
+    +'</aside></div></div>'
+    +'<div class="sheet" id="pubSheet" hidden role="dialog" aria-modal="true" aria-labelledby="pubTitle"><div class="sheet-card"><div class="sheet-head"><div><div class="sheet-kicker">Aperçu · ce que voient les visiteurs</div><h2 id="pubTitle">Profil public</h2></div><button class="icon-sq sheet-close" type="button" id="pubClose" aria-label="Fermer l’aperçu"><svg class="ic" aria-hidden="true"><use href="#i-x"></use></svg></button></div><div class="sheet-body" id="pubBody"></div></div></div>'
+    +'</div>';
+  return h;
+}
+
+/* ===================== Logique de l’espace entreprise v1 ===================== */
+function entCopy(txt,btn,msg){
+  function legacy(){
+    try{var ta=document.createElement("textarea");ta.value=txt;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;left:-9999px;top:0;opacity:0";document.body.appendChild(ta);ta.select();var ok=document.execCommand("copy");ta.remove();return ok}catch(_){return false}
+  }
+  function done(ok){
+    if(btn){btn.classList.add("copied");setTimeout(function(){btn.classList.remove("copied")},1400)}
+    toast(ok?msg:"Copie impossible ici : sélectionnez le texte manuellement.");
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){done(true)},function(){done(legacy())});
+  }else done(legacy());
+}
+
+function entCloseApp(){
+  entRevoke();
+  ENTP.editing=false;ENTP.draft=null;ENTP.sheet=false;ENTP.busy=false;
+  var sh=$("pubSheet");if(sh)sh.hidden=true;
+  var pg=$("pg");if(pg)pg.classList.remove("on","ent");
+  document.body.style.overflow="";
+  setH("");
+}
+
+function entRenderDash(first){
+  var c=entC();if(!c)return;
+  var nn=first?newRev():0;
+  if(ENTP.sheet){ENTP.sheet=false;}
+  var pg=$("pg");
+  pg.classList.add("on","ent");
+  document.body.style.overflow="hidden";
+  $("pc").innerHTML=entDashHTML(c);
+  entPaintMedia();
+  entUpdateList();
+  if(nn&&$("entNew"))$("entNew").innerHTML='<p class="np2" style="margin:0 0 2px" role="status">'+nn+' nouveau'+(nn>1?'x avis':' avis')+' depuis votre dernière visite</p>';
+  if(c.is==="pending"||c.is==="rejected")idFill();
+  if(first){seen();ACC();setH("espace");pg.scrollTop=0;}
+}
+
+/* ---------- Mode éditeur ---------- */
+function entEnterEdit(){
+  var c=entC();if(!c||ENTP.busy)return;
+  if(ENTP.sheet)entCloseSheet();
+  var ds=String(c.ds||"").slice(0,280);
+  ENTP.draft={name:c.n||"",sector:c.s||"",city:c.v||"",desc:ds,pfpSrc:c.av||"",coverSrc:c.cv||"",pfpFile:null,coverFile:null,pfpObj:null,coverObj:null};
+  ENTP.editing=true;
+  var app=$("entApp");if(app)app.classList.add("editing");
+  var eb=$("editbar");if(eb)eb.hidden=false;
+  var tg=$("editToggle");if(tg){tg.classList.add("on");tg.setAttribute("aria-pressed","true")}
+  if($("edName"))$("edName").value=ENTP.draft.name;
+  if($("edSector"))$("edSector").value=ENTP.draft.sector;
+  if($("edCity"))$("edCity").value=ENTP.draft.city;
+  if($("edDesc"))$("edDesc").value=ENTP.draft.desc;
+  if($("descCount"))$("descCount").textContent=ENTP.draft.desc.length+"/280";
+  entPaintMedia();
+  try{$("edName").focus({preventScroll:true})}catch(_){}
+  toast("Mode éditeur activé : modifiez la fiche puis enregistrez.");
+}
+function entCancelEdit(silent){
+  if(!ENTP.editing)return;
+  ENTP.editing=false;entRevoke();ENTP.draft=null;
+  var app=$("entApp");if(app)app.classList.remove("editing");
+  var eb=$("editbar");if(eb)eb.hidden=true;
+  var tg=$("editToggle");if(tg){tg.classList.remove("on");tg.setAttribute("aria-pressed","false")}
+  entPaintMedia();
+  if(!silent)toast("Modifications annulées.");
+}
+async function entSaveEditor(){
+  if(!ENTP.editing||!ENTP.draft||ENTP.busy)return;
+  var c=entC(),d=ENTP.draft;if(!c||!d)return;
+  var gv=function(id,fb){var e=$(id);return e?e.value:fb};
+  d.name=gv("edName",d.name);d.sector=gv("edSector",d.sector);d.city=gv("edCity",d.city);d.desc=gv("edDesc",d.desc);
+  var name=d.name.trim(),sector=d.sector.trim(),city=d.city.trim(),desc=d.desc.trim();
+  if(name.length<2){toast("Le nom de l’entreprise doit contenir au moins 2 caractères.");$("edName").focus();return}
+  if(name.length>60){toast("Le nom de l’entreprise ne doit pas dépasser 60 caractères.");$("edName").focus();return}
+  if(sector.length<2){toast("Indiquez le secteur d’activité (2 caractères minimum).");$("edSector").focus();return}
+  if(sector.length>30){toast("Le secteur ne doit pas dépasser 30 caractères.");$("edSector").focus();return}
+  if(city.length<2){toast("Indiquez la ville (2 caractères minimum).");$("edCity").focus();return}
+  if(city.length>30){toast("La ville ne doit pas dépasser 30 caractères.");$("edCity").focus();return}
+  if(desc.length>280){toast("La description ne doit pas dépasser 280 caractères.");$("edDesc").focus();return}
+  ENTP.busy=true;
+  var btn=$("editSave"),cancel=$("editCancel");
+  if(btn)btn.disabled=true;if(cancel)cancel.disabled=true;
+  try{
+    var avatar=null,cover=null;
+    if(d.pfpFile){
+      toast("Enregistrement de la photo de profil…");
+      var pb=await entCanvasBlob(d.pfpFile,"pfp");
+      var pu=await sb.storage.from("images").upload(ME.aid+"/avatar.jpg",pb,{upsert:true,contentType:"image/jpeg",cacheControl:"3600"});
+      if(pu.error)throw new Error("photo de profil : "+pu.error.message);
+      avatar=sb.storage.from("images").getPublicUrl(ME.aid+"/avatar.jpg").data.publicUrl+"?v="+Date.now();
+    }
+    if(d.coverFile){
+      toast("Enregistrement de la photo de couverture…");
+      var cb=await entCanvasBlob(d.coverFile,"cover");
+      var cu=await sb.storage.from("images").upload(ME.aid+"/cover.jpg",cb,{upsert:true,contentType:"image/jpeg",cacheControl:"3600"});
+      if(cu.error)throw new Error("photo de couverture : "+cu.error.message);
+      cover=sb.storage.from("images").getPublicUrl(ME.aid+"/cover.jpg").data.publicUrl+"?v="+Date.now();
+    }
+    if(d.pfpFile||d.coverFile)toast("Enregistrement des modifications…");
+    var r=await sb.rpc("set_company_editor",{p_company:c.uuid,p_name:name,p_sector:sector,p_city:city,p_desc:desc,p_avatar:avatar,p_cover:cover});
+    if(r.error)throw r.error;
+    c.n=name;c.s=sector;c.v=city;c.ds=desc;if(avatar)c.av=avatar;if(cover)c.cv=cover;
+    ENTP.editing=false;ENTP.busy=false;entRevoke();ENTP.draft=null;
+    entRenderDash();
+    try{$("editToggle").focus({preventScroll:true})}catch(_){}
+    toast("Modifications enregistrées.");
+  }catch(err){
+    ENTP.busy=false;if(btn)btn.disabled=false;if(cancel)cancel.disabled=false;
+    var msg=(err&&err.message)||"réessayez";
+    if(/set_company_editor|schema cache|function/i.test(msg))msg="service d’édition indisponible (script Supabase à exécuter).";
+    toast("Modifications non enregistrées : "+msg);
+  }
+}
+
+/* ---------- Réponses aux avis ---------- */
+async function entReplySubmit(form){
+  if(ENTP.busy)return;
+  if(ENTP.editing){toast("Enregistrez ou annulez le mode éditeur avant de répondre.");return}
+  var c=entC();if(!c)return;
+  var x=null,idx=-1;
+  c.r.forEach(function(v,i){if(String(v[5])===String(form.dataset.id)){x=v;idx=i}});
+  if(!x)return;
+  if(x[3]){entUpdateList();return}
+  var ta=form.querySelector("textarea"),val=ta?ta.value.trim():"";
+  if(val.length<2){if(ta)ta.focus();toast("Écrivez une réponse avant de publier.");return}
+  if(val.length>600){toast("La réponse ne doit pas dépasser 600 caractères.");if(ta)ta.focus();return}
+  if(!entIsPro(c)&&entUsed(c)>=3){toast("Limite de 3 réponses par mois atteinte (offre Gratuit). Passez à Pro pour répondre sans limite.");return}
+  var picked=form.querySelector(".rt.on"),kind=picked&&picked.dataset.rtype==="public"?"public":"direct";
+  ENTP.busy=true;
+  var b=form.querySelector('button[type="submit"]');if(b)b.disabled=true;if(ta)ta.readOnly=true;
+  var r=await sb.from("review_replies").insert({review_id:x[5],company_id:c.uuid,body:val,kind:kind});
+  if(r.error){
+    ENTP.busy=false;if(b)b.disabled=false;if(ta)ta.readOnly=false;
+    var em=r.error.message||"";
+    if(/Limite/i.test(em))toast("Limite de 3 réponses par mois atteinte (offre Gratuit). Passez à Pro pour répondre sans limite.");
+    else if(r.error.code==="42703"||r.error.code==="PGRST204")toast("Réponse non publiée : mise à jour Supabase requise (type de réponse).");
+    else toast("Réponse non publiée : "+em);
+    return;
+  }
+  ENTP.busy=false;
+  await loadData();
+  entRenderDash();
+  toast(kind==="public"?"Réponse publique publiée : elle apparaît en tête de votre profil public.":"Réponse publiée sous l’avis de l’utilisateur.");
+}
+
+async function entExportData(btn){
+  if(btn)btn.disabled=true;
+  var r=await sb.rpc("export_my_data");
+  if(btn)btn.disabled=false;
+  if(r.error||!r.data){toast("Téléchargement impossible : "+((r.error&&r.error.message)||"réessayez"));return}
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(r.data,null,2)],{type:"application/json"}));
+  a.download="mes-donnees-fiable.json";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  toast("Vos données sont téléchargées.");
+}
+
+/* ---------- Événements de l’espace entreprise ---------- */
+function entPcClick(e){
+  if(e.target===$("pubSheet")){entCloseSheet();return}
+  var t=e.target.closest("button,a");
+  if(!t)return;
+  if(t.id==="pubClose"){e.preventDefault();entCloseSheet();return}
+  if(t.id==="editToggle"){e.preventDefault();if(ENTP.editing)entCancelEdit();else entEnterEdit();return}
+  if(t.id==="editCancel"){e.preventDefault();entCancelEdit();return}
+  if(t.id==="editSave"){e.preventDefault();entSaveEditor();return}
+  if(t.id==="coverBtn"){e.preventDefault();if(ENTP.editing&&$("coverInput"))$("coverInput").click();return}
+  if(t.id==="pfpBtn"){e.preventDefault();if(ENTP.editing&&$("pfpInput"))$("pfpInput").click();return}
+  var rt=t.closest(".rt");
+  if(rt){
+    e.preventDefault();
+    var box=rt.closest(".rtype");
+    if(box)box.querySelectorAll(".rt").forEach(function(b){var on=b===rt;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")});
+    return;
+  }
+  var fb=t.closest(".fbtn[data-filter]");
+  if(fb){
+    e.preventDefault();ENTP.filter=fb.dataset.filter==="all"?"all":"todo";entUpdateList();return;
+  }
+  if(t.hasAttribute("data-eidn")){e.preventDefault();idAsk();return}
+  if(t.hasAttribute("data-epm")){e.preventDefault();pmOpen(+t.dataset.epm);return}
+  if(t.hasAttribute("data-epml")){e.preventDefault();toast("Les messages privés sont réservés à l’offre Business.");return}
+  if(t.hasAttribute("data-rp")){
+    e.preventDefault();var c=entC();if(!c)return;
+    rpt(c,+t.dataset.rp,function(){$("mo").classList.remove("on")});
+    return;
+  }
+  if(t.hasAttribute("data-act")){
+    e.preventDefault();
+    var act=t.dataset.act,c2=entC();
+    if(act==="home"){entCloseApp();return}
+    if(act==="fiche"){if(c2)open(c2.id);return}
+    if(act==="preview"){entOpenSheet();return}
+    if(act==="logout"){var po=$("po");if(po)po.click();else logout();return}
+    if(act==="up"){more("Pro");return}
+    if(act==="data"){entExportData(t);return}
+    if(act==="delete"){delAsk();return}
+    if(act==="copy-id"){if(c2)entCopy(c2.pid||"",t,"Identifiant Fiable copié.");return}
+    if(act==="copy-invite"){var il=$("inviteLink");if(il)entCopy(il.textContent.trim(),t,"Lien d’invitation copié.");return}
+    if(act==="filter-all"){ENTP.filter="all";entUpdateList();return}
+    if(act==="filter-todo"){ENTP.filter="todo";entUpdateList();return}
+  }
+}
+function entPcSubmit(e){
+  var f=e.target;
+  if(!f)return;
+  if(f.id==="rqf"){e.preventDefault();e.stopPropagation();if(ME&&ME.t==="ent")reqVer(f);return}
+  if(f.classList&&f.classList.contains("rform")){e.preventDefault();e.stopPropagation();entReplySubmit(f);return}
+}
+function entPcChange(e){
+  var t=e.target;if(!t)return;
+  if(t.id==="pfpInput"){entHandlePhoto("pfp",t.files&&t.files[0]);t.value="";return}
+  if(t.id==="coverInput"){entHandlePhoto("cover",t.files&&t.files[0]);t.value="";return}
+}
+function entPcInput(e){
+  var t=e.target;if(!t||!ENTP.draft)return;
+  var map={edName:"name",edSector:"sector",edCity:"city",edDesc:"desc"},k=map[t.id];
+  if(!k)return;
+  var max=k==="desc"?280:60;
+  if(t.value.length>max)t.value=t.value.slice(0,max);
+  ENTP.draft[k]=t.value;
+  if(k==="desc"&&$("descCount"))$("descCount").textContent=t.value.length+"/280";
+}
+
+/* ---------- Branchement production ---------- */
+dash=entRenderDash;
+
+var entPrevClick=$("pc").onclick;
+$("pc").onclick=function(e){
+  if(ME&&ME.t==="ent"&&$("entApp"))return entPcClick(e);
+  return entPrevClick?entPrevClick.call(this,e):undefined;
+};
+var entPrevSubmit=$("pc").onsubmit;
+$("pc").onsubmit=function(e){
+  if(ME&&ME.t==="ent"&&$("entApp"))return entPcSubmit(e);
+  return entPrevSubmit?entPrevSubmit.call(this,e):undefined;
+};
+$("pc").onchange=function(e){
+  if(ME&&ME.t==="ent"&&$("entApp"))return entPcChange(e);
+};
+$("pc").addEventListener("input",function(e){
+  if(ME&&ME.t==="ent"&&$("entApp"))entPcInput(e);
+});
+
+var entPrevMyspace=myspace;
+myspace=function(f){
+  entRevoke();ENTP.editing=false;ENTP.draft=null;ENTP.sheet=false;ENTP.busy=false;
+  var sh=$("pubSheet");if(sh)sh.hidden=true;
+  var pg=$("pg");if(pg)pg.classList.remove("ent");
+  return entPrevMyspace(f);
+};
+var entPrevLogout=logout;
+logout=function(){
+  entRevoke();ENTP.editing=false;ENTP.draft=null;ENTP.sheet=false;ENTP.busy=false;ENTP.filter="todo";
+  var sh=$("pubSheet");if(sh)sh.hidden=true;
+  var pg=$("pg");if(pg)pg.classList.remove("ent");
+  return entPrevLogout.apply(this,arguments);
+};
+var entPrevOpen=open;
+open=async function(id){
+  await entPrevOpen(id);
+  var c=D.filter(function(x){return x.id===id})[0],host=$("pubTop");
+  if(c&&host)host.innerHTML=entTopPub(c);
+};
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&ENTP.sheet)entCloseSheet()});
+
+
 sb.auth.getSession().then(async function(r){var u=r.data.session&&r.data.session.user;if(u)await loadMe(u);else await loadData();if(location.hash==="#espace"){if(ME){if(ME.t==="ent")dash();else myspace()}else setH("")}openHash()});
 })();
 </script>
