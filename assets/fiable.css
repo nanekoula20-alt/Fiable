@@ -1,7 +1,7 @@
 /* Fiable — feuille de style partagée (site + espaces + pages) */
-:root{--bg:#f2f5f3;--fg:#0a1f18;--mut:#55655d;--sf:#ffffff;--line:#d3dcd7;--g:#0b6b3f;--gt:#fff;--gd:#06382a;--y:#d4a62a;--yt:#2b2000;--bad:#b42318;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#09140f;--fg:#e8f1ec;--mut:#9db0a6;--sf:#10201a;--line:#243730;--g:#3fcf8e;--gt:#04170e;--gd:#0b2a20;--bad:#f87171;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#09140f;--fg:#e8f1ec;--mut:#9db0a6;--sf:#10201a;--line:#243730;--g:#3fcf8e;--gt:#04170e;--gd:#0b2a20;--bad:#f87171;color-scheme:dark}
+:root{--bg:#f8f1df;--fg:#0a1f18;--mut:#5b6356;--sf:#fffbf0;--line:#e2d8c1;--g:#0b6b3f;--gt:#fff;--gd:#06382a;--y:#d4a62a;--yt:#2b2000;--bad:#b42318;--gold-title:#c99a1e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#09140f;--fg:#e8f1ec;--mut:#9db0a6;--sf:#10201a;--line:#243730;--g:#3fcf8e;--gt:#04170e;--gd:#0b2a20;--bad:#f87171;--gold-title:#f2c230;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#09140f;--fg:#e8f1ec;--mut:#9db0a6;--sf:#10201a;--line:#243730;--g:#3fcf8e;--gt:#04170e;--gd:#0b2a20;--bad:#f87171;--gold-title:#f2c230;color-scheme:dark}
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 60px);scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -64,7 +64,16 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--mut);fon
 .fk a{color:var(--mut);text-decoration:none}.fk a:hover{color:var(--fg)}
 .fc{margin:20px 0 0;font-size:13px}
 .ab{max-width:60ch;color:var(--mut);margin:10px 0 0}
-.mb{padding:8px;line-height:0;background:none;color:var(--fg);border:1px solid var(--line)}
+.mb,.thb{width:40px;height:40px;flex:none;display:grid;place-items:center;padding:0;line-height:0;background:var(--sf);color:var(--fg);border:1px solid var(--line);border-radius:10px;transition:border-color .2s ease,background .2s ease,transform .2s ease}
+.mb:hover,.thb:hover{border-color:var(--fg);transform:translateY(-1px)}
+.thb svg{width:20px;height:20px}
+.thb .i-sun{display:none}
+:root[data-theme="dark"] .thb .i-sun{display:block}
+:root[data-theme="dark"] .thb .i-moon{display:none}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .thb .i-sun{display:block}
+  :root:not([data-theme="light"]) .thb .i-moon{display:none}
+}
 .cta{display:none;padding:8px 16px;font-size:14px}
 @media(min-width:640px){.cta{display:inline-block}}
 .dv{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
@@ -165,7 +174,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--mut);fon
 :root{--ff:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--ink:#0a1612}
 body{font-family:var(--ff);-webkit-font-smoothing:antialiased}
 h1,h2,h3,.logo,.fl{font-family:var(--ff);letter-spacing:-.035em}
-.w{max-width:1120px;padding:0 20px}
+.w{max-width:1240px;padding:0 20px}
 @media(min-width:900px){.w{padding:0 36px}}
 header .w{height:68px}
 .logo{font-size:24px;letter-spacing:-.045em;color:var(--fg)}
@@ -182,11 +191,13 @@ h2{font-size:clamp(30px,5.2vw,52px);line-height:1.02;letter-spacing:-.04em;margi
 /* accueil */
 .hero2{padding:clamp(40px,7vw,88px) 0 clamp(52px,8vw,100px)}
 .hg{display:grid;gap:48px;align-items:center}
-@media(min-width:900px){.hg{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:72px}}
-.hero2 h1{font-size:clamp(46px,9.6vw,94px);line-height:.94;font-weight:800;letter-spacing:-.047em}
+@media(min-width:900px){.hg{grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:56px}}
+.hero2 h1{font-size:clamp(50px,6.6vw,92px);line-height:.94;font-weight:800;letter-spacing:-.045em}
+.hero2 h1 em{font-style:normal;color:var(--gold-title)}
 .lead{font-size:clamp(17px,2.2vw,20px);line-height:1.5;color:var(--mut);max-width:44ch;margin:22px 0 28px}
-.hero2 .sr{max-width:560px}
-.hero2 .sr input{padding:18px 20px;font-size:17px;border-radius:12px;border:1.5px solid var(--fg);box-shadow:none}
+.hero2 .sr{max-width:560px;position:relative}
+.hero2 .sr .sic{position:absolute;left:17px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:var(--mut);pointer-events:none}
+.hero2 .sr input{padding:18px 20px 18px 50px;font-size:17px;border-radius:12px;border:1.5px solid var(--fg);box-shadow:none}
 .hero2 .sr input:focus{box-shadow:0 0 0 4px color-mix(in srgb,var(--g) 22%,transparent)}
 .alt{margin:14px 0 0;font-size:15px;color:var(--mut)}
 .alt a{color:var(--g);font-weight:700}
@@ -273,13 +284,13 @@ footer{background:var(--ink);color:#b9c7bf;border:0;padding:56px 0 40px}
 .sh{border-radius:18px}
 .eapp{
   --ff:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --line-strong:#b9c9c1;--g-hover:#095b35;--star:#c28709;--focus:#b8860b;
+  --line-strong:#cdbfa1;--g-hover:#095b35;--star:#c28709;--focus:#b8860b;
   --tint-green:#e7f3ec;--tint-green-fg:#0b6b3f;
   --tint-blue:#e1f5fa;--tint-blue-fg:#075b6a;
   --tint-gold:#f9eed1;--tint-gold-fg:#6a4d07;
   --tint-warn:#fbf0d4;--tint-warn-fg:#725207;
-  --tint-neutral:#edf2ef;--tint-neutral-fg:#394940;
-  --note-a:#fbf3dd;--note-b:#fffdf7;--note-bd:#eadbb3;
+  --tint-neutral:#f0eadb;--tint-neutral-fg:#394940;
+  --note-a:#fbf3dd;--note-b:#fffbf0;--note-bd:#eadbb3;
   --cert-bd:#a9dfeb;--ver-bd:#e6cf8f;
   --hero-a:#06382a;--hero-b:#0b5738;
   --shadow:0 1px 2px rgba(10,31,24,.04),0 18px 38px -30px rgba(10,31,24,.32);
@@ -870,13 +881,13 @@ footer{background:var(--ink);color:#b9c7bf;border:0;padding:56px 0 40px}
 /* ===== CSS espace particulier v1 ===== */
 .papp{
   --ff:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --sf2:#f7f9f8;--line-strong:#b9c9c1;--g-hover:#095b35;--star:#c28709;--focus:#b8860b;
+  --sf2:#f5edda;--line-strong:#cdbfa1;--g-hover:#095b35;--star:#c28709;--focus:#b8860b;
   --tint-green:#e7f3ec;--tint-green-fg:#0b6b3f;
   --tint-blue:#e1f5fa;--tint-blue-fg:#075b6a;
   --tint-gold:#f9eed1;--tint-gold-fg:#6a4d07;
   --tint-warn:#fbf0d4;--tint-warn-fg:#725207;
-  --tint-neutral:#edf2ef;--tint-neutral-fg:#394940;
-  --note-a:#fbf3dd;--note-b:#fffdf7;--note-bd:#eadbb3;
+  --tint-neutral:#f0eadb;--tint-neutral-fg:#394940;
+  --note-a:#fbf3dd;--note-b:#fffbf0;--note-bd:#eadbb3;
   --hero-a:#06382a;--hero-b:#0b5738;
   --shadow:0 1px 2px rgba(10,31,24,.04),0 18px 38px -30px rgba(10,31,24,.32);
   --shadow-sm:0 1px 2px rgba(10,31,24,.05);
@@ -1354,3 +1365,31 @@ body[data-page="connexion"] main.auth-wrap{flex:1;width:100%}
   .auth-theme .seg button{padding:6px 8px;font-size:12px}
 }
 @media(max-width:420px){.pwchk{grid-template-columns:1fr}}
+/* Icônes : retours, fermetures et sélecteur de thème */
+.bico{width:16px;height:16px;flex:none;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ibtn{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;padding:0;line-height:0;border-radius:10px}
+.auth-head button.ibtn,.pt button.ibtn{display:inline-grid;place-items:center;width:34px;height:34px;padding:0;line-height:0}
+.sh .ibtn .bico,.pt .ibtn .bico,.auth-head .ibtn .bico{width:16px;height:16px}
+.auth-backbtn{margin-top:10px}
+.linkbtn.auth-back{justify-self:start;display:inline-grid;place-items:center;width:32px;height:32px;padding:0;background:none;border:0;border-radius:8px;color:var(--mut);text-decoration:none}
+.linkbtn.auth-back:hover{color:var(--fg);background:var(--sf2)}
+.linkbtn.auth-back .bico{width:18px;height:18px}
+.seg button{display:inline-flex;align-items:center;justify-content:center}
+.seg button .bico{width:18px;height:18px}
+.sh .auth-tabs button,.sh .seg button[data-ty]{min-height:44px;padding:11px 12px;font-size:13.5px}
+/* Fondu doux lors du changement de thème (clic icônes / bouton thème) et entre les pages */
+@view-transition{navigation:auto}
+::view-transition-image-pair(root){background:var(--bg);isolation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.75s;animation-timing-function:ease-in-out;animation-fill-mode:both;mix-blend-mode:normal}
+::view-transition-old(root){animation-name:fiable-vt-out}
+::view-transition-new(root){animation-name:fiable-vt-in}
+@keyframes fiable-vt-out{0%{opacity:1}42%,100%{opacity:0}}
+@keyframes fiable-vt-in{0%,34%{opacity:0}100%{opacity:1}}
+html.th-fade,html.th-fade *,html.th-fade *::before,html.th-fade *::after{transition:background-color .75s ease-in-out,color .75s ease-in-out,border-color .75s ease-in-out,fill .75s ease-in-out,stroke .75s ease-in-out,box-shadow .75s ease-in-out,outline-color .75s ease-in-out,text-decoration-color .75s ease-in-out!important}
+.auth-foot .auth-w{justify-content:center}
+
+/* Marque « Fiable particulier » / « Fiable entreprise » à côté du logo (espaces connectés) */
+.papp .brand-pill,.eapp .brand-pill{display:inline;margin:0;padding:0;border:0;border-radius:0;background:none;color:var(--fg);font:inherit;font-size:21px;font-weight:800;letter-spacing:-.045em;line-height:1;text-transform:lowercase;white-space:nowrap}
+@media(max-width:760px){
+  .papp .brand-pill,.eapp .brand-pill{display:inline;font-size:19px}
+}
