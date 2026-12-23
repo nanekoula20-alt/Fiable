@@ -193,7 +193,7 @@ async function afterLogin0(user){
   if(ME&&ME.t==="ent")dash(1);else if(ME)myspace(1);
 }
 
-function authBackLink(label){return '<button type="button" class="linkbtn auth-back" id="afBack">'+label+'</button>'}
+function authBackLink(label){return '<button type="button" class="linkbtn auth-back" id="afBack" aria-label="'+label+'" title="'+label+'"><svg class="bico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg></button>'}
 
 auth=function(){
   var s=AU,up=s.tab==="up",en=s.type==="ent";
@@ -210,27 +210,27 @@ auth=function(){
     title="Lien invalide ou expiré";
     body='<div class="auth-msg bad" role="alert"><b>Ce lien n’est plus valable.</b><br>Les liens envoyés par e-mail sont valables 1 heure et ne peuvent servir qu’une seule fois.</div>'
       +'<button type="button" id="afForgot" class="auth-block">Demander un nouveau lien</button>'
-      +'<button type="button" class="o auth-block" id="afBack">Retour à la connexion</button>';
+      +'<button type="button" class="o ibtn auth-backbtn" id="afBack" aria-label="Retour à la connexion" title="Retour à la connexion"><svg class="bico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg></button>';
   }else if(s.step==="forgot"){
     title="Mot de passe oublié";
     body='<p class="m auth-lead">Indiquez l’adresse e-mail de votre compte. Si elle correspond à un compte Fiable, un lien de réinitialisation y sera envoyé.</p>'
       +'<ul class="auth-points auth-list"><li>Lien valable 1 heure, à usage unique</li><li>Envoyé uniquement à l’adresse du compte</li><li>Aucune information sur l’existence du compte</li></ul>'
       +'<form id="af" data-mode="forgot" novalidate><div><label for="au2">Votre adresse e-mail</label><input id="au2" name="email" type="email" required autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="nom@exemple.com" value="'+esc(s.p)+'"></div>'
       +'<button type="submit" id="afb">Envoyer le lien de réinitialisation</button>'
-      +authBackLink("← Retour à la connexion")
+      +authBackLink("Retour à la connexion")
       +'<p class="m auth-fine">Seul le titulaire de la boîte e-mail peut définir un nouveau mot de passe. <a href="docs.html#securite" target="_blank" rel="noopener">Politique de sécurité</a></p></form>';
   }else if(s.step==="sent"){
     title="Vérifiez votre e-mail";
     body='<div class="auth-msg ok" role="status"><b>Demande enregistrée.</b><br>Si un compte Fiable est associé à <b>'+esc(s.p)+'</b>, un e-mail de réinitialisation vient d’être envoyé. Pensez à regarder dans les courriers indésirables.</div>'
       +'<ul class="auth-points auth-list"><li>Le lien est valable 1 heure.</li><li>Il ne peut servir qu’une seule fois.</li><li>Fiable ne vous demandera jamais votre mot de passe.</li></ul>'
-      +'<button type="button" class="o auth-block" id="afBack">Retour à la connexion</button>';
+      +'<button type="button" class="o ibtn auth-backbtn" id="afBack" aria-label="Retour à la connexion" title="Retour à la connexion"><svg class="bico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg></button>';
   }else if(s.step==="otp"){
     title="Code à usage unique";
     body='<p class="m auth-lead">Si un compte Fiable existe avec l’adresse <b>'+esc(s.p)+'</b>, un code à usage unique vient d’y être envoyé. Pensez à regarder dans les courriers indésirables.</p>'
       +'<form id="af" data-mode="otp" novalidate><div><label for="au3">Code reçu par e-mail</label><input id="au3" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" minlength="4" required></div>'
       +'<button type="submit" id="afb">Me connecter</button>'
       +'<button type="button" class="o auth-block" id="afResend">Renvoyer un code</button>'
-      +authBackLink("← Revenir au mot de passe")
+      +authBackLink("Revenir au mot de passe")
       +'<p class="m auth-fine">Le code est personnel et à usage unique. Ne le communiquez à personne, même à l’équipe Fiable.</p></form>';
   }else if(s.step==="confirm"){
     title="Confirmez votre e-mail";
@@ -264,7 +264,7 @@ auth=function(){
       +'<p class="m auth-fine">Nouveau sur Fiable ? <button type="button" class="linkbtn" data-tab="up">Créer un compte</button> · <a href="docs.html#securite" target="_blank" rel="noopener">Sécurité</a></p></form>';
   }
   tabs=(s.step===1)?'<div class="seg auth-tabs" style="margin:14px 0" role="group" aria-label="Connexion ou création de compte">'+[["in","Connexion"],["up","Créer un compte"]].map(function(t){return '<button type="button" class="o" data-tab="'+t[0]+'" aria-pressed="'+(s.tab===t[0])+'">'+t[1]+'</button>'}).join("")+'</div>':'';
-  $("sh").innerHTML='<div class="auth-head"><h2>'+title+'</h2><button class="o" type="button" id="x4">'+(PAGE==="connexion"?"Retour":"Fermer")+'</button></div>'+tabs+body;
+  $("sh").innerHTML='<div class="auth-head"><h2>'+title+'</h2><button class="o ibtn" type="button" id="x4" aria-label="'+(PAGE==="connexion"?"Retour":"Fermer")+'" title="'+(PAGE==="connexion"?"Retour":"Fermer")+'">'+(PAGE==="connexion"?'<svg class="bico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>':'<svg class="bico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>')+'</button></div>'+tabs+body;
   $("mo").classList.add("on");
   $("x4").onclick=function(){if(PAGE==="connexion"){location.href="index.html"+location.search}else{$("mo").classList.remove("on")}};
   $("sh").querySelectorAll("[data-tab]").forEach(function(b){b.onclick=function(){AU.tab=b.dataset.tab;AU.step=1;AU.pw="";auth()}});
@@ -407,7 +407,7 @@ auth=function(){
 function pwdAsk(){
   if(!ME)return;
   var em=ME.em||"";
-  $("sh").innerHTML='<div class="auth-head"><h2>Mot de passe et sécurité</h2><button class="o" type="button" id="x6">Fermer</button></div>'
+  $("sh").innerHTML='<div class="auth-head"><h2>Mot de passe et sécurité</h2><button class="o ibtn" type="button" id="x6" aria-label="Fermer" title="Fermer"><svg class="bico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>'
     +'<p class="m auth-lead">Connecté en tant que <b>'+esc(em||"compte Fiable")+'</b>. Pour changer votre mot de passe, confirmez d’abord votre mot de passe actuel : une personne qui accéderait à votre écran sans le connaître ne peut pas le modifier.</p>'
     +'<form id="pwdf" novalidate>'
     +pwField("curpw","Mot de passe actuel","current-password",'required minlength="1"')
@@ -558,12 +558,12 @@ function dtf(x){return new Date(x).toLocaleString("fr-FR",{day:"2-digit",month:"
 function msgs(t){return'<div class="th">'+t.messages.map(function(m){return'<div class="mg'+(m.from_company===(t.role==="company")?" me":"")+'">'+esc(m.body)+'<small>'+dtf(m.created_at)+'</small></div>'}).join("")+'</div>'}
 async function loadThreads(){var r=await sb.rpc("my_threads");TH=r.error?[]:(r.data||[]);ACC()}
 function pmOpen(i){var c=mc(),x=c.r[i],t=TH.filter(function(z){return z.review_id===x[5]})[0];
-$("sh").innerHTML='<div style="display:flex;justify-content:space-between;gap:10px"><h2>Message privé</h2><button class="o" id="x9">Fermer</button></div><p class="m" style="margin:6px 0 10px">À <b>'+esc(x[0])+'</b> · « '+esc(x[2].slice(0,100))+(x[2].length>100?"…":"")+' »</p>'+(t?msgs(t):'')+(t&&t.blocked?'<p class="m">Cet utilisateur ne souhaite pas être contacté.</p>':'<form id="pmf"><div><label for="pmt">Votre message</label><textarea id="pmt" rows="3" required minlength="5" maxlength="500" placeholder="Bonjour, nous voulons vous aider à régler ce problème…"></textarea></div><p class="m" style="margin:0;font-size:13px">Seul l’auteur de l’avis verra ce message. N’écrivez pas pour demander de retirer ou modifier son avis : c’est interdit et il peut vous signaler.</p><button>Envoyer</button></form>');
+$("sh").innerHTML='<div style="display:flex;justify-content:space-between;gap:10px"><h2>Message privé</h2><button class="o ibtn" id="x9" aria-label="Fermer" title="Fermer"><svg class="bico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><p class="m" style="margin:6px 0 10px">À <b>'+esc(x[0])+'</b> · « '+esc(x[2].slice(0,100))+(x[2].length>100?"…":"")+' »</p>'+(t?msgs(t):'')+(t&&t.blocked?'<p class="m">Cet utilisateur ne souhaite pas être contacté.</p>':'<form id="pmf"><div><label for="pmt">Votre message</label><textarea id="pmt" rows="3" required minlength="5" maxlength="500" placeholder="Bonjour, nous voulons vous aider à régler ce problème…"></textarea></div><p class="m" style="margin:0;font-size:13px">Seul l’auteur de l’avis verra ce message. N’écrivez pas pour demander de retirer ou modifier son avis : c’est interdit et il peut vous signaler.</p><button>Envoyer</button></form>');
 $("mo").classList.add("on");$("x9").onclick=function(){$("mo").classList.remove("on")};
 if(t&&t.unread)sb.rpc("read_thread",{p_thread:t.id}).then(function(){t.unread=0;ACC()});
 var f=$("pmf");if(f)f.onsubmit=async function(e){e.preventDefault();e.stopPropagation();var b=this.querySelector("button");b.disabled=true;var r=await sb.rpc("send_company_message",{p_review:x[5],p_body:$("pmt").value});if(r.error){b.disabled=false;toast(r.error.message);return}toast("Message envoyé.");await loadThreads();pmOpen(i)}}
 function thOpen(id){var t=TH.filter(function(z){return z.id===id})[0];if(!t)return;
-$("sh").innerHTML='<div style="display:flex;justify-content:space-between;gap:10px"><h2>'+esc(t.company_name)+'</h2><button class="o" id="x9">Fermer</button></div><p class="m" style="margin:6px 0 10px">À propos de votre avis : « '+esc(t.review_snippet)+' »</p>'+msgs(t)+(t.blocked?'<p class="m">Vous avez bloqué cette entreprise.</p><button class="o" id="tbk" data-b="0">Débloquer</button>':'<form id="trf"><div><label for="trt">Votre réponse</label><textarea id="trt" rows="2" required minlength="2" maxlength="500"></textarea></div><button>Répondre</button></form><div class="ba" style="margin-top:12px"><button class="o" id="tbk" data-b="1" style="font-size:13px;padding:6px 12px">Bloquer cette entreprise</button><button class="rb" id="trp" style="margin:0">Signaler ce message</button></div>');
+$("sh").innerHTML='<div style="display:flex;justify-content:space-between;gap:10px"><h2>'+esc(t.company_name)+'</h2><button class="o ibtn" id="x9" aria-label="Fermer" title="Fermer"><svg class="bico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><p class="m" style="margin:6px 0 10px">À propos de votre avis : « '+esc(t.review_snippet)+' »</p>'+msgs(t)+(t.blocked?'<p class="m">Vous avez bloqué cette entreprise.</p><button class="o" id="tbk" data-b="0">Débloquer</button>':'<form id="trf"><div><label for="trt">Votre réponse</label><textarea id="trt" rows="2" required minlength="2" maxlength="500"></textarea></div><button>Répondre</button></form><div class="ba" style="margin-top:12px"><button class="o" id="tbk" data-b="1" style="font-size:13px;padding:6px 12px">Bloquer cette entreprise</button><button class="rb" id="trp" style="margin:0">Signaler ce message</button></div>');
 $("mo").classList.add("on");$("x9").onclick=function(){$("mo").classList.remove("on")};
 if(t.unread)sb.rpc("read_thread",{p_thread:id}).then(function(){t.unread=0;ACC()});
 $("tbk").onclick=async function(){var bl=this.dataset.b==="1",r=await sb.rpc("block_thread",{p_thread:id,p_blocked:bl});if(r.error){toast(r.error.message);return}toast(bl?"Entreprise bloquée.":"Entreprise débloquée.");await loadThreads();thOpen(id)};
@@ -624,11 +624,11 @@ var ld0=loadData;loadData=async function(){await ld0.apply(this,arguments);if(ME
 var om=myspace;myspace=function(f){om(f);if(f)setH("espace")};
 
 setTimeout(function(){var l=$("list");if(l&&l.querySelector(".sk"))l.innerHTML='<p class="m">Chargement impossible pour le moment. Vérifiez votre connexion puis rechargez la page.</p>'},10000);
-function impAsk(c){$("sh").innerHTML='<div style="display:flex;justify-content:space-between;gap:10px"><h2>Signaler une usurpation</h2><button class="o" id="xi">Retour</button></div><p class="m" style="margin:6px 0 12px">Fiche : <b>'+esc(c.n)+'</b> ('+esc(pid(c))+')</p><form id="impf"><div><label for="imm">Que s’est-il passé ?</label><textarea id="imm" rows="4" required minlength="20" maxlength="800" placeholder="Ex. : cette fiche utilise le nom et le numéro de mon entreprise, mais je ne l’ai pas créée."></textarea></div><div><label for="imc">Comment vous joindre (facultatif)</label><input id="imc" maxlength="120" placeholder="WhatsApp ou e-mail"></div><button>Envoyer le signalement</button></form>';
+function impAsk(c){$("sh").innerHTML='<div style="display:flex;justify-content:space-between;gap:10px"><h2>Signaler une usurpation</h2><button class="o ibtn" id="xi" aria-label="Retour" title="Retour"><svg class="bico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg></button></div><p class="m" style="margin:6px 0 12px">Fiche : <b>'+esc(c.n)+'</b> ('+esc(pid(c))+')</p><form id="impf"><div><label for="imm">Que s’est-il passé ?</label><textarea id="imm" rows="4" required minlength="20" maxlength="800" placeholder="Ex. : cette fiche utilise le nom et le numéro de mon entreprise, mais je ne l’ai pas créée."></textarea></div><div><label for="imc">Comment vous joindre (facultatif)</label><input id="imc" maxlength="120" placeholder="WhatsApp ou e-mail"></div><button>Envoyer le signalement</button></form>';
 $("xi").onclick=function(){open(c.id)};
 $("impf").onsubmit=async function(e){e.preventDefault();e.stopPropagation();var b=this.querySelector("button");b.disabled=true;var r=await sb.rpc("report_impersonation",{p_company:c.uuid,p_message:$("imm").value,p_contact:$("imc").value.trim()||null});if(r.error){b.disabled=false;toast(r.error.message);return}toast("Signalement envoyé. Nous examinons cette fiche.");open(c.id)}}
 function rpt(c,i,ret){var x=c.r[i],own=ME&&x[4]===ME.uid,R=own?[["pression","Une entreprise me menace ou me demande de retirer mon avis"]]:[["insulte","Insultes ou menaces"],["donnees","Informations privées"],["faux","Avis faux ou accusation sans preuve"],["concurrent","Avis d’un concurrent ou rémunéré"],["autre","Autre motif"]];ret=ret||function(){open(c.id)};
-$("sh").innerHTML='<div style="display:flex;justify-content:space-between;gap:10px"><h2>Signaler</h2><button class="o" id="x5">Retour</button></div><p class="m">Avis de '+esc(x[0])+' : « '+esc(x[2].slice(0,120))+(x[2].length>120?"…":"")+' »</p><form id="rpf"><div><label for="rpr">Motif</label><select id="rpr">'+R.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>'}).join("")+'</select></div><div><label for="rpd">Précisions (facultatif)</label><textarea id="rpd" rows="3" maxlength="500"></textarea></div><p class="m" style="margin:0">'+(own?"Nous prenons très au sérieux toute pression exercée sur l’auteur d’un avis.":"Un avis négatif honnête n’est pas un motif de retrait. Un signalement abusif peut être sanctionné.")+'</p><button>Envoyer le signalement</button></form>';
+$("sh").innerHTML='<div style="display:flex;justify-content:space-between;gap:10px"><h2>Signaler</h2><button class="o ibtn" id="x5" aria-label="Retour" title="Retour"><svg class="bico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg></button></div><p class="m">Avis de '+esc(x[0])+' : « '+esc(x[2].slice(0,120))+(x[2].length>120?"…":"")+' »</p><form id="rpf"><div><label for="rpr">Motif</label><select id="rpr">'+R.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>'}).join("")+'</select></div><div><label for="rpd">Précisions (facultatif)</label><textarea id="rpd" rows="3" maxlength="500"></textarea></div><p class="m" style="margin:0">'+(own?"Nous prenons très au sérieux toute pression exercée sur l’auteur d’un avis.":"Un avis négatif honnête n’est pas un motif de retrait. Un signalement abusif peut être sanctionné.")+'</p><button>Envoyer le signalement</button></form>';
 $("mo").classList.add("on");$("x5").onclick=ret;
 $("rpf").onsubmit=async function(e){e.preventDefault();e.stopPropagation();var b=this.querySelector("button");b.disabled=true;
 var rs=($("rpr").selectedOptions[0].textContent+($("rpd").value.trim()?" — "+$("rpd").value.trim():"")).slice(0,500),r=await sb.from("reports").insert({review_id:x[5],reporter_id:ME.aid,reason:rs});
@@ -1342,7 +1342,7 @@ function parDashHTML(){
 
   var topbar='<header class="topbar"><div class="topbar-in">'
     +'<a class="brand" href="#" data-act="home" aria-label="Fiable, mon espace particulier">'+ENT_LOGO+'<span class="brand-txt">Fiable</span><span class="brand-pill">Particulier</span></a>'
-    +'<div class="top-actions"><button class="tlink" type="button" data-act="site" title="Retour au site" aria-label="Retour au site"><svg class="ic" aria-hidden="true"><use href="#i-ext"></use></svg><span>Retour au site</span></button><span class="tsep" aria-hidden="true"></span><button class="tlink" type="button" data-act="logout" title="Se déconnecter" aria-label="Se déconnecter"><svg class="ic" aria-hidden="true"><use href="#i-out"></use></svg><span>Se déconnecter</span></button></div>'
+    +'<div class="top-actions"><button class="tlink" type="button" data-act="site" title="Retour au site" aria-label="Retour au site"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg></button><span class="tsep" aria-hidden="true"></span><button class="tlink" type="button" data-act="logout" title="Se déconnecter" aria-label="Se déconnecter"><svg class="ic" aria-hidden="true"><use href="#i-out"></use></svg><span>Se déconnecter</span></button></div>'
     +'</div></header>';
 
   var hero='<section class="hero reveal" id="hero" aria-labelledby="spaceName">'
