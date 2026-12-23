@@ -34,46 +34,441 @@ var qt;if($("q"))$("q").oninput=function(){clearTimeout(qt);qt=setTimeout(async 
 if($("chips"))$("chips").onclick=async function(e){var b=e.target.closest(".chip");if(!b)return;cur=b.dataset.s;PG=10;chips();if(await fetchList(false))list()};
 if($("list"))$("list").addEventListener("click",async function(e){var t=e.target.closest("#more");if(!t)return;t.disabled=true;var n=LIST.length;if(await fetchList(true)){PG=LIST.length;list();var row=$("list").querySelectorAll(".row")[n];if(row)row.focus({preventScroll:true})}else t.disabled=false});
 
-async function loadMe(user){
-if(!user){ME=null;ACC();return}
-var r=await sb.from("profiles").select("public_id,avatar_url").eq("id",user.id).single();if(r.error)r=await sb.from("profiles").select("public_id").eq("id",user.id).single();
-if(!r.data){ME=null;ACC();toast("Profil introuvable. Réessayez.");return}
-ME={t:"par",uid:r.data.public_id,aid:user.id,cid:0,av:r.data.avatar_url||""};
-await loadData();ACC()}
+/* ===================== Authentification : e-mail + mot de passe =====================
+   Principes : aucun message ne révèle l’existence d’un compte, mots de passe
+   jamais journalisés ni envoyés par e-mail, limitation des tentatives, lien de
+   réinitialisation à usage unique (1 h), changement de mot de passe avec
+   vérification du mot de passe actuel et déconnexion des autres appareils. */
+var AUTH_GUARD_KEY="fiable_auth_guard",AUTH_COOL_KEY="fiable_mail_cool",AUTH_COOL_MS=60000,AUTH_BUSY=false;
 
-function trOn(t){var e=$("tr");$("trt").textContent=t;e.classList.remove("out");e.classList.add("on")}
-function trOff(){var e=$("tr");e.classList.add("out");setTimeout(function(){e.classList.remove("on","out")},260)}
+function authBaseURL(){return location.origin+location.pathname.replace(/[^/]*$/,"")}
+function authRecoveryURL(){return authBaseURL()+"connexion.html?mode=recovery"}
+function authConfirmURL(){return authBaseURL()+"connexion.html"}
+function authEmailOk(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v||""))}
+function authNormEmail(v){return String(v||"").trim().toLowerCase()}
+
+function pwdCheck(pw,email){
+  pw=String(pw||"");
+  var low=pw.toLowerCase(),local=String(email||"").split("@")[0].toLowerCase();
+  var common=!pw||/^(password|motdepasse|passw0rd|fiable|azerty|qwerty|123456|admin|bienvenue|welcome|soleil|gabon|libreville)/i.test(low)
+    ||/(012345|123456|abcdef|azerty|qwerty|password|motdepasse)/i.test(pw)
+    ||/^(.)\1+$/.test(pw)
+    ||(local.length>=4&&low.indexOf(local)>=0);
+  var rules=[
+    {k:"len",ok:pw.length>=12&&pw.length<=128,t:"12 caractères minimum"},
+    {k:"upper",ok:/[A-Z]/.test(pw),t:"Une majuscule"},
+    {k:"lower",ok:/[a-z]/.test(pw),t:"Une minuscule"},
+    {k:"digit",ok:/[0-9]/.test(pw),t:"Un chiffre"},
+    {k:"special",ok:/[^A-Za-z0-9\s]/.test(pw),t:"Un caractère spécial (!, #, @…)"},
+    {k:"common",ok:!!pw&&!common,t:"Ni mot de passe courant, ni votre e-mail"}
+  ];
+  return {ok:rules.every(function(x){return x.ok}),rules:rules};
+}
+function pwdRuleFirst(pw,email){var r=pwdCheck(pw,email),f=r.rules.filter(function(x){return !x.ok})[0];return f?f.t:""}
+function pwdMeterHTML(){
+  return '<ul class="pwchk" id="pwChk" aria-label="Exigences du mot de passe">'+pwdCheck("","").rules.map(function(r){
+    return '<li data-rule="'+r.k+'" class="off"><span class="pwmk" aria-hidden="true">○</span>'+r.t+'</li>';
+  }).join("")+'</ul>';
+}
+function authPwdEmail(){
+  if($("curpw"))return (ME&&ME.em)||AU.em||"";
+  if(AU.step==="recovery")return AU.recEm||AU.p||"";
+  var e=$("au2");return (e&&e.value)||AU.p||"";
+}
+function authPwdRefresh(){
+  var box=$("pwChk"),inp=$("npw");if(!box||!inp)return;
+  var c=pwdCheck(inp.value,authPwdEmail());
+  c.rules.forEach(function(r){
+    var li=box.querySelector('[data-rule="'+r.k+'"]');if(!li)return;
+    li.classList.toggle("ok",r.ok);li.classList.toggle("off",!r.ok);
+    var mk=li.querySelector(".pwmk");if(mk)mk.textContent=r.ok?"✓":"○";
+  });
+  var st=$("pwState");if(st)st.textContent=c.ok?"Mot de passe conforme à la politique de sécurité.":(inp.value?"Le mot de passe ne respecte pas encore toutes les règles.":"");
+}
+function pwField(id,label,ac,extra){
+  return '<div><label for="'+id+'">'+label+'</label><div class="pwf"><input id="'+id+'" name="'+id+'" type="password" autocomplete="'+ac+'" autocapitalize="none" spellcheck="false" maxlength="128" '+(extra||"")+'><button type="button" class="pw-eye" data-eye="'+id+'" aria-label="Afficher le mot de passe" aria-pressed="false">Afficher</button></div></div>';
+}
+function bindPwdEyes(root){
+  (root||document).querySelectorAll("[data-eye]").forEach(function(b){
+    b.onclick=function(){
+      var i=$(b.dataset.eye);if(!i)return;
+      var show=i.type==="password";i.type=show?"text":"password";
+      b.textContent=show?"Masquer":"Afficher";b.setAttribute("aria-pressed",show?"true":"false");i.focus();
+    };
+  });
+}
+function setBusy(btn,on){if(!btn)return;btn.disabled=!!on;btn.setAttribute("aria-busy",on?"true":"false")}
+
+/* --- Nettoyage d’URL : aucun jeton ni paramètre d’auth ne reste visible --- */
+function cleanAuthURL(){
+  try{
+    var hs=location.hash||"";
+    if(/(access_token|refresh_token|error_code|error_description|type=)/.test(hs))history.replaceState(null,"",location.pathname+location.search);
+  }catch(e){}
+}
+function stripMode(){
+  try{
+    var sp=new URLSearchParams(location.search);if(!sp.has("mode"))return;
+    sp.delete("mode");var s=sp.toString();
+    history.replaceState(null,"",location.pathname+(s?"?"+s:"")+(location.hash||""));
+  }catch(e){}
+}
+function authShow(label){
+  if(PAGE==="connexion"){
+    AU.step=label;AU.pw="";stripMode();auth();
+  }else{AU.step=label;AU.pw="";auth()}
+}
+
+/* --- Limitation des tentatives (locale, en complément des limites serveur) --- */
+function guardRead(){try{var g=JSON.parse(localStorage.getItem(AUTH_GUARD_KEY)||"{}");return g&&typeof g==="object"?g:{}}catch(e){return{}}}
+function guardWrite(g){try{localStorage.setItem(AUTH_GUARD_KEY,JSON.stringify(g))}catch(e){}}
+function guardLeft(scope,key){
+  var g=guardRead(),now=Date.now(),e=g[scope+":"+key],l=g._global,left=0;
+  if(e&&e.until>now)left=Math.max(left,Math.ceil((e.until-now)/1000));
+  if(l&&l.until>now)left=Math.max(left,Math.ceil((l.until-now)/1000));
+  return left;
+}
+function guardFail(scope,key){
+  var g=guardRead(),now=Date.now(),id=scope+":"+key,win=15*60000;
+  var e=g[id];if(!e||!e.n||now-(e.t||0)>win)e={n:0,t:now};
+  e.n++;if(e.n>=5)e.until=now+Math.min(15*60000,60000*Math.pow(2,Math.floor((e.n-5)/2)));
+  g[id]=e;
+  var l=g._global;if(!l||!l.n||now-(l.t||0)>10*60000)l={n:0,t:now};
+  l.n++;if(l.n>=15)l.until=now+5*60000;
+  g._global=l;guardWrite(g);
+  return Math.max(0,Math.ceil(((e.until||now)-now)/1000));
+}
+function guardOk(scope,key){var g=guardRead();delete g[scope+":"+key];delete g._global;guardWrite(g)}
+function coolLeft(key){try{var g=JSON.parse(localStorage.getItem(AUTH_COOL_KEY)||"{}");return Math.max(0,Math.ceil((((g[key]||0)+AUTH_COOL_MS)-Date.now())/1000))}catch(e){return 0}}
+function coolSet(key){try{var g={};g[key]=Date.now();localStorage.setItem(AUTH_COOL_KEY,JSON.stringify(g))}catch(e){}}
+
+function authErrText(e){
+  var code=(e&&(e.code||e.error_code))||"",msg=(e&&e.message)||"",st=(e&&e.status)||0;
+  if(st===429||/rate limit|too many/i.test(msg)||code==="over_request_rate_limit"||code==="over_email_send_rate_limit")return "Trop de tentatives. Patientez quelques minutes avant de réessayer.";
+  if(code==="email_not_confirmed"||/not confirmed|not verified/i.test(msg))return "Adresse e-mail non confirmée. Vérifiez votre boîte de réception (et les courriers indésirables).";
+  if(code==="weak_password"||/weak.?password|password should/i.test(msg))return "Mot de passe refusé : choisissez un mot de passe plus long et moins courant.";
+  if(code==="same_password"||/same.*password/i.test(msg))return "Le nouveau mot de passe doit être différent de l’ancien.";
+  if(/failed to fetch|networkerror|load failed|network request failed/i.test(msg))return "Connexion impossible pour le moment. Vérifiez votre connexion puis réessayez.";
+  return "Opération impossible pour le moment. Réessayez dans un instant.";
+}
+function authIsNetwork(e){return /failed to fetch|networkerror|load failed|network request failed/i.test((e&&e.message)||"")}
+function authIsRate(e){return !!e&&(e.status===429||/rate limit|too many/i.test(e.message||"")||e.code==="over_request_rate_limit"||e.code==="over_email_send_rate_limit")}
+
+async function loadMe(user){
+  if(!user){ME=null;ACC();return}
+  var r=await sb.from("profiles").select("public_id,avatar_url").eq("id",user.id).single();if(r.error)r=await sb.from("profiles").select("public_id").eq("id",user.id).single();
+  if(!r.data){ME=null;ACC();toast("Profil introuvable. Réessayez.");return}
+  ME={t:"par",uid:r.data.public_id,aid:user.id,cid:0,av:r.data.avatar_url||"",em:(user&&user.email)||""};
+  await loadData();ACC();
+}
+
+function trOn(t){var e=$("tr");if(!e||!$("trt"))return;$("trt").textContent=t;e.classList.remove("out");e.classList.add("on")}
+function trOff(){var e=$("tr");if(!e)return;e.classList.add("out");setTimeout(function(){e.classList.remove("on","out")},260)}
 async function afterLogin(user){var t0=Date.now();trOn(AU.tab==="up"?"Compte créé":"Connexion réussie");
 try{await afterLogin0(user)}finally{
 if(ME){var w=1000-(Date.now()-t0);if(w>0)await new Promise(function(r){setTimeout(r,w)});
 var p=$("pg");if(p&&p.classList.contains("on")){p.classList.remove("on");void p.offsetWidth;p.classList.add("on","wl");setTimeout(function(){p.classList.remove("wl")},1000)}}
 trOff()}}
+function takePendingCompany(user){
+  try{
+    var p=JSON.parse(localStorage.getItem("fiable_pending_company")||"null");
+    if(!p||Date.now()-(p.t||0)>86400000)return null;
+    if(String(p.em||"")!==authNormEmail(user&&user.email))return null;
+    localStorage.removeItem("fiable_pending_company");return p;
+  }catch(e){return null}
+}
 async function afterLogin0(user){
-var wantCo=AU.tab==="up"&&AU.type==="ent";
-await loadMe(user);
-if(ME&&wantCo&&ME.t!=="ent"){
-var slug=AU.n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+Math.floor(1000+Math.random()*9000);
-var r=await sb.from("companies").insert({owner_id:user.id,name:AU.n,slug:slug,sector:AU.s,city:AU.v});if(!r.error&&AU.d)await sb.rpc("set_company_profile",{p_avatar:null,p_cover:null,p_desc:AU.d});
-if(r.error)toast("Entreprise non créée : "+r.error.message);else await loadData()}
-AU.step=1;if($("mo"))$("mo").classList.remove("on");ACC();
-if(PAGE==="connexion"){goNext();return}
-if(ME&&ME.t==="ent")dash(1);else if(ME)myspace(1)}
+  var pend=takePendingCompany(user);
+  var wantCo=!!pend||(AU.tab==="up"&&AU.type==="ent");
+  var co=pend||{n:AU.n,s:AU.s,v:AU.v,d:AU.d};
+  await loadMe(user);
+  if(ME&&wantCo&&ME.t!=="ent"&&co&&co.n){
+    var slug=String(co.n).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+Math.floor(1000+Math.random()*9000);
+    var r=await sb.from("companies").insert({owner_id:user.id,name:co.n,slug:slug,sector:co.s,city:co.v});if(!r.error&&co.d)await sb.rpc("set_company_profile",{p_avatar:null,p_cover:null,p_desc:co.d});
+    if(r.error)toast("Entreprise non créée : "+r.error.message);else await loadData();
+  }
+  AU.step=1;AU.tab="in";AU.pw="";AU.n="";AU.v="";AU.d="";AU.rec=false;AU.recEm="";
+  if($("mo"))$("mo").classList.remove("on");ACC();
+  if(PAGE==="connexion"){goNext();return}
+  if(ME&&ME.t==="ent")dash(1);else if(ME)myspace(1);
+}
 
-auth=function(){var s=AU,up=s.tab==="up",en=s.type==="ent";
-$("sh").innerHTML='<div style="display:flex;justify-content:space-between;gap:10px"><h2>'+(up?"Créer un compte":"Se connecter")+'</h2><button class="o" id="x4">'+(PAGE==="connexion"?"Retour":"Fermer")+'</button></div><div class="seg" style="margin:14px 0">'+[["in","Connexion"],["up","Créer un compte"]].map(function(t){return '<button class="o" data-tab="'+t[0]+'" aria-pressed="'+(s.tab===t[0])+'">'+t[1]+'</button>'}).join("")+'</div><div class="seg" style="margin-bottom:14px">'+[["par","Particulier"],["ent","Entreprise"]].map(function(t){return '<button class="o" data-ty="'+t[0]+'" aria-pressed="'+(s.type===t[0])+'">'+t[1]+'</button>'}).join("")+'</div><form id="af">'+(s.step===1?(up&&en?'<div><label for="au1">Nom de l’entreprise</label><input id="au1" required value="'+esc(s.n)+'"></div><div><label for="au4">Secteur</label><select id="au4">'+SECT.map(function(x){return '<option'+(x===s.s?' selected':'')+'>'+x+'</option>'}).join("")+'</select></div><div><label for="au5">Ville</label><input id="au5" required value="'+esc(s.v)+'"></div><div><label for="au7">Décrivez clairement votre service</label><textarea id="au7" rows="3" required minlength="30" maxlength="600" placeholder="Que vendez-vous ou faites-vous, et pour qui ?">'+esc(s.d||"")+'</textarea></div>':'')+'<div><label for="au2">Votre adresse e-mail</label><input id="au2" type="email" required placeholder="nom@exemple.com" value="'+esc(s.p)+'"></div>'+(up?'<label class="ck"><input type="checkbox" id="au6" required'+(s.ok?' checked':'')+'><span>J’ai 18 ans ou plus et j’accepte les <a href="docs.html#cgu" target="_blank" rel="noopener">conditions d’utilisation</a>, la <a href="docs.html#charte" target="_blank" rel="noopener">charte des avis</a> et la <a href="docs.html#confid" target="_blank" rel="noopener">politique de confidentialité</a>.</span></label>':'')+'<button>Recevoir mon code</button><p class="m" style="margin:0">Le code arrive par e-mail. L’envoi par WhatsApp sera disponible bientôt.</p>':'<p class="m" style="margin:0">Un code a été envoyé par e-mail à '+esc(s.p)+'. Pensez à regarder dans les courriers indésirables.</p><div><label for="au3">Code reçu par e-mail</label><input id="au3" inputmode="numeric" maxlength="10" minlength="4" required></div><button>'+(up?"Créer mon compte":"Me connecter")+'</button>')+'</form>';
-$("mo").classList.add("on");
-$("x4").onclick=function(){if(PAGE==="connexion"){location.href="index.html"+location.search}else{$("mo").classList.remove("on")}};
-$("sh").querySelectorAll("[data-tab]").forEach(function(b){b.onclick=function(){AU.tab=b.dataset.tab;AU.step=1;auth()}});
-$("sh").querySelectorAll("[data-ty]").forEach(function(b){b.onclick=function(){AU.type=b.dataset.ty;AU.step=1;auth()}});
-$("af").onsubmit=async function(e){e.preventDefault();e.stopPropagation();
-var btn=$("af").querySelector("button");btn.disabled=true;
-if(AU.step===1){AU.p=$("au2").value.trim();if(up&&en){AU.n=$("au1").value.trim();AU.s=$("au4").value;AU.v=$("au5").value.trim();AU.d=$("au7").value.trim()}
-var r=await sb.auth.signInWithOtp({email:AU.p,options:{shouldCreateUser:up,data:Object.assign({account_type:en?"entreprise":"particulier"},up?{terms_accepted_at:new Date().toISOString(),terms_version:"2026-12-22"}:{})}});
-if(r.error){btn.disabled=false;toast(/not allowed|signups/i.test(r.error.message)?"Aucun compte avec cet e-mail : choisissez « Créer un compte ».":"Envoi impossible : "+r.error.message);return}
-AU.step=2;auth();return}
-var v=await sb.auth.verifyOtp({email:AU.p,token:$("au3").value.trim(),type:"email"});
-if(v.error){btn.disabled=false;toast("Code incorrect ou expiré.");return}
-await afterLogin(v.data.user)}};
+function authBackLink(label){return '<button type="button" class="linkbtn auth-back" id="afBack">'+label+'</button>'}
+
+auth=function(){
+  var s=AU,up=s.tab==="up",en=s.type==="ent";
+  if(typeof s.step==="number")s.step=1;
+  var title="Se connecter",body="",tabs="",tyseg="";
+  if(s.step==="recovery"){
+    title="Nouveau mot de passe";
+    body='<p class="m auth-lead">Choisissez un nouveau mot de passe pour <b>'+esc(s.recEm||"votre compte")+'</b>. Ce lien est à usage unique : il ne fonctionnera plus après l’enregistrement.</p>'
+      +'<form id="af" data-mode="recovery" novalidate>'+pwField("npw","Nouveau mot de passe","new-password",'required minlength="12"')+pwdMeterHTML()+'<p class="m auth-fine" id="pwState" role="status" aria-live="polite"></p>'
+      +pwField("npw2","Confirmer le nouveau mot de passe","new-password",'required minlength="12"')
+      +'<button type="submit" id="afb">Enregistrer le mot de passe</button>'
+      +'<p class="m auth-fine">Après l’enregistrement, vos autres appareils sont déconnectés. Fiable ne vous demandera jamais ce mot de passe. <a href="docs.html#securite" target="_blank" rel="noopener">Politique de sécurité</a></p></form>';
+  }else if(s.step==="recErr"){
+    title="Lien invalide ou expiré";
+    body='<div class="auth-msg bad" role="alert"><b>Ce lien n’est plus valable.</b><br>Les liens envoyés par e-mail sont valables 1 heure et ne peuvent servir qu’une seule fois.</div>'
+      +'<button type="button" id="afForgot" class="auth-block">Demander un nouveau lien</button>'
+      +'<button type="button" class="o auth-block" id="afBack">Retour à la connexion</button>';
+  }else if(s.step==="forgot"){
+    title="Mot de passe oublié";
+    body='<p class="m auth-lead">Indiquez l’adresse e-mail de votre compte. Si elle correspond à un compte Fiable, un lien de réinitialisation y sera envoyé.</p>'
+      +'<ul class="auth-points auth-list"><li>Lien valable 1 heure, à usage unique</li><li>Envoyé uniquement à l’adresse du compte</li><li>Aucune information sur l’existence du compte</li></ul>'
+      +'<form id="af" data-mode="forgot" novalidate><div><label for="au2">Votre adresse e-mail</label><input id="au2" name="email" type="email" required autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="nom@exemple.com" value="'+esc(s.p)+'"></div>'
+      +'<button type="submit" id="afb">Envoyer le lien de réinitialisation</button>'
+      +authBackLink("← Retour à la connexion")
+      +'<p class="m auth-fine">Seul le titulaire de la boîte e-mail peut définir un nouveau mot de passe. <a href="docs.html#securite" target="_blank" rel="noopener">Politique de sécurité</a></p></form>';
+  }else if(s.step==="sent"){
+    title="Vérifiez votre e-mail";
+    body='<div class="auth-msg ok" role="status"><b>Demande enregistrée.</b><br>Si un compte Fiable est associé à <b>'+esc(s.p)+'</b>, un e-mail de réinitialisation vient d’être envoyé. Pensez à regarder dans les courriers indésirables.</div>'
+      +'<ul class="auth-points auth-list"><li>Le lien est valable 1 heure.</li><li>Il ne peut servir qu’une seule fois.</li><li>Fiable ne vous demandera jamais votre mot de passe.</li></ul>'
+      +'<button type="button" class="o auth-block" id="afBack">Retour à la connexion</button>';
+  }else if(s.step==="otp"){
+    title="Code à usage unique";
+    body='<p class="m auth-lead">Si un compte Fiable existe avec l’adresse <b>'+esc(s.p)+'</b>, un code à usage unique vient d’y être envoyé. Pensez à regarder dans les courriers indésirables.</p>'
+      +'<form id="af" data-mode="otp" novalidate><div><label for="au3">Code reçu par e-mail</label><input id="au3" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" minlength="4" required></div>'
+      +'<button type="submit" id="afb">Me connecter</button>'
+      +'<button type="button" class="o auth-block" id="afResend">Renvoyer un code</button>'
+      +authBackLink("← Revenir au mot de passe")
+      +'<p class="m auth-fine">Le code est personnel et à usage unique. Ne le communiquez à personne, même à l’équipe Fiable.</p></form>';
+  }else if(s.step==="confirm"){
+    title="Confirmez votre e-mail";
+    body='<div class="auth-msg ok" role="status"><b>Compte enregistré.</b><br>Si cette adresse n’était pas déjà inscrite, un e-mail de confirmation vient d’être envoyé à <b>'+esc(s.p)+'</b>. Cliquez sur le lien qu’il contient pour activer votre compte, puis connectez-vous avec votre mot de passe.</div>'
+      +'<p class="m auth-lead">Si vous avez déjà un compte, aucun nouveau compte n’a été créé : connectez-vous ou réinitialisez votre mot de passe.</p>'
+      +'<form id="af" data-mode="confirm" novalidate><div><label for="au3b">Code de confirmation (si l’e-mail en contient un)</label><input id="au3b" name="confirmcode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" minlength="4"></div>'
+      +'<button type="submit" id="afb">Valider le code</button></form>'
+      +'<div class="auth-actions"><button type="button" class="o" id="afResend">Renvoyer l’e-mail</button><button type="button" class="o" id="afBack">Aller à la connexion</button></div>'
+      +'<p class="m auth-fine">L’e-mail peut arriver avec quelques minutes de retard. <a href="docs.html#securite" target="_blank" rel="noopener">Politique de sécurité</a></p>';
+  }else if(up){
+    title="Créer un compte";
+    tyseg='<div class="seg" style="margin-bottom:14px" role="group" aria-label="Type de compte">'+[["par","Particulier"],["ent","Entreprise"]].map(function(t){return '<button type="button" class="o" data-ty="'+t[0]+'" aria-pressed="'+(s.type===t[0])+'">'+t[1]+'</button>'}).join("")+'</div>';
+    body=tyseg+'<form id="af" data-mode="signup" novalidate>'
+      +(en?'<div><label for="au1">Nom de l’entreprise</label><input id="au1" name="company" required maxlength="60" autocomplete="organization" value="'+esc(s.n)+'"></div><div><label for="au4">Secteur</label><select id="au4">'+SECT.map(function(x){return '<option'+(x===s.s?' selected':'')+'>'+x+'</option>'}).join("")+'</select></div><div><label for="au5">Ville</label><input id="au5" name="city" required maxlength="30" autocomplete="address-level2" value="'+esc(s.v)+'"></div><div><label for="au7">Décrivez clairement votre service</label><textarea id="au7" rows="3" required minlength="30" maxlength="600" placeholder="Que vendez-vous ou faites-vous, et pour qui ?">'+esc(s.d||"")+'</textarea></div>':'')
+      +'<div><label for="au2">Votre adresse e-mail</label><input id="au2" name="email" type="email" required autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="nom@exemple.com" value="'+esc(s.p)+'"></div>'
+      +pwField("npw","Mot de passe","new-password",'required minlength="12"')+pwdMeterHTML()+'<p class="m auth-fine" id="pwState" role="status" aria-live="polite"></p>'
+      +pwField("npw2","Confirmer le mot de passe","new-password",'required minlength="12"')
+      +'<label class="ck"><input type="checkbox" id="au6" required'+(s.ok?' checked':'')+'><span>J’ai 18 ans ou plus et j’accepte les <a href="docs.html#cgu" target="_blank" rel="noopener">conditions d’utilisation</a>, la <a href="docs.html#charte" target="_blank" rel="noopener">charte des avis</a> et la <a href="docs.html#confid" target="_blank" rel="noopener">politique de confidentialité</a>.</span></label>'
+      +'<button type="submit" id="afb">Créer mon compte</button>'
+      +'<p class="m auth-fine">Un e-mail de confirmation vous sera envoyé. Fiable ne vous demandera jamais votre mot de passe par téléphone, WhatsApp ou e-mail. <a href="docs.html#securite" target="_blank" rel="noopener">Politique de sécurité</a></p></form>';
+  }else{
+    title="Se connecter";
+    body='<form id="af" data-mode="login" novalidate>'
+      +'<div><label for="au2">Votre adresse e-mail</label><input id="au2" name="email" type="email" required autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="nom@exemple.com" value="'+esc(s.p)+'"></div>'
+      +pwField("apw","Mot de passe","current-password",'required minlength="1"')
+      +'<button type="submit" id="afb">Se connecter</button>'
+      +'<div class="auth-links"><button type="button" class="linkbtn" id="afForgot">Mot de passe oublié ou jamais défini ?</button></div>'
+      +'<div class="auth-or"><span>ou</span></div>'
+      +'<button type="button" class="o auth-block" id="afOtp">Recevoir un code à usage unique par e-mail</button>'
+      +'<div class="auth-links"><button type="button" class="linkbtn" id="afConfirm">Je n’ai pas reçu l’e-mail de confirmation</button></div>'
+      +'<p class="m auth-fine">Nouveau sur Fiable ? <button type="button" class="linkbtn" data-tab="up">Créer un compte</button> · <a href="docs.html#securite" target="_blank" rel="noopener">Sécurité</a></p></form>';
+  }
+  tabs=(s.step===1)?'<div class="seg auth-tabs" style="margin:14px 0" role="group" aria-label="Connexion ou création de compte">'+[["in","Connexion"],["up","Créer un compte"]].map(function(t){return '<button type="button" class="o" data-tab="'+t[0]+'" aria-pressed="'+(s.tab===t[0])+'">'+t[1]+'</button>'}).join("")+'</div>':'';
+  $("sh").innerHTML='<div class="auth-head"><h2>'+title+'</h2><button class="o" type="button" id="x4">'+(PAGE==="connexion"?"Retour":"Fermer")+'</button></div>'+tabs+body;
+  $("mo").classList.add("on");
+  $("x4").onclick=function(){if(PAGE==="connexion"){location.href="index.html"+location.search}else{$("mo").classList.remove("on")}};
+  $("sh").querySelectorAll("[data-tab]").forEach(function(b){b.onclick=function(){AU.tab=b.dataset.tab;AU.step=1;AU.pw="";auth()}});
+  $("sh").querySelectorAll("[data-ty]").forEach(function(b){b.onclick=function(){AU.type=b.dataset.ty;AU.step=1;auth()}});
+  bindPwdEyes($("sh"));
+  if($("npw")){$("npw").oninput=authPwdRefresh;if($("au2"))$("au2").addEventListener("input",authPwdRefresh);authPwdRefresh()}
+  var ab=$("afBack");if(ab)ab.onclick=function(){AU.step=1;AU.tab="in";AU.pw="";if(PAGE==="connexion")stripMode();auth()};
+  var afg=$("afForgot");if(afg)afg.onclick=function(){AU.step="forgot";AU.tab="in";if(PAGE==="connexion")stripMode();auth()};
+  var afo=$("afOtp");if(afo)afo.onclick=async function(){
+    var email=authNormEmail($("au2")?$("au2").value:AU.p);
+    if(!authEmailOk(email)){toast("Saisissez d’abord une adresse e-mail valide.");if($("au2"))$("au2").focus();return}
+    var left=guardLeft("otp",email);if(left>0){toast("Trop de tentatives. Réessayez dans "+left+" s.");return}
+    var c=coolLeft("o:"+email);if(c>0){toast("Un code a déjà été demandé récemment. Patientez "+c+" s.");return}
+    setBusy(afo,true);
+    var r=await sb.auth.signInWithOtp({email:email,options:{shouldCreateUser:false}});
+    setBusy(afo,false);
+    if(r&&r.error&&(authIsRate(r.error)||authIsNetwork(r.error))){toast(authErrText(r.error));return}
+    if(r&&r.error&&r.error.status&&r.error.status>=500){toast(authErrText(r.error));return}
+    coolSet("o:"+email);AU.p=email;AU.tab="in";AU.step="otp";auth();
+  };
+  var afc=$("afConfirm");if(afc)afc.onclick=async function(){
+    var email=authNormEmail($("au2")?$("au2").value:AU.p);
+    if(!authEmailOk(email)){toast("Saisissez d’abord votre adresse e-mail ci-dessus.");if($("au2"))$("au2").focus();return}
+    var cc0=coolLeft("c:"+email);if(cc0>0){toast("Un e-mail a déjà été envoyé récemment. Patientez "+cc0+" s.");return}
+    setBusy(afc,true);
+    var rr=await sb.auth.resend({type:"signup",email:email,options:{emailRedirectTo:authConfirmURL()}});
+    setBusy(afc,false);
+    if(rr&&rr.error&&(authIsRate(rr.error)||authIsNetwork(rr.error))){toast(authErrText(rr.error));return}
+    coolSet("c:"+email);AU.p=email;AU.tab="in";AU.step="confirm";auth();
+  };
+  var afr=$("afResend");if(afr)afr.onclick=async function(){
+    var email=AU.p;if(!email)return;
+    if(AU.step==="confirm"){
+      var cc=coolLeft("c:"+email);if(cc>0){toast("Un e-mail a déjà été envoyé récemment. Patientez "+cc+" s.");return}
+      setBusy(afr,true);var rr=await sb.auth.resend({type:"signup",email:email,options:{emailRedirectTo:authConfirmURL()}});setBusy(afr,false);
+      if(rr&&rr.error&&(authIsRate(rr.error)||authIsNetwork(rr.error))){toast(authErrText(rr.error));return}
+      coolSet("c:"+email);toast("Si un compte non confirmé existe pour cette adresse, un nouvel e-mail vient d’être envoyé.");
+    }else{
+      var co=coolLeft("o:"+email);if(co>0){toast("Un code a déjà été demandé récemment. Patientez "+co+" s.");return}
+      setBusy(afr,true);var ro=await sb.auth.signInWithOtp({email:email,options:{shouldCreateUser:false}});setBusy(afr,false);
+      if(ro&&ro.error&&(authIsRate(ro.error)||authIsNetwork(ro.error))){toast(authErrText(ro.error));return}
+      coolSet("o:"+email);toast("Si un compte existe pour cette adresse, un nouveau code vient d’être envoyé.");
+    }
+  };
+  var aff=$("af");if(aff)aff.onsubmit=async function(e){
+    e.preventDefault();e.stopPropagation();
+    if(AUTH_BUSY)return;
+    var m=this.dataset.mode,btn=$("afb")||this.querySelector('button[type="submit"]');
+    if(m==="login"){
+      var email=authNormEmail($("au2").value),pw=$("apw").value||"";
+      if(!authEmailOk(email)){toast("Saisissez une adresse e-mail valide.");$("au2").focus();return}
+      if(!pw){toast("Saisissez votre mot de passe.");$("apw").focus();return}
+      var left=guardLeft("in",email);if(left>0){toast("Trop de tentatives. Réessayez dans "+left+" s.");return}
+      AUTH_BUSY=true;setBusy(btn,true);
+      var r=await sb.auth.signInWithPassword({email:email,password:pw});
+      if(r.error||!r.data||!r.data.session||!r.data.user){
+        var er=r.error||{};
+        AUTH_BUSY=false;setBusy(btn,false);
+        if(authIsRate(er)||authIsNetwork(er)){toast(authErrText(er));return}
+        var sec=guardFail("in",email);
+        if($("apw"))$("apw").value="";
+        toast("E-mail ou mot de passe incorrect."+(sec>0?" Réessayez dans "+sec+" s.":""));
+        return;
+      }
+      guardOk("in",email);AU.p=email;AU.pw="";AUTH_BUSY=false;await afterLogin(r.data.user);return;
+    }
+    if(m==="signup"){
+      var em=authNormEmail($("au2").value),npw=$("npw").value||"",npw2=$("npw2").value||"";
+      if(up&&en){
+        AU.n=$("au1").value.trim();AU.s=$("au4").value;AU.v=$("au5").value.trim();AU.d=$("au7").value.trim();
+        if(AU.n.length<2||AU.n.length>60){toast("Le nom de l’entreprise doit contenir entre 2 et 60 caractères.");$("au1").focus();return}
+        if(AU.v.length<2||AU.v.length>30){toast("La ville doit contenir entre 2 et 30 caractères.");$("au5").focus();return}
+        if(AU.d.length<30||AU.d.length>600){toast("Décrivez votre service en 30 à 600 caractères.");$("au7").focus();return}
+      }
+      if(!authEmailOk(em)){toast("Saisissez une adresse e-mail valide.");$("au2").focus();return}
+      var rule=pwdRuleFirst(npw,em);if(rule){toast("Mot de passe : "+rule.charAt(0).toLowerCase()+rule.slice(1)+".");$("npw").focus();return}
+      if(npw!==npw2){toast("Les deux mots de passe ne correspondent pas.");$("npw2").focus();return}
+      if(!$("au6").checked){toast("Confirmez votre âge et l’acceptation des conditions.");$("au6").focus();return}
+      var l2=guardLeft("up",em);if(l2>0){toast("Trop de tentatives. Réessayez dans "+l2+" s.");return}
+      AUTH_BUSY=true;setBusy(btn,true);
+      if(up&&en&&AU.n)try{localStorage.setItem("fiable_pending_company",JSON.stringify({em:em,t:Date.now(),n:AU.n,s:AU.s,v:AU.v,d:AU.d}))}catch(_){}
+      var rs=await sb.auth.signUp({email:em,password:npw,options:{data:Object.assign({account_type:en?"entreprise":"particulier"},{terms_accepted_at:new Date().toISOString(),terms_version:"2026-12-23"}),emailRedirectTo:authConfirmURL()}});
+      if(rs.error){
+        AUTH_BUSY=false;setBusy(btn,false);
+        if(authIsRate(rs.error)||authIsNetwork(rs.error)||rs.error.code==="weak_password"||/weak.?password|password should/i.test(rs.error.message||"")){toast(authErrText(rs.error));return}
+        AU.p=em;AU.tab="up";AU.step="confirm";auth();return;
+      }
+      if(rs.data&&rs.data.session&&rs.data.user){guardOk("up",em);AU.p=em;AU.pw="";AUTH_BUSY=false;await afterLogin(rs.data.user);return}
+      AUTH_BUSY=false;AU.p=em;AU.tab="up";AU.step="confirm";auth();
+      toast("Vérifiez votre boîte e-mail pour confirmer votre compte.");
+      return;
+    }
+    if(m==="otp"){
+      var code=($("au3").value||"").trim();
+      if(code.length<4){toast("Saisissez le code reçu par e-mail.");return}
+      AUTH_BUSY=true;setBusy(btn,true);
+      var v=await sb.auth.verifyOtp({email:AU.p,token:code,type:"email"});
+      AUTH_BUSY=false;setBusy(btn,false);
+      if(v.error||!v.data||!v.data.user){toast(authIsRate(v.error)?authErrText(v.error):"Code incorrect ou expiré.");return}
+      guardOk("otp",AU.p);await afterLogin(v.data.user);return;
+    }
+    if(m==="confirm"){
+      var cc2=($("au3b").value||"").trim();
+      if(!/^\d{4,10}$/.test(cc2)){toast("Saisissez le code de confirmation reçu par e-mail.");$("au3b").focus();return}
+      AUTH_BUSY=true;setBusy(btn,true);
+      var vc=await sb.auth.verifyOtp({email:AU.p,token:cc2,type:"signup"});
+      AUTH_BUSY=false;setBusy(btn,false);
+      if(vc.error||!vc.data||!vc.data.user){toast(authIsRate(vc.error)?authErrText(vc.error):"Code incorrect ou expiré.");return}
+      guardOk("up",AU.p);await afterLogin(vc.data.user);return;
+    }
+    if(m==="forgot"){
+      var fe=authNormEmail($("au2").value);
+      if(!authEmailOk(fe)){toast("Saisissez une adresse e-mail valide.");$("au2").focus();return}
+      var cl=coolLeft("r:"+fe);if(cl>0){toast("Un lien a déjà été demandé récemment. Patientez "+cl+" s.");return}
+      AUTH_BUSY=true;setBusy(btn,true);
+      var rf=await sb.auth.resetPasswordForEmail(fe,{redirectTo:authRecoveryURL()});
+      AUTH_BUSY=false;setBusy(btn,false);
+      if(rf&&rf.error&&(authIsNetwork(rf.error)||authIsRate(rf.error))){toast(authErrText(rf.error));return}
+      coolSet("r:"+fe);AU.p=fe;AU.tab="in";AU.step="sent";auth();return;
+    }
+    if(m==="recovery"){
+      var pw1=$("npw").value||"",pw2=$("npw2").value||"",emR=AU.recEm||AU.p||"";
+      var ruleR=pwdRuleFirst(pw1,emR);if(ruleR){toast("Mot de passe : "+ruleR.charAt(0).toLowerCase()+ruleR.slice(1)+".");$("npw").focus();return}
+      if(pw1!==pw2){toast("Les deux mots de passe ne correspondent pas.");$("npw2").focus();return}
+      AUTH_BUSY=true;setBusy(btn,true);
+      var ru=await sb.auth.updateUser({password:pw1});
+      if(ru.error){AUTH_BUSY=false;setBusy(btn,false);toast(authErrText(ru.error));return}
+      try{await sb.auth.signOut({scope:"others"})}catch(_){}
+      AUTH_BUSY=false;guardOk("in",emR);AU.rec=false;AU.step=1;AU.tab="in";AU.pw="";AU.recEm="";
+      toast("Mot de passe modifié. Vous êtes connecté.");
+      var uR=(ru.data&&ru.data.user)||null;
+      if(!uR){try{var gs=await sb.auth.getSession();uR=gs&&gs.data&&gs.data.session&&gs.data.session.user}catch(_){}}
+      if(uR)await afterLogin(uR);else location.href="espace.html";
+      return;
+    }
+  };
+};
+
+/* --- Modification du mot de passe depuis Mon espace (entreprise ou particulier) --- */
+function pwdAsk(){
+  if(!ME)return;
+  var em=ME.em||"";
+  $("sh").innerHTML='<div class="auth-head"><h2>Mot de passe et sécurité</h2><button class="o" type="button" id="x6">Fermer</button></div>'
+    +'<p class="m auth-lead">Connecté en tant que <b>'+esc(em||"compte Fiable")+'</b>. Pour changer votre mot de passe, confirmez d’abord votre mot de passe actuel : une personne qui accéderait à votre écran sans le connaître ne peut pas le modifier.</p>'
+    +'<form id="pwdf" novalidate>'
+    +pwField("curpw","Mot de passe actuel","current-password",'required minlength="1"')
+    +pwField("npw","Nouveau mot de passe","new-password",'required minlength="12"')+pwdMeterHTML()+'<p class="m auth-fine" id="pwState" role="status" aria-live="polite"></p>'
+    +pwField("npw2","Confirmer le nouveau mot de passe","new-password",'required minlength="12"')
+    +'<button type="submit" id="pwdb">Modifier mon mot de passe</button>'
+    +'<p class="m auth-fine">Votre nouveau mot de passe doit être différent de l’actuel. Après le changement, vos autres appareils sont déconnectés.</p>'
+    +'<div class="auth-or"><span>ou</span></div>'
+    +'<button type="button" class="o auth-block" id="pwReset">Recevoir un lien de réinitialisation par e-mail</button>'
+    +'<p class="m auth-fine">Jamais défini de mot de passe (compte créé par code) ou mot de passe oublié : utilisez le lien de réinitialisation. Il part uniquement vers <b>'+esc(em||"l’adresse du compte")+'</b>, vaut 1 heure et ne sert qu’une fois. <a href="docs.html#securite" target="_blank" rel="noopener">Politique de sécurité</a></p></form>';
+  $("mo").classList.add("on");
+  $("x6").onclick=function(){$("mo").classList.remove("on")};
+  bindPwdEyes($("sh"));
+  if($("npw")){$("npw").oninput=authPwdRefresh;authPwdRefresh()}
+  $("pwdf").onsubmit=async function(e){
+    e.preventDefault();e.stopPropagation();
+    if(AUTH_BUSY)return;
+    var b=$("pwdb"),cur=$("curpw").value||"",nw=$("npw").value||"",nw2=$("npw2").value||"",mail=ME.em||"";
+    if(!cur){toast("Saisissez votre mot de passe actuel.");$("curpw").focus();return}
+    if(nw===cur){toast("Le nouveau mot de passe doit être différent de l’actuel.");$("npw").focus();return}
+    var rule=pwdRuleFirst(nw,mail);if(rule){toast("Mot de passe : "+rule.charAt(0).toLowerCase()+rule.slice(1)+".");$("npw").focus();return}
+    if(nw!==nw2){toast("Les deux mots de passe ne correspondent pas.");$("npw2").focus();return}
+    if(!mail){toast("Adresse e-mail du compte indisponible : reconnectez-vous puis réessayez.");return}
+    var key=ME.aid||mail,left=guardLeft("chg",key);if(left>0){toast("Trop de tentatives. Réessayez dans "+left+" s.");return}
+    AUTH_BUSY=true;setBusy(b,true);
+    var re=await sb.auth.signInWithPassword({email:mail,password:cur});
+    if(re.error||!re.data||!re.data.session){
+      var sec=guardFail("chg",key);AUTH_BUSY=false;setBusy(b,false);if($("curpw"))$("curpw").value="";
+      toast(authIsNetwork(re.error)?authErrText(re.error):("Mot de passe actuel incorrect."+(sec>0?" Réessayez dans "+sec+" s.":"")));
+      return;
+    }
+    guardOk("chg",key);
+    var r=await sb.auth.updateUser({password:nw});
+    AUTH_BUSY=false;setBusy(b,false);
+    if(r.error){toast(authErrText(r.error));return}
+    try{await sb.auth.signOut({scope:"others"})}catch(_){}
+    $("mo").classList.remove("on");
+    toast("Mot de passe modifié. Vos autres appareils ont été déconnectés.");
+  };
+  $("pwReset").onclick=async function(){
+    var b=this;if(b.disabled)return;var mail=ME.em||"";
+    if(!mail){toast("Adresse e-mail du compte indisponible : reconnectez-vous puis réessayez.");return}
+    var key="r:"+mail.toLowerCase(),cl=coolLeft(key);
+    if(cl>0){toast("Un lien a déjà été demandé récemment. Patientez "+cl+" s.");return}
+    b.disabled=true;
+    var r=await sb.auth.resetPasswordForEmail(mail,{redirectTo:authRecoveryURL()});
+    b.disabled=false;
+    if(r&&r.error&&(authIsNetwork(r.error)||authIsRate(r.error))){toast(authErrText(r.error));return}
+    coolSet(key);toast("Si un compte existe pour cette adresse, un lien de réinitialisation a été envoyé. Valable 1 heure.");
+  };
+}
+
+function initAuthPage(forced){
+  var q=new URLSearchParams(location.search);
+  AU.tab=q.get("tab")==="up"?"up":"in";
+  AU.type=q.get("type")==="ent"?"ent":"par";
+  try{var pre=JSON.parse(sessionStorage.getItem("fiable_auth_prefill")||"null");if(pre){AU.n=pre.n||"";AU.s=pre.s||SECT[0];AU.v=pre.v||"";AU.d=pre.d||"";AU.p=pre.p||"";sessionStorage.removeItem("fiable_auth_prefill")}}catch(e){}
+  AU.step=forced||1;AU.pw="";AU.rec=false;AU.em="";
+  if(forced!=="recovery"&&forced!=="recErr")stripMode();
+  auth();
+}
 
 $("sh").onsubmit=async function(e){e.preventDefault();var f=e.target,c=D.filter(function(x){return x.id===+f.dataset.id})[0];if(!c)return;
 if(!ME){try{sessionStorage.setItem("fiable_review_draft",JSON.stringify({uuid:c.uuid,name:$("a1").value.trim(),rating:+$("a3").value,body:$("a4").value.trim(),t:Date.now()}))}catch(e){}location.href=connexionURL("index.html#fiche-"+pid(c));return}
@@ -511,7 +906,7 @@ function entDashHTML(c){
     +'</div><aside class="col-side" aria-label="Synthèse et outils">'
     +'<section class="card dist reveal" aria-labelledby="distTitle"><div class="card-head"><div><h2 class="h-sm" id="distTitle">Répartition des notes</h2><p class="sub">Sur '+st.n+' avis publié'+(st.n>1?'s':'')+'</p></div><div class="score">'+(st.n?entFmt(m):'–')+(st.n?'<span>/5</span>':'')+'</div></div><div class="bars" id="bars" role="img" aria-label="Répartition des notes">'+entBarsHTML(c)+'</div></section>'
     +'<section class="card tools reveal" aria-labelledby="toolsTitle"><div class="card-head"><div><h2 class="h-sm" id="toolsTitle">Vos outils</h2><p class="sub">'+toolsSub+'</p></div><span class="chip '+(pro?'gold':'neutral')+'">'+esc(c.pl||"Gratuit")+'</span></div>'+entToolsHTML(c)+'</section>'
-    +'<section class="card account reveal" aria-labelledby="accountTitle"><h2 class="h-sm" id="accountTitle">Mon compte</h2><div class="acct-list"><button class="acct" type="button" data-act="data"><span><svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg>Télécharger mes données</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"></use></svg></button><button class="acct danger" type="button" data-act="delete"><span><svg class="ic" aria-hidden="true"><use href="#i-trash"></use></svg>Supprimer mon compte</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"></use></svg></button></div></section>'
+    +'<section class="card account reveal" aria-labelledby="accountTitle"><h2 class="h-sm" id="accountTitle">Mon compte</h2><div class="acct-list"><button class="acct" type="button" data-act="password"><span><svg class="ic" aria-hidden="true"><use href="#i-badge"></use></svg>Mot de passe et sécurité</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"></use></svg></button><button class="acct" type="button" data-act="data"><span><svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg>Télécharger mes données</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"></use></svg></button><button class="acct danger" type="button" data-act="delete"><span><svg class="ic" aria-hidden="true"><use href="#i-trash"></use></svg>Supprimer mon compte</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"></use></svg></button></div></section>'
     +'</aside></div></div>'
     +'<div class="sheet" id="pubSheet" hidden role="dialog" aria-modal="true" aria-labelledby="pubTitle"><div class="sheet-card"><div class="sheet-head"><div><div class="sheet-kicker">Aperçu · ce que voient les visiteurs</div><h2 id="pubTitle">Profil public</h2></div><button class="icon-sq sheet-close" type="button" id="pubClose" aria-label="Fermer l’aperçu"><svg class="ic" aria-hidden="true"><use href="#i-x"></use></svg></button></div><div class="sheet-body" id="pubBody"></div></div></div>'
     +'</div>';
@@ -714,6 +1109,7 @@ function entPcClick(e){
     if(act==="preview"){entOpenSheet();return}
     if(act==="logout"){var po=$("po");if(po)po.click();else logout();return}
     if(act==="up"){more("Pro");return}
+    if(act==="password"){pwdAsk();return}
     if(act==="data"){entExportData(t);return}
     if(act==="delete"){delAsk();return}
     if(act==="copy-id"){if(c2)entCopy(c2.pid||"",t,"Identifiant Fiable copié.");return}
@@ -989,6 +1385,7 @@ function parDashHTML(){
   var dist='<section class="card dist reveal" aria-labelledby="notesTitle"><div class="card-head"><div><h2 class="h-sm" id="notesTitle">Notes que j’ai données</h2><p class="sub" id="notesSub">'+notesSub+'</p></div><div class="score" id="notesScore">'+score+'</div></div><div class="bars" id="bars" role="img" aria-label="'+esc(parBarsLabel(st))+'">'+parBarsHTML(st)+'</div></section>';
 
   var account='<section class="card account reveal" aria-labelledby="accountTitle"><h2 class="h-sm" id="accountTitle">Mon compte</h2><p class="sub">Vos données vous appartiennent.</p><div class="acct-list">'
+    +'<button class="acct" type="button" data-act="password"><span><svg class="ic" aria-hidden="true"><use href="#i-badge"></use></svg>Mot de passe et sécurité</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"></use></svg></button>'
     +'<button class="acct" type="button" data-act="data"><span><svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg>Télécharger mes données</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"></use></svg></button>'
     +'<button class="acct danger" type="button" data-act="delete"><span><svg class="ic" aria-hidden="true"><use href="#i-trash"></use></svg>Supprimer mon compte</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"></use></svg></button>'
     +'</div><p class="acct-note">La suppression du compte est définitive et efface aussi vos avis.</p></section>';
@@ -1083,6 +1480,7 @@ function parPcClick(e){
     if(act==="company"){var cid=+t.dataset.cid;if(cid)open(cid);return}
     if(act==="directory"){parGo("annuaire");return}
     if(act==="register"){parGo("inscrire");return}
+    if(act==="password"){pwdAsk();return}
     if(act==="data"){entExportData(t);return}
     if(act==="delete"){delAsk();return}
   }
@@ -1107,13 +1505,6 @@ logout=function(){
   return parPrevLogout.apply(this,arguments);
 };
 
-function initAuthPage(){
-  var q=new URLSearchParams(location.search);
-  AU.tab=q.get("tab")==="up"?"up":"in";
-  AU.type=q.get("type")==="ent"?"ent":"par";
-  try{var pre=JSON.parse(sessionStorage.getItem("fiable_auth_prefill")||"null");if(pre){AU.n=pre.n||"";AU.s=pre.s||SECT[0];AU.v=pre.v||"";AU.d=pre.d||"";AU.p=pre.p||"";sessionStorage.removeItem("fiable_auth_prefill")}}catch(e){}
-  AU.step=1;auth();
-}
 sb.auth.getSession().then(async function(r){
   var u=r.data.session&&r.data.session.user;
   if(PAGE==="espace"){
@@ -1125,6 +1516,19 @@ sb.auth.getSession().then(async function(r){
     return;
   }
   if(PAGE==="connexion"){
+    var hs="";try{hs=String(window.__fiableHash||"")}catch(e){}
+    var qm=qs("mode");
+    var hRec=/(?:^#|&)type=recovery(?:&|$)/.test(hs);
+    var hErr=/(?:^#|&)error(?:_code|_description)?=/.test(hs)||!!qs("error")||!!qs("error_code")||!!qs("error_description");
+    var hTok=/(?:^#|&)access_token=/.test(hs);
+    cleanAuthURL();
+    if(hRec){
+      if(u){AU.recEm=u.email||"";AU.rec=true;initAuthPage("recovery");return}
+      initAuthPage("recErr");return;
+    }
+    if(hErr&&!u){initAuthPage("recErr");return}
+    if(hTok&&u&&qs("switch")!=="1"){AU.tab="in";AU.step=1;await afterLogin(u);return}
+    if(qm==="recovery"&&!u){initAuthPage("recErr");return}
     if(u&&qs("switch")!=="1"){goNext();return}
     initAuthPage();return;
   }
