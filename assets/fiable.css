@@ -1315,6 +1315,36 @@ body[data-page="connexion"] main.auth-wrap{flex:1;width:100%}
 .auth-foot .auth-w{min-height:0}
 .auth-foot a{color:var(--mut);text-decoration:none;font-weight:600}
 .auth-foot a:hover{color:var(--fg)}
+/* ===== Authentification par mot de passe : modales, jauge et politique ===== */
+.auth-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:4px}
+.auth-head h2{margin:0}
+.auth-head button{flex:none;padding:7px 12px;font-size:13px}
+.auth-lead{margin:0;line-height:1.55}
+.auth-list{margin:2px 0 4px;gap:8px}
+.auth-list li{font-size:13.5px}
+.auth-fine{font-size:12.5px;line-height:1.5;margin:0}
+.auth-block{width:100%}
+.linkbtn.auth-back{justify-self:start;background:none;border:0;padding:4px 0;color:var(--mut);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;border-radius:0}
+.auth-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;margin-top:-2px}
+.sh .linkbtn{background:none;border:0;padding:2px 0;color:var(--g);font-size:inherit;font-weight:600;border-radius:0;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.sh .linkbtn:hover{color:var(--g-hover,var(--g))}
+.auth-links .linkbtn{font-size:13px}
+.auth-or{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:12px;margin:2px 0}
+.auth-or::before,.auth-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.auth-actions button{padding:11px 10px;font-size:13px}
+.auth-msg{padding:12px 14px;border-radius:12px;font-size:13.5px;line-height:1.5;border:1px solid var(--line);background:var(--sf2)}
+.auth-msg.ok{border-color:color-mix(in srgb,var(--g) 35%,var(--line));background:color-mix(in srgb,var(--g) 8%,var(--sf))}
+.auth-msg.bad{border-color:color-mix(in srgb,var(--bad) 35%,var(--line));background:color-mix(in srgb,var(--bad) 8%,var(--sf))}
+.pwf{position:relative;display:flex;align-items:center}
+.pwf input{padding-right:78px}
+.pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;border-radius:8px;padding:7px 9px;font-size:12px;font-weight:700;color:var(--g);line-height:1}
+.pw-eye:hover{background:var(--sf2)}
+.pwchk{list-style:none;margin:0;padding:10px 12px;display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;border:1px solid var(--line);border-radius:12px;background:var(--sf2)}
+.pwchk li{display:flex;align-items:flex-start;gap:6px;font-size:12px;line-height:1.35;color:var(--mut)}
+.pwchk li.ok{color:var(--g)}
+.pwchk .pwmk{flex:none;width:14px;text-align:center;font-weight:800}
+.pwchk li.ok .pwmk{color:var(--g)}
 @media(max-width:860px){
   .auth-wrap{grid-template-columns:minmax(0,1fr);gap:24px;padding:28px 18px 44px}
   .auth-intro h1{max-width:none}
@@ -1323,3 +1353,4 @@ body[data-page="connexion"] main.auth-wrap{flex:1;width:100%}
   .auth-top .logo{font-size:18px}
   .auth-theme .seg button{padding:6px 8px;font-size:12px}
 }
+@media(max-width:420px){.pwchk{grid-template-columns:1fr}}
