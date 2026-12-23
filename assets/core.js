@@ -1,11 +1,11 @@
 /* Fiable — noyau partagé (données, helpers, listes, thème, navigation) */
 var PAGE=(document.body&&document.body.getAttribute("data-page"))||"home";
 function qs(n){try{return new URLSearchParams(location.search).get(n)||""}catch(e){return""}}
-function connexionURL(next){var sp;try{sp=new URLSearchParams(location.search)}catch(e){sp=new URLSearchParams()}["switch","tab","type"].forEach(function(k){sp.delete(k)});if(next)sp.set("next",next);return "connexion.html?"+sp.toString()}
+function connexionURL(next){var sp;try{sp=new URLSearchParams(location.search)}catch(e){sp=new URLSearchParams()}["switch","tab","type","mode"].forEach(function(k){sp.delete(k)});if(next)sp.set("next",next);return "connexion.html?"+sp.toString()}
 function loginURL(){return connexionURL("espace.html")}
 function goNext(){
   var sp=new URLSearchParams(location.search),n=sp.get("next")||"";
-  ["next","switch","tab","type"].forEach(function(k){sp.delete(k)});
+  ["next","switch","tab","type","mode"].forEach(function(k){sp.delete(k)});
   var hsh="",m=/^([^#]*)(#.*)?$/.exec(n||"");n=m?m[1]:"";hsh=m&&m[2]?m[2]:"";
   if(/^#[A-Za-z0-9_-]+$/.test(n)){hsh=n;n=""}
   var ok=/^(index\.html|espace\.html)$/.test(n);
@@ -15,7 +15,7 @@ function goNext(){
   if(rest)target+="?"+rest;
   location.href=target+hsh;
 }
-function toLogin(params,prefill){try{if(prefill)sessionStorage.setItem("fiable_auth_prefill",JSON.stringify(prefill))}catch(e){}var extra="";try{var sp=new URLSearchParams(location.search);sp.delete("next");sp.delete("switch");extra=sp.toString()}catch(e){}location.href="connexion.html?"+(params||"")+(extra?(params?"&":"")+extra:"")}
+function toLogin(params,prefill){try{if(prefill)sessionStorage.setItem("fiable_auth_prefill",JSON.stringify(prefill))}catch(e){}var extra="";try{var sp=new URLSearchParams(location.search);sp.delete("next");sp.delete("switch");sp.delete("mode");extra=sp.toString()}catch(e){}location.href="connexion.html?"+(params||"")+(extra?(params?"&":"")+extra:"")}
 
 var SECT=["Immobilier","Voyages","Vente en ligne","BTP","Restauration","Électronique","Banque et finance","Assurance","Transport","Santé","Éducation","Hôtellerie","Beauté","Automobile","Télécoms","Services","Autre"];
 var D=[
