@@ -6,10 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Connectez-vous à votre compte Fiable : particulier ou entreprise, avec votre e-mail et votre mot de passe. Mot de passe oublié et récupération de compte.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f2f5f3">
+<meta name="theme-color" content="#f8f1df">
+<style>@view-transition{navigation:auto}::view-transition-image-pair(root){background:var(--bg);isolation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.75s;animation-timing-function:ease-in-out;animation-fill-mode:both;mix-blend-mode:normal}::view-transition-old(root){animation-name:fiable-vt-out}::view-transition-new(root){animation-name:fiable-vt-in}@keyframes fiable-vt-out{0%{opacity:1}42%,100%{opacity:0}}@keyframes fiable-vt-in{0%,34%{opacity:0}100%{opacity:1}}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect x='4' y='4' width='88' height='88' rx='24' fill='%230b6b3f'/%3E%3Crect x='24' y='22' width='14' height='52' rx='7' fill='%23fff'/%3E%3Crect x='24' y='22' width='38' height='14' rx='7' fill='%23fff'/%3E%3Cpath d='M38 52L48 62L66 44' fill='none' stroke='%23f2c230' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/fiable.css?v=20261223b">
+<link rel="stylesheet" href="assets/fiable.css?v=20261223m">
 <script>try{window.__fiableHash=location.hash||""}catch(e){window.__fiableHash=""}</script>
 <script>try{var ft=localStorage.getItem("fiable-theme");if(ft==="light"||ft==="dark")document.documentElement.setAttribute("data-theme",ft)}catch(e){}</script>
 </head>
@@ -39,7 +40,7 @@
   <symbol id="i-reply" viewBox="0 0 24 24"><path d="M9 17l-5-5 5-5"/><path d="M4 12h11a5 5 0 0 1 5 5v1"/></symbol>
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></symbol>
 </svg>
-<header class="auth-top"><div class="auth-w"><a class="logo" href="index.html" aria-label="Fiable, retour à l’accueil"><svg width="30" height="30" viewBox="0 0 96 96" aria-hidden="true"><rect x="6" y="6" width="84" height="84" rx="22" fill="#0b6b3f" style="stroke:var(--g);stroke-width:4"/><rect x="24" y="22" width="14" height="52" rx="7" fill="#fff"/><rect x="24" y="22" width="38" height="14" rx="7" fill="#fff"/><path d="M38 52L48 62L66 44" fill="none" stroke="#f2c230" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>Fiable</a><div class="auth-theme"><div class="seg" role="group" aria-label="Thème"><button class="o" data-th="system" aria-pressed="true">Système</button><button class="o" data-th="light">Clair</button><button class="o" data-th="dark">Sombre</button></div></div></div></header>
+<header class="auth-top"><div class="auth-w"><a class="logo" href="index.html" aria-label="Fiable, retour à l’accueil"><svg width="30" height="30" viewBox="0 0 96 96" aria-hidden="true"><rect x="6" y="6" width="84" height="84" rx="22" fill="#0b6b3f" style="stroke:var(--g);stroke-width:4"/><rect x="24" y="22" width="14" height="52" rx="7" fill="#fff"/><rect x="24" y="22" width="38" height="14" rx="7" fill="#fff"/><path d="M38 52L48 62L66 44" fill="none" stroke="#f2c230" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>Fiable</a><div class="auth-theme"><div class="seg" role="group" aria-label="Thème"><button class="o" data-th="system" aria-pressed="true" aria-label="Thème système" title="Thème système"><svg class="bico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button><button class="o" data-th="light" aria-label="Thème clair" title="Thème clair"><svg class="bico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button><button class="o" data-th="dark" aria-label="Thème sombre" title="Thème sombre"><svg class="bico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.3 8.3 0 1 0 10.5 10.5z"/></svg></button></div></div></div></header>
 <main class="auth-wrap">
 <div class="auth-intro">
 <span class="auth-kicker">Compte Fiable</span>
@@ -54,13 +55,13 @@
 </div>
 <div class="mo authpage" id="mo" role="dialog" aria-label="Connexion ou création de compte"><div class="sh" id="sh"><p class="m" style="margin:0">Chargement du formulaire…</p></div></div>
 </main>
-<footer class="auth-foot"><div class="auth-w"><a href="index.html">← Retour au site</a><span>© 2026 Fiable</span></div></footer>
-<div class="pg" id="pg"><div class="pt"><button class="o" id="pb">← Retour au site</button><b>Mon espace</b><button class="o" id="po">Se déconnecter</button></div><div class="dw" id="pc"></div></div>
+<footer class="auth-foot"><div class="auth-w"><span>© 2026 Fiable</span></div></footer>
+<div class="pg" id="pg"><div class="pt"><button class="o ibtn" id="pb" aria-label="Retour au site" title="Retour au site"><svg class="bico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg></button><b>Mon espace</b><button class="o" id="po">Se déconnecter</button></div><div class="dw" id="pc"></div></div>
 <div class="cf" id="cf" role="alertdialog" aria-modal="true" aria-labelledby="cft"><div class="cb"><h3 id="cft">Se déconnecter ?</h3><p class="m">Pour revenir, connectez-vous avec votre e-mail et votre mot de passe (ou demandez un code par e-mail).</p><div class="ba"><button class="o" id="cn">Annuler</button><button id="cy">Me déconnecter</button></div></div></div>
 <div class="tr" id="tr" role="status" aria-live="polite"><div class="trb"><svg viewBox="0 0 96 96" aria-hidden="true"><rect x="6" y="6" width="84" height="84" rx="22" fill="#0b6b3f"/><rect x="24" y="22" width="14" height="52" rx="7" fill="#fff"/><rect x="24" y="22" width="38" height="14" rx="7" fill="#fff"/><path class="ck" d="M38 52L48 62L66 44" fill="none" stroke="#f2c230" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="trt"></span></div></div>
 <div id="t" role="status"></div>
-<script src="assets/core.js?v=20261223b"></script>
+<script src="assets/core.js?v=20261223m"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="assets/app.js?v=20261223b"></script>
+<script src="assets/app.js?v=20261223m"></script>
 </body>
 </html>
