@@ -257,11 +257,11 @@ auth=function(){
       +'<div><label for="au2">Votre adresse e-mail</label><input id="au2" name="email" type="email" required autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="nom@exemple.com" value="'+esc(s.p)+'"></div>'
       +pwField("apw","Mot de passe","current-password",'required minlength="1"')
       +'<button type="submit" id="afb">Se connecter</button>'
-      +'<div class="auth-links"><button type="button" class="linkbtn" id="afForgot">Mot de passe oublié ou jamais défini ?</button></div>'
+      +'<div class="auth-links"><button type="button" class="linkbtn" id="afForgot">Mot de passe oublié ?</button></div>'
       +'<div class="auth-or"><span>ou</span></div>'
-      +'<button type="button" class="o auth-block" id="afOtp">Recevoir un code à usage unique par e-mail</button>'
-      +'<div class="auth-links"><button type="button" class="linkbtn" id="afConfirm">Je n’ai pas reçu l’e-mail de confirmation</button></div>'
-      +'<p class="m auth-fine">Nouveau sur Fiable ? <button type="button" class="linkbtn" data-tab="up">Créer un compte</button> · <a href="docs.html#securite" target="_blank" rel="noopener">Sécurité</a></p></form>';
+      +'<button type="button" class="o auth-block" id="afOtp">Recevoir un code à usage unique</button>'
+      +'<div class="auth-links"><button type="button" class="linkbtn" id="afConfirm">E-mail de confirmation non reçu ?</button></div>'
+      +'<p class="m auth-fine center"><a href="docs.html#securite" target="_blank" rel="noopener">Politique de sécurité</a></p></form>';
   }
   tabs=(s.step===1)?'<div class="seg auth-tabs" style="margin:14px 0" role="group" aria-label="Connexion ou création de compte">'+[["in","Connexion"],["up","Créer un compte"]].map(function(t){return '<button type="button" class="o" data-tab="'+t[0]+'" aria-pressed="'+(s.tab===t[0])+'">'+t[1]+'</button>'}).join("")+'</div>':'';
   $("sh").innerHTML='<div class="auth-head"><h2>'+title+'</h2><button class="o ibtn" type="button" id="x4" aria-label="'+(PAGE==="connexion"?"Retour":"Fermer")+'" title="'+(PAGE==="connexion"?"Retour":"Fermer")+'">'+(PAGE==="connexion"?'<svg class="bico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>':'<svg class="bico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>')+'</button></div>'+tabs+body;
