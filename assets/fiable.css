@@ -1395,3 +1395,9 @@ html.th-fade,html.th-fade *,html.th-fade *::before,html.th-fade *::after{transit
 @media(max-width:760px){
   .papp .brand-pill,.eapp .brand-pill{display:inline;font-size:19px}
 }
+
+@font-face{font-family:"Telegraf";src:url("fonts/telegraf-ultralight.otf") format("opentype");font-weight:200;font-style:normal;font-display:swap}
+@font-face{font-family:"Telegraf";src:url("fonts/telegraf-regular.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Telegraf";src:url("fonts/telegraf-ultrabold.otf") format("opentype");font-weight:800;font-style:normal;font-display:swap}
+body[data-page="home"],body[data-page="home"] *{font-family:"Telegraf","Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}
+
