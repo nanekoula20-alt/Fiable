@@ -1,5 +1,5 @@
 /* Fiable — feuille de style partagée (site + espaces + pages) */
-:root{--bg:#f8f1df;--fg:#0a1f18;--mut:#5b6356;--sf:#fffbf0;--line:#e2d8c1;--g:#0b6b3f;--gt:#fff;--gd:#06382a;--y:#d4a62a;--yt:#2b2000;--bad:#b42318;--gold-title:#c99a1e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+:root{--bg:#f9f8f4;--fg:#0a1f18;--mut:#58615c;--sf:#ffffff;--line:#e5e4de;--g:#0b6b3f;--gt:#fff;--gd:#06382a;--y:#d4a62a;--yt:#2b2000;--bad:#b42318;--gold-title:#c99a1e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#09140f;--fg:#e8f1ec;--mut:#9db0a6;--sf:#10201a;--line:#243730;--g:#3fcf8e;--gt:#04170e;--gd:#0b2a20;--bad:#f87171;--gold-title:#f2c230;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#09140f;--fg:#e8f1ec;--mut:#9db0a6;--sf:#10201a;--line:#243730;--g:#3fcf8e;--gt:#04170e;--gd:#0b2a20;--bad:#f87171;--gold-title:#f2c230;color-scheme:dark}
 *,*::before,*::after{box-sizing:inherit}
@@ -284,13 +284,13 @@ footer{background:var(--ink);color:#b9c7bf;border:0;padding:56px 0 40px}
 .sh{border-radius:18px}
 .eapp{
   --ff:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --line-strong:#cdbfa1;--g-hover:#095b35;--star:#c28709;--focus:#b8860b;
+  --line-strong:#d0cfc8;--g-hover:#095b35;--star:#c28709;--focus:#b8860b;
   --tint-green:#e7f3ec;--tint-green-fg:#0b6b3f;
   --tint-blue:#e1f5fa;--tint-blue-fg:#075b6a;
   --tint-gold:#f9eed1;--tint-gold-fg:#6a4d07;
   --tint-warn:#fbf0d4;--tint-warn-fg:#725207;
-  --tint-neutral:#f0eadb;--tint-neutral-fg:#394940;
-  --note-a:#fbf3dd;--note-b:#fffbf0;--note-bd:#eadbb3;
+  --tint-neutral:#f2f1ee;--tint-neutral-fg:#394940;
+  --note-a:#fbf3dd;--note-b:#fffefd;--note-bd:#eadbb3;
   --cert-bd:#a9dfeb;--ver-bd:#e6cf8f;
   --hero-a:#06382a;--hero-b:#0b5738;
   --shadow:0 1px 2px rgba(10,31,24,.04),0 18px 38px -30px rgba(10,31,24,.32);
@@ -881,13 +881,13 @@ footer{background:var(--ink);color:#b9c7bf;border:0;padding:56px 0 40px}
 /* ===== CSS espace particulier v1 ===== */
 .papp{
   --ff:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --sf2:#f5edda;--line-strong:#cdbfa1;--g-hover:#095b35;--star:#c28709;--focus:#b8860b;
+  --sf2:#f4f3ef;--line-strong:#d0cfc8;--g-hover:#095b35;--star:#c28709;--focus:#b8860b;
   --tint-green:#e7f3ec;--tint-green-fg:#0b6b3f;
   --tint-blue:#e1f5fa;--tint-blue-fg:#075b6a;
   --tint-gold:#f9eed1;--tint-gold-fg:#6a4d07;
   --tint-warn:#fbf0d4;--tint-warn-fg:#725207;
-  --tint-neutral:#f0eadb;--tint-neutral-fg:#394940;
-  --note-a:#fbf3dd;--note-b:#fffbf0;--note-bd:#eadbb3;
+  --tint-neutral:#f2f1ee;--tint-neutral-fg:#394940;
+  --note-a:#fbf3dd;--note-b:#fffefd;--note-bd:#eadbb3;
   --hero-a:#06382a;--hero-b:#0b5738;
   --shadow:0 1px 2px rgba(10,31,24,.04),0 18px 38px -30px rgba(10,31,24,.32);
   --shadow-sm:0 1px 2px rgba(10,31,24,.05);
@@ -1393,9 +1393,3 @@ html.th-fade,html.th-fade *,html.th-fade *::before,html.th-fade *::after{transit
 @media(max-width:760px){
   .papp .brand-pill,.eapp .brand-pill{display:inline;font-size:19px}
 }
-
-@media (prefers-color-scheme: light){
-  :root[data-home="1"]:not([data-theme="dark"]){--bg:#f9f8f4;--mut:#58615c;--sf:#ffffff;--line:#e5e4de;--sf2:#f4f3ef;--line-strong:#d0cfc8;--tint-neutral:#f2f1ee;--note-b:#fffefd}
-}
-:root[data-home="1"][data-theme="light"]{--bg:#f9f8f4;--mut:#58615c;--sf:#ffffff;--line:#e5e4de;--sf2:#f4f3ef;--line-strong:#d0cfc8;--tint-neutral:#f2f1ee;--note-b:#fffefd}
-
