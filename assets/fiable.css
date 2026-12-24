@@ -1395,7 +1395,7 @@ html.th-fade,html.th-fade *,html.th-fade *::before,html.th-fade *::after{transit
 }
 
 @media (prefers-color-scheme: light){
-  :root[data-home="1"]:not([data-theme="dark"]){--bg:#faf7ef;--mut:#58615a;--sf:#ffffff;--line:#e7e1d3;--sf2:#f6f2e8;--line-strong:#d2cbbc;--tint-neutral:#f2efe6;--note-b:#fffefb}
+  :root[data-home="1"]:not([data-theme="dark"]){--bg:#f9f8f4;--mut:#58615c;--sf:#ffffff;--line:#e5e4de;--sf2:#f4f3ef;--line-strong:#d0cfc8;--tint-neutral:#f2f1ee;--note-b:#fffefd}
 }
-:root[data-home="1"][data-theme="light"]{--bg:#faf7ef;--mut:#58615a;--sf:#ffffff;--line:#e7e1d3;--sf2:#f6f2e8;--line-strong:#d2cbbc;--tint-neutral:#f2efe6;--note-b:#fffefb}
+:root[data-home="1"][data-theme="light"]{--bg:#f9f8f4;--mut:#58615c;--sf:#ffffff;--line:#e5e4de;--sf2:#f4f3ef;--line-strong:#d0cfc8;--tint-neutral:#f2f1ee;--note-b:#fffefd}
 
