@@ -64,8 +64,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--mut);fon
 .fk a{color:var(--mut);text-decoration:none}.fk a:hover{color:var(--fg)}
 .fc{margin:20px 0 0;font-size:13px}
 .ab{max-width:60ch;color:var(--mut);margin:10px 0 0}
-.mb,.thb{width:40px;height:40px;flex:none;display:grid;place-items:center;padding:0;line-height:0;background:var(--sf);color:var(--fg);border:1px solid var(--line);border-radius:10px;transition:border-color .2s ease,background .2s ease,transform .2s ease}
-.mb:hover,.thb:hover{border-color:var(--fg);transform:translateY(-1px)}
+.mb,.thb{width:40px;height:40px;flex:none;display:grid;place-items:center;padding:0;line-height:0;background:var(--sf);color:var(--fg);border:1px solid var(--line);border-radius:10px;transition:background .2s ease,transform .2s ease,box-shadow .35s ease}
+.mb:hover,.thb:hover{transform:translateY(-1px);box-shadow:var(--icon-hov)}
 .thb svg{width:20px;height:20px}
 .thb .i-sun{display:none}
 :root[data-theme="dark"] .thb .i-sun{display:block}
@@ -1299,6 +1299,17 @@ footer{background:var(--ink);color:#b9c7bf;border:0;padding:56px 0 40px}
 
 /* ===== fin CSS espace particulier v1 ===== */
 
+/* ===== Police Telegraf (fichiers locaux assets/fonts) ===== */
+@font-face{font-family:Telegraf;src:url(fonts/telegraf-ultralight.otf) format("opentype");font-style:normal;font-weight:200;font-display:swap}
+@font-face{font-family:Telegraf;src:url(fonts/telegraf-regular.otf) format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:Telegraf;src:url(fonts/telegraf-ultrabold.otf) format("opentype");font-style:normal;font-weight:800;font-display:swap}
+/* Bouton « Inscrire mon entreprise » de l’en-tête d’accueil : Telegraf UltraBold, survol jaune doré en fondu 1 s */
+.cta{font-family:Telegraf,"Schibsted Grotesk",system-ui,sans-serif;font-weight:800;letter-spacing:0;transition:background-color 1s ease,color 1s ease,border-color 1s ease}
+.cta:hover{background:var(--y);color:var(--yt)}
+/* Le fondu du bouton reste actif même si « réduire les animations » est coché côté système. */
+@media(prefers-reduced-motion:reduce){
+  .cta{transition:background-color 1s ease,color 1s ease,border-color 1s ease!important}
+}
 /* ===== Pages dédiées : espace + connexion ===== */
 .esp-load{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--mut);font-size:14px;background:var(--bg);padding:24px;text-align:center}
 .esp-load[hidden]{display:none}
@@ -1307,8 +1318,8 @@ footer{background:var(--ink);color:#b9c7bf;border:0;padding:56px 0 40px}
 .auth-top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
 .auth-w{max-width:1060px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px}
 .auth-top .logo{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:20px;color:var(--fg);text-decoration:none}
-.auth-theme .seg{margin:0}
-.auth-theme .seg button{padding:6px 11px;font-size:12.5px}
+.auth-theme{display:flex;align-items:center}
+.auth-theme .thb{flex:none}
 .auth-wrap{max-width:1060px;margin:0 auto;padding:46px 24px 60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:56px;align-items:center}
 .auth-intro h1{font-size:clamp(30px,4vw,42px);line-height:1.05;letter-spacing:-.035em;margin:0 0 12px;max-width:none}
 .auth-intro p{color:var(--mut);font-size:16.5px;line-height:1.55;margin:0;max-width:40ch}
@@ -1364,10 +1375,20 @@ body[data-page="connexion"] main.auth-wrap{flex:1;width:100%}
   .mo.authpage .sh{max-width:none}
   .auth-w{padding:0 18px}
   .auth-top .logo{font-size:18px}
-  .auth-theme .seg button{padding:6px 8px;font-size:12px}
 }
 @media(max-width:420px){.pwchk{grid-template-columns:1fr}}
 /* Icônes : retours, fermetures et sélecteur de thème */
+/* Survol des boutons-icônes : plus d’anneau noir/blanc — une ombre douce apparaît derrière le bouton,
+   noire en thème clair (mode nuit désactivé) et blanche en thème sombre (mode nuit activé). */
+:root{--icon-hov:0 6px 18px -2px rgba(10,31,24,.40)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--icon-hov:0 6px 18px -2px rgba(232,241,236,.46)}}
+:root[data-theme="dark"]{--icon-hov:0 6px 18px -2px rgba(232,241,236,.46)}
+.ibtn,.ib{transition:background .15s ease,border-color .15s ease,color .15s ease,box-shadow .35s ease}
+button.o.ibtn:hover,button.o.ib:hover{border-color:var(--line);box-shadow:var(--icon-hov)}
+/* Fondu de l’ombre au survol des icônes, actif même sous prefers-reduced-motion. */
+@media(prefers-reduced-motion:reduce){
+  .ibtn,.ib,.mb,.thb{transition:box-shadow .35s ease!important}
+}
 .bico{width:16px;height:16px;flex:none;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ibtn{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;padding:0;line-height:0;border-radius:10px}
 .auth-head button.ibtn,.pt button.ibtn{display:inline-grid;place-items:center;width:34px;height:34px;padding:0;line-height:0}
@@ -1381,14 +1402,58 @@ body[data-page="connexion"] main.auth-wrap{flex:1;width:100%}
 .sh .auth-tabs button,.sh .seg button[data-ty]{min-height:44px;padding:11px 12px;font-size:13.5px}
 /* Fondu doux lors du changement de thème (clic icônes / bouton thème) et entre les pages */
 @view-transition{navigation:auto}
-::view-transition-image-pair(root){background:var(--bg);isolation:auto}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.75s;animation-timing-function:ease-in-out;animation-fill-mode:both;mix-blend-mode:normal}
+::view-transition-image-pair(root){background:var(--vt-bg,var(--bg));isolation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:var(--vt-dur,.75s);animation-timing-function:ease-in-out;animation-fill-mode:both;mix-blend-mode:normal}
 ::view-transition-old(root){animation-name:fiable-vt-out}
 ::view-transition-new(root){animation-name:fiable-vt-in}
-@keyframes fiable-vt-out{0%{opacity:1}42%,100%{opacity:0}}
-@keyframes fiable-vt-in{0%,34%{opacity:0}100%{opacity:1}}
-html.th-fade,html.th-fade *,html.th-fade *::before,html.th-fade *::after{transition:background-color .75s ease-in-out,color .75s ease-in-out,border-color .75s ease-in-out,fill .75s ease-in-out,stroke .75s ease-in-out,box-shadow .75s ease-in-out,outline-color .75s ease-in-out,text-decoration-color .75s ease-in-out!important}
+:root[data-vt-dir]::view-transition-old(root){animation-name:fiable-vt-hold}
+:root[data-vt-dir]::view-transition-new(root){animation-name:fiable-vt-in-full}
+@keyframes fiable-vt-out{0%{opacity:1}34%,100%{opacity:0}}
+@keyframes fiable-vt-in{0%,38%{opacity:0}100%{opacity:1}}
+@keyframes fiable-vt-hold{0%,100%{opacity:1}}
+@keyframes fiable-vt-in-full{0%{opacity:0}100%{opacity:1}}
+html.th-fade,html.th-fade *,html.th-fade *::before,html.th-fade *::after{transition:background-color var(--vt-dur,.75s) ease-in-out,color var(--vt-dur,.75s) ease-in-out,border-color var(--vt-dur,.75s) ease-in-out,fill var(--vt-dur,.75s) ease-in-out,stroke var(--vt-dur,.75s) ease-in-out,box-shadow var(--vt-dur,.75s) ease-in-out,outline-color var(--vt-dur,.75s) ease-in-out,text-decoration-color var(--vt-dur,.75s) ease-in-out!important}
 .auth-foot .auth-w{justify-content:center}
+/* Menu latéral : ouverture fluide en 1 s — glissement depuis la droite avec
+   courbe douce (départ progressif, longue décélération), voile en fondu, puis entrée échelonnée
+   du titre, des liens et du pied de page. Transform/opacity uniquement (60 fps). */
+.dv{transition:opacity .32s ease}
+.dv.on{transition:opacity .95s cubic-bezier(.22,.61,.36,1)}
+.dr{overflow-x:hidden;overflow-y:auto;transform:translate3d(104%,0,0);opacity:0;visibility:hidden;will-change:transform,opacity;
+  transition:transform .6s cubic-bezier(.4,0,.2,1),opacity .32s ease,visibility 0s linear .6s}
+.dr.on{visibility:visible;transform:translate3d(0,0,0);opacity:1;
+  transition:transform 1s cubic-bezier(.5,.05,.3,1),opacity .4s ease,visibility 0s}
+.dh,.df{opacity:0;transform:translate3d(16px,0,0);transition:transform .4s cubic-bezier(.4,0,.2,1),opacity .24s ease}
+.dn a{opacity:0;transform:translate3d(22px,0,0);transition:transform .4s cubic-bezier(.4,0,.2,1),opacity .24s ease}
+.dr.on .dh,.dr.on .dn a,.dr.on .df{opacity:1;transform:none;transition:transform .8s cubic-bezier(.5,.05,.3,1),opacity .5s ease}
+.dr.on .dh{transition-delay:.12s}
+.dr.on .dn a:nth-child(1){transition-delay:.2s}
+.dr.on .dn a:nth-child(2){transition-delay:.26s}
+.dr.on .dn a:nth-child(3){transition-delay:.32s}
+.dr.on .dn a:nth-child(4){transition-delay:.38s}
+.dr.on .dn a:nth-child(5){transition-delay:.44s}
+.dr.on .dn a:nth-child(6){transition-delay:.5s}
+.dr.on .dn a:nth-child(7){transition-delay:.56s}
+.dr.on .df{transition-delay:.5s}
+/* Le mouvement du menu reste actif même quand « réduire les animations » est coché côté système
+   (Windows « Afficher les animations » désactivé) : demande explicite, le menu doit toujours glisser. */
+@media(prefers-reduced-motion:reduce){
+  .dv{transition:opacity .32s ease!important}
+  .dv.on{transition:opacity .95s cubic-bezier(.22,.61,.36,1)!important}
+  .dr{transition:transform .6s cubic-bezier(.4,0,.2,1),opacity .32s ease,visibility 0s linear .6s!important}
+  .dr.on{transition:transform 1s cubic-bezier(.5,.05,.3,1),opacity .4s ease,visibility 0s!important}
+  .dh,.df,.dn a{transition:transform .4s cubic-bezier(.4,0,.2,1),opacity .24s ease!important}
+  .dr.on .dh,.dr.on .dn a,.dr.on .df{transition:transform .8s cubic-bezier(.5,.05,.3,1),opacity .5s ease!important}
+  .dr.on .dh{transition-delay:.12s!important}
+  .dr.on .dn a:nth-child(1){transition-delay:.2s!important}
+  .dr.on .dn a:nth-child(2){transition-delay:.26s!important}
+  .dr.on .dn a:nth-child(3){transition-delay:.32s!important}
+  .dr.on .dn a:nth-child(4){transition-delay:.38s!important}
+  .dr.on .dn a:nth-child(5){transition-delay:.44s!important}
+  .dr.on .dn a:nth-child(6){transition-delay:.5s!important}
+  .dr.on .dn a:nth-child(7){transition-delay:.56s!important}
+  .dr.on .df{transition-delay:.5s!important}
+}
 
 /* Marque « Fiable particulier » / « Fiable entreprise » à côté du logo (espaces connectés) */
 .papp .brand-pill,.eapp .brand-pill{display:inline;margin:0;padding:0;border:0;border-radius:0;background:none;color:var(--fg);font:inherit;font-size:21px;font-weight:800;letter-spacing:-.045em;line-height:1;text-transform:lowercase;white-space:nowrap}
