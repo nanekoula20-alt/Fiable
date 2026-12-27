@@ -1303,12 +1303,14 @@ footer{background:var(--ink);color:#b9c7bf;border:0;padding:56px 0 40px}
 @font-face{font-family:Telegraf;src:url(fonts/telegraf-ultralight.otf) format("opentype");font-style:normal;font-weight:200;font-display:swap}
 @font-face{font-family:Telegraf;src:url(fonts/telegraf-regular.otf) format("opentype");font-style:normal;font-weight:400;font-display:swap}
 @font-face{font-family:Telegraf;src:url(fonts/telegraf-ultrabold.otf) format("opentype");font-style:normal;font-weight:800;font-display:swap}
-/* Bouton « Inscrire mon entreprise » de l’en-tête d’accueil : Telegraf UltraBold, survol jaune doré en fondu 1 s */
-.cta{font-family:Telegraf,"Schibsted Grotesk",system-ui,sans-serif;font-weight:800;letter-spacing:0;transition:background-color 1s ease,color 1s ease,border-color 1s ease}
-.cta:hover{background:var(--y);color:var(--yt)}
-/* Le fondu du bouton reste actif même si « réduire les animations » est coché côté système. */
+/* Boutons « Inscrire mon entreprise » : noirs par défaut, survol jaune doré en fondu 1 s.
+   En-tête accueil : Telegraf UltraBold. */
+.cta{font-family:Telegraf,"Schibsted Grotesk",system-ui,sans-serif;font-weight:800;letter-spacing:0}
+.cta,#reg button,.par-cta .btn[data-act="register"]{background:#0a0a0a;color:#fff;border-color:#0a0a0a;transition:background-color 1s ease,color 1s ease,border-color 1s ease}
+.cta:hover,#reg button:hover,.par-cta .btn[data-act="register"]:hover{background:var(--y);color:var(--yt);border-color:var(--y)}
+/* Le fondu des boutons reste actif même si « réduire les animations » est coché côté système. */
 @media(prefers-reduced-motion:reduce){
-  .cta{transition:background-color 1s ease,color 1s ease,border-color 1s ease!important}
+  .cta,#reg button,.par-cta .btn[data-act="register"]{transition:background-color 1s ease,color 1s ease,border-color 1s ease!important}
 }
 /* ===== Pages dédiées : espace + connexion ===== */
 .esp-load{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--mut);font-size:14px;background:var(--bg);padding:24px;text-align:center}
