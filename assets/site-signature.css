@@ -1,0 +1,190 @@
+/* ==========================================================================
+   FIABLE — SIGNATURE DE PAGE
+   Chargée après fiable.css sur l'accueil, la connexion et l'espace ;
+   reprise par docs.html et admin.html pour le pied de page et ses halos.
+   Contient :
+   - l'effet métallique vert foncé + argenté sur le mot « Fiable » déjà
+     présent dans les pieds de page (accueil, docs, espace, admin, connexion) ;
+   - le pied de page long des pages qui n'en avaient pas (espace, admin) ;
+   - les halos d'ambiance vert foncé / argentés des pages secondaires.
+   ========================================================================== */
+@font-face{
+  font-family:Telegraf;
+  src:url(fonts/telegraf-ultrabold.otf) format("opentype");
+  font-style:normal;
+  font-weight:800;
+  font-display:swap;
+}
+
+:root{
+  --fwm-ink:#0a1612;
+  /* Métal vert foncé & argent : la couleur du mot « Fiable » des pieds de page */
+  --fwm-grad:linear-gradient(104deg,
+    #15503d 0%,#2c755d 9%,#87ae9e 19%,#dce9e2 29%,#ffffff 36%,
+    #c6d8ce 44%,#3a7f67 55%,#18503d 64%,#6d9b89 74%,#e6f0ea 84%,
+    #9ebeb0 91%,#256650 100%);
+  --fwm-glow:rgba(176,198,188,.28);
+  /* Halos des pages secondaires */
+  --amb-g1:rgba(9,76,55,.30);
+  --amb-g2:rgba(6,58,42,.22);
+  --amb-s1:rgba(158,173,166,.60);
+  --amb-s2:rgba(186,199,193,.46);
+}
+:root[data-theme="dark"]{
+  --fwm-glow:rgba(196,216,207,.22);
+  --amb-g1:rgba(20,118,86,.42);
+  --amb-g2:rgba(8,64,48,.50);
+  --amb-s1:rgba(202,216,209,.20);
+  --amb-s2:rgba(168,186,177,.15);
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --fwm-glow:rgba(196,216,207,.22);
+    --amb-g1:rgba(20,118,86,.42);
+    --amb-g2:rgba(8,64,48,.50);
+    --amb-s1:rgba(202,216,209,.20);
+    --amb-s2:rgba(168,186,177,.15);
+  }
+}
+
+/* ==========================================================================
+   EFFET VISUEL SUR LE MOT « FIABLE » DÉJÀ PRÉSENT DANS LES PIEDS DE PAGE
+   Dégradé métallique vert foncé / argent + reflet animé (sheen + glint).
+   Accueil et docs : footer .fl — Espace et admin : .fsite .fs-brand.
+   ========================================================================== */
+body[data-page="home"] footer .fl,
+footer .fl,
+.fsite .fs-brand{
+  position:relative;display:inline-block;z-index:0;
+  font-family:Telegraf,"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-weight:800;font-size:clamp(44px,6.2vw,78px);
+  line-height:.88;letter-spacing:-.05em;
+  background-image:var(--fwm-grad);background-size:190% 100%;background-position:12% 50%;
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent !important;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 10px 26px rgba(0,0,0,.40)) drop-shadow(0 1px 0 rgba(255,255,255,.10));
+  animation:fwmSheen 13s ease-in-out infinite alternate;
+}
+body[data-page="home"] footer .fl::after,
+footer .fl::after,
+.fsite .fs-brand::after{
+  content:"Fiable";position:absolute;left:0;top:0;z-index:1;
+  font:inherit;letter-spacing:inherit;line-height:inherit;
+  background-image:linear-gradient(102deg,transparent 36%,rgba(255,255,255,0) 42%,rgba(255,255,255,.82) 50%,rgba(255,255,255,0) 58%,transparent 64%);
+  background-size:260% 100%;background-repeat:no-repeat;background-position:130% 0;
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+  animation:fwmGlint 8.5s cubic-bezier(.4,.05,.25,1) infinite;
+  pointer-events:none;
+}
+@keyframes fwmSheen{0%{background-position:8% 50%}100%{background-position:92% 50%}}
+@keyframes fwmGlint{0%{background-position:130% 0}55%,100%{background-position:-30% 0}}
+
+/* ==========================================================================
+   PIED DE PAGE LONG (espace, admin) — même encre que l'accueil : #0a1612
+   ========================================================================== */
+.fsite{
+  position:relative;overflow:hidden;
+  background:var(--fwm-ink);color:#b9c7bf;border:0;
+  padding:clamp(44px,5.2vw,72px) 0 clamp(28px,3vw,40px);
+  font-family:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:14px;
+}
+.fsite .fs-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:26px 48px;align-items:end}
+.fsite .fs-tag{margin:12px 0 0;color:#93a79c !important;font-size:13px;letter-spacing:.01em}
+.fsite .fs-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px 24px;max-width:560px}
+.fsite .fs-links a{
+  padding:3px 0;color:#a9bcb2;font-size:13px;font-weight:500;text-decoration:none;
+  background:none;transition:color .2s ease;
+}
+.fsite .fs-links a:hover{color:#fff;background:none}
+.fsite .fs-copy{
+  border-top:1px solid rgba(255,255,255,.11);margin:30px 0 0;padding-top:18px;
+  font-size:12px;letter-spacing:.01em;color:#83978c !important;
+}
+@media(max-width:760px){
+  .fsite .fs-top{grid-template-columns:minmax(0,1fr);align-items:start}
+  .fsite .fs-links{justify-content:flex-start;gap:10px 20px;max-width:none}
+}
+
+/* ==========================================================================
+   CONNEXION — pied de page en encre, mot « Fiable » métallique
+   Desktop verrouillé (>= 981 px) : mot posé à droite du copyright pour ne
+   jamais déplacer la carte. Mobile / tablette : mot sous le copyright.
+   ========================================================================== */
+body[data-page="connexion"] .auth-foot{
+  position:relative;z-index:1;overflow:hidden;
+  background:var(--fwm-ink);color:#8fa398;border-top:1px solid rgba(255,255,255,.08);
+}
+body[data-page="connexion"] .auth-foot .auth-w{position:relative;z-index:1}
+body[data-page="connexion"] .auth-foot .auth-w span{color:#8fa398}
+body[data-page="connexion"] .auth-foot::after{
+  content:"Fiable";
+  position:absolute;right:clamp(18px,3vw,34px);top:50%;transform:translateY(-50%);
+  font-family:Telegraf,"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-weight:800;font-size:clamp(22px,2vw,30px);line-height:1;letter-spacing:-.05em;
+  white-space:nowrap;pointer-events:none;z-index:2;
+  background-image:var(--fwm-grad);background-size:190% 100%;background-position:12% 50%;
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 8px rgba(0,0,0,.35));
+  animation:fwmSheen 13s ease-in-out infinite alternate;
+}
+@media(max-width:980px){
+  body[data-page="connexion"] .auth-foot{display:block;padding:24px 0 0}
+  body[data-page="connexion"] .auth-foot .auth-w{padding-bottom:2px}
+  body[data-page="connexion"] .auth-foot::after{
+    position:relative;right:auto;top:auto;transform:none;display:block;
+    padding:12px 0 22px;text-align:center;
+    font-size:clamp(44px,6.2vw,78px);line-height:.88;letter-spacing:-.05em;
+    filter:drop-shadow(0 10px 26px rgba(0,0,0,.40)) drop-shadow(0 1px 0 rgba(255,255,255,.10));
+  }
+}
+
+/* ==========================================================================
+   HALOS D'AMBIANCE — taches floutées vert foncé + argentées
+   sur les pages secondaires (connexion, espace)
+   ========================================================================== */
+@keyframes fsAmb{0%{opacity:.82}100%{opacity:1}}
+body[data-page="connexion"]::before{
+  content:"";position:fixed;inset:0;height:auto;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(38% 44% at 8% 16%,var(--amb-g1),transparent 70%),
+    radial-gradient(32% 36% at 92% 18%,var(--amb-s1),transparent 72%),
+    radial-gradient(42% 44% at 86% 88%,var(--amb-g2),transparent 72%),
+    radial-gradient(28% 32% at 12% 90%,var(--amb-s2),transparent 72%);
+  animation:fsAmb 26s ease-in-out infinite alternate;
+}
+/* Espace : les halos sont peints sur .papp / .eapp (qui gardent leur fond opaque
+   var(--bg) attendu par les tests) plutôt que derrière eux. */
+body[data-page="espace"] .papp,
+body[data-page="espace"] .eapp{
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(38% 44% at 8% 16%,var(--amb-g1),transparent 70%),
+    radial-gradient(32% 36% at 92% 18%,var(--amb-s1),transparent 72%),
+    radial-gradient(42% 44% at 86% 88%,var(--amb-g2),transparent 72%),
+    radial-gradient(28% 32% at 12% 90%,var(--amb-s2),transparent 72%);
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+body[data-page="connexion"] main.auth-wrap{position:relative;z-index:1}
+
+:root[data-vt-dir] body[data-page="connexion"]::before{display:none}
+:root[data-vt-dir] body[data-page="espace"] .papp,
+:root[data-vt-dir] body[data-page="espace"] .eapp{background-image:none}
+@media(prefers-reduced-motion:reduce){
+  body[data-page="home"] footer .fl,
+  footer .fl,
+  .fsite .fs-brand,
+  body[data-page="home"] footer .fl::after,
+  footer .fl::after,
+  .fsite .fs-brand::after,
+  body[data-page="connexion"] .auth-foot::after,
+  body[data-page="connexion"]::before{animation:none !important}
+}
+@media(prefers-reduced-transparency:reduce){
+  body[data-page="connexion"]::before{display:none}
+  body[data-page="espace"] .papp,
+  body[data-page="espace"] .eapp{background-image:none}
+}

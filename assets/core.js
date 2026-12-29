@@ -69,7 +69,7 @@ function list(){
 var lEl=$("list");if(!lEl)return;
 if(usedSect().join("|")!==CHS)chips();
 var a=LIST;
-lEl.innerHTML=a.length?a.map(function(c){var m=avg(c);return '<button class="row" data-id="'+c.id+'"><div class="sc">'+(m?m.toFixed(1):"–")+'<small>'+(c.nb!=null?c.nb:c.r.length)+' avis</small></div><div><b style="display:flex;align-items:center;gap:8px">'+av(c.av,c.n,26)+'<span>'+esc(c.n)+'</span></b><span class="m">'+esc(c.s)+' – '+esc(c.v)+'</span>'+(c.ds?'<div class="m ds">'+esc(c.ds)+'</div>':'')+'<div class="st">'+(m?stars(m):"")+'</div><div style="margin-top:6px">'+badge(c)+'</div></div></button>'}).join("")+(TOTAL>a.length?'<button class="o" id="more" style="width:100%;margin-top:16px">Voir plus ('+(TOTAL-a.length)+')</button>':""):'<div class="fres"><p class="m">Aucune entreprise trouvée. Inscrivez-la ci-dessous pour recevoir ses premiers avis.</p></div>'}
+lEl.innerHTML=a.length?a.map(function(c){var m=avg(c);return '<button class="row" data-id="'+c.id+'"><div class="sc">'+(m?m.toFixed(1):"–")+'<small>'+(c.nb!=null?c.nb:c.r.length)+' avis</small></div><div><b style="display:flex;align-items:center;gap:8px">'+av(c.av,c.n,26)+'<span class="rnw"><span class="rnm">'+esc(c.n)+'</span>'+badge(c)+'</span></b><span class="m">'+esc(c.s)+' – '+esc(c.v)+'</span>'+(c.ds?'<div class="m ds">'+esc(c.ds)+'</div>':'')+'<div class="st">'+(m?stars(m):"")+'</div></div></button>'}).join("")+(TOTAL>a.length?'<button class="o" id="more" style="width:100%;margin-top:16px">Voir plus ('+(TOTAL-a.length)+')</button>':""):'<div class="fres"><p class="m">Aucune entreprise trouvée. Inscrivez-la ci-dessous pour recevoir ses premiers avis.</p></div>'}
 function open(id){
 var c=D.filter(function(x){return x.id===id})[0],m=avg(c);
 $("sh").innerHTML='<div style="position:relative"><div class="cvr"'+bg(c.cv||dcv(c.s))+'>'+(!c.cv&&dcv(c.s)?'<span class="ill">Image d’illustration</span>':'')+'</div><button class="o ibtn" id="x" aria-label="Fermer" title="Fermer" style="position:absolute;top:8px;right:8px;background:var(--bg)"><svg class="bico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="apr">'+av(c.av,c.n,72)+'</div><h2 style="margin-top:8px">'+esc(c.n)+'</h2><p class="m">'+esc(c.s)+' – '+esc(c.v)+' '+badge(c)+'</p><p><span class="st">'+(m?stars(m):"")+'</span> <b>'+(m?'<span data-cu="'+m.toFixed(1)+'">'+m.toFixed(1)+'</span> sur 5':"Pas encore d’avis")+'</b></p>'
@@ -112,10 +112,19 @@ if($("mb"))$("mb").onclick=function(){dopen(true)};
 if($("dx"))$("dx").onclick=function(){dopen(false)};
 if(dv)dv.onclick=function(){dopen(false)};
 if(dr)dr.querySelectorAll(".dn a").forEach(function(a){a.addEventListener("click",function(){dopen(false)})});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(dr&&dr.classList.contains("on"))dopen(false);if(PAGE!=="connexion"&&$("mo"))$("mo").classList.remove("on")}});
+document.addEventListener("keydown",function(e){
+  var on=!!(dr&&dr.classList.contains("on"));
+  if(e.key==="Escape"){if(on)dopen(false);if(PAGE!=="connexion"&&$("mo"))$("mo").classList.remove("on");return}
+  if(e.key!=="Tab"||!on)return;
+  var f=Array.prototype.slice.call(dr.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(function(el){return el.getClientRects().length>0});
+  if(!f.length){e.preventDefault();return}
+  var first=f[0],last=f[f.length-1],a=document.activeElement;
+  if(e.shiftKey){if(a===first||!dr.contains(a)){e.preventDefault();last.focus()}}
+  else if(a===last||!dr.contains(a)){e.preventDefault();first.focus()}
+});
 var ME=null,AU={tab:"in",type:"ent",ch:"mail",step:1,n:"",p:"",s:SECT[0],v:"",cid:0};
 function mc(){return D.filter(function(x){return x.id===ME.cid})[0]}
-function ACC(){var c=document.querySelector(".cta"),n=document.querySelector('.dn a[href="#inscrire"]'),z=$("inscrire");var k=newCount(),pl=k?' <span class="np" aria-label="'+k+' nouveautés">'+k+'</span>':'';var accEl=$("acc");if(accEl)accEl.innerHTML=ME?"Mon espace"+pl:"Se connecter";if(c){c.innerHTML=ME?"Mon espace"+pl:"Inscrire mon entreprise";c.setAttribute("href",ME?"espace.html":"#inscrire")}if(n)n.style.display=ME?"none":"";if(z)z.style.display=ME?"none":""}
+function ACC(){var c=document.querySelector(".cta"),n=document.querySelector('.dn a[href="#inscrire"]'),z=$("inscrire");var k=newCount(),pl=k?' <span class="np" aria-label="'+k+' nouveautés">'+k+'</span>':'';var accEl=$("acc");if(accEl)accEl.innerHTML=ME?"Mon espace"+pl:"Se connecter";var hl=document.querySelector(".hlogin");if(hl){hl.style.display=ME?"none":"";if(!ME)hl.setAttribute("href","connexion.html")}if(c){c.innerHTML=ME?"Mon espace"+pl:"Inscrire mon entreprise";c.setAttribute("href",ME?"espace.html":"#inscrire")}if(n)n.style.display=ME?"none":"";if(z)z.style.display=ME?"none":""}
 function myspace(first){var mine=[];D.forEach(function(c){c.r.forEach(function(x,i){if(x[4]===ME.uid)mine.push([c,i,x])})});
 var h='<h1 style="font-size:clamp(26px,6vw,36px);margin:22px 0 8px">Mon espace</h1><p class="m" style="margin:0">Compte particulier vérifié par e-mail ou WhatsApp.</p>'+uedit()+inbox()+'<div class="idc"><span class="m">Mon identifiant Fiable</span><b>'+ME.uid+'</b><span class="m">Il prouve que votre compte existe. Il ne montre ni votre nom ni vos coordonnées.</span></div><h3 style="margin:26px 0 4px">Mes avis ('+mine.length+')</h3>'+(mine.length?mine.map(function(t){var c=t[0],x=t[2];return '<div class="rv"><b>'+esc(c.n)+'</b> <span class="st">'+stars(x[1])+'</span><br>'+esc(x[2])+(x[3]?(x[8]==="public"?'<div class="m" style="margin-top:6px;padding-left:10px;border-left:3px solid var(--y)"><b>Réponse publique de l’entreprise :</b> '+esc(x[3])+'</div>':'<div class="m" style="margin-top:6px;padding-left:10px;border-left:3px solid var(--g)"><b>Réponse de l’entreprise :</b> '+esc(x[3])+'</div>'):'')+'<div style="margin-top:8px"><button class="o" data-del="'+c.id+':'+t[1]+'" style="padding:5px 12px;font-size:13px">Supprimer mon avis</button></div></div>'}).join(""):'<p class="m">Vous n’avez pas encore publié d’avis. Trouvez une entreprise dans l’annuaire et partagez votre expérience.</p>')+'<h3 style="margin:26px 0 4px">Ce que vous pouvez faire</h3>'+[["Noter une entreprise et commenter",1],["Modifier ou supprimer vos propres avis",1],["Signaler un avis ou une entreprise suspecte",1],["Répondre aux avis et voir des statistiques",0]].map(function(t){return '<div class="lk"><span>'+t[0]+'</span>'+(t[1]?'<span class="tg" style="background:var(--g);color:var(--gt)">Oui</span>':'<span class="tg">Réservé aux entreprises</span>')+'</div>'}).join("");
 $("pc").innerHTML=h+acct();$("pg").classList.add("on");document.body.style.overflow="hidden";if(first)$("pg").scrollTop=0}
@@ -238,4 +247,28 @@ document.addEventListener("click",function(e){
   goHash(h);
 });
 try{window.addEventListener("wheel",stopSec,{passive:true});window.addEventListener("touchstart",stopSec,{passive:true});window.addEventListener("keydown",function(e){if(/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key))stopSec()})}catch(e){}
+(function(){
+  if(PAGE!=="home")return;
+  var hd=document.querySelector("header"),links=[].slice.call(document.querySelectorAll(".hnav a[href^='#']"));
+  if(!hd)return;
+  var raf=0;
+  function paint(){
+    raf=0;
+    var y=window.pageYOffset||document.documentElement.scrollTop||0;
+    hd.classList.toggle("scrolled",y>8);
+    if(!links.length)return;
+    var cur="",doc=document.documentElement;
+    if(y>0&&Math.ceil(y+window.innerHeight)>=doc.scrollHeight-2)cur=links[links.length-1].getAttribute("href")||"";
+    else links.forEach(function(a){
+      var h=a.getAttribute("href")||"",z=h.charAt(0)==="#"&&document.getElementById(h.slice(1));
+      if(z&&z.getBoundingClientRect().top<=140)cur=h;
+    });
+    links.forEach(function(a){if(a.getAttribute("href")===cur)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")});
+  }
+  function onScroll(){if(!raf)raf=requestAnimationFrame(paint)}
+  window.addEventListener("scroll",onScroll,{passive:true});
+  window.addEventListener("resize",onScroll,{passive:true});
+  paint();
+})();
+var hlEl=document.querySelector(".hlogin");if(hlEl)hlEl.addEventListener("click",function(e){e.preventDefault();location.href=ME?"espace.html":connexionURL("espace.html")});
 chips();list();
