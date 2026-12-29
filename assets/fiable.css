@@ -3046,3 +3046,121 @@ body[data-page="home"] #tarifs .pl button:focus-visible{
   body[data-page="home"] #tarifs .pl button::after{display:none}
 }
 
+
+/* ==========================================================================
+   FIABLE — MOUVEMENT LENT (natif, sans dépendance)
+   Couche additive, limitée à l'accueil : en-tête (intro rideau, compression
+   au défilement, voile de verre), indicateur de section glissant, cartes de
+   l'annuaire (élévation + reflet), boutons (étirement, halo, respiration),
+   et panneau discret « Slow-mo » (×0.50 à ×1.00, mémorisé).
+   Le moteur JS est optionnel : sans JS (ou si « réduire les animations » est
+   actif), rien de tout cela n'est créé et le site reste exactement identique.
+   Aucune règle ici ne touche la section de vérification d'identifiant.
+   ========================================================================== */
+
+/* ---------- En-tête : voile de verre qui s'opacifie au défilement ---------- */
+body[data-page="home"] .m-hglass{
+  position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;
+  background:var(--bg);will-change:auto;
+}
+body[data-page="home"] header > .w{position:relative;z-index:1;transform-origin:50% 0}
+
+/* ---------- Indicateur de section glissant (remplace le point doré) ---------- */
+body[data-page="home"] .hnav.m-has-ind{position:relative}
+body[data-page="home"] .hnav.m-has-ind a[aria-current]::after{display:none}
+body[data-page="home"] .hnav .m-ind{
+  position:absolute;left:0;top:0;width:4px;height:4px;border-radius:999px;
+  background:var(--gold-title,#c99a1e);opacity:0;pointer-events:none;z-index:2;
+  transform-origin:50% 50%;will-change:auto;
+}
+
+/* ---------- Boutons : calque de texte mobile + halo (opacité animée) ---------- */
+body[data-page="home"] .m-fx{position:relative;isolation:isolate}
+body[data-page="home"] .m-fx > .m-btn-in{
+  position:relative;z-index:2;display:inline-block;will-change:auto;
+  pointer-events:none;
+}
+body[data-page="home"] .m-fx > .m-halo{
+  position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;
+  opacity:0;will-change:auto;
+  background:radial-gradient(120% 150% at 50% 120%,rgba(212,166,42,.22),rgba(212,166,42,0) 62%);
+  box-shadow:0 0 0 1px rgba(201,154,30,.34),0 18px 32px -16px rgba(201,154,30,.50);
+}
+
+/* ---------- Cartes de l'annuaire : reflet qui traverse ---------- */
+body[data-page="home"] .row.m-card{isolation:isolate}
+body[data-page="home"] .row .m-sheen{
+  position:absolute;inset:0;z-index:-1;border-radius:inherit;overflow:hidden;
+  pointer-events:none;will-change:auto;
+}
+body[data-page="home"] .row .m-sheen i{
+  position:absolute;top:-15%;bottom:-15%;left:0;width:42%;display:block;
+  background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.24) 50%,rgba(255,255,255,0));
+  transform:translate3d(-160%,0,0) skewX(-12deg);
+}
+
+/* ---------- Panneau « Slow-mo » discret, en bas à droite ---------- */
+.m-slow{
+  position:fixed;right:clamp(12px,2vw,22px);bottom:clamp(12px,2vw,22px);z-index:14;
+  font-family:var(--ff,system-ui,sans-serif);color:var(--fg,#0a1612);
+  -webkit-tap-highlight-color:transparent;
+}
+.m-slow-btn{
+  display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 13px 0 11px;
+  border-radius:999px;border:1px solid var(--line,rgba(10,22,18,.14));
+  background:var(--bg,#f9f8f4);color:var(--fg,#0a1612);
+  font:600 12px/1 var(--ff,system-ui,sans-serif);letter-spacing:.01em;cursor:pointer;
+  box-shadow:0 10px 24px -16px rgba(6,30,22,.45);
+}
+.m-slow-btn:hover{border-color:color-mix(in srgb,var(--fg,#0a1612) 26%,var(--line,rgba(10,22,18,.14)))}
+.m-slow-btn:focus-visible{outline:2px solid var(--y,#d4a62a);outline-offset:3px}
+.m-slow-btn b{color:var(--gold-title,var(--y,#c99a1e));font-weight:700;font-size:12.5px;font-variant-numeric:tabular-nums}
+.m-slow-dot{width:6px;height:6px;border-radius:50%;flex:none;background:var(--gold-title,var(--y,#c99a1e))}
+.m-slow-panel{
+  position:absolute;right:0;bottom:calc(100% + 10px);width:min(272px,calc(100vw - 24px));
+  box-sizing:border-box;padding:16px;border-radius:20px;
+  border:1px solid var(--line,rgba(10,22,18,.14));
+  background:var(--bg,#f9f8f4);color:var(--fg,#0a1612);
+  box-shadow:0 24px 48px -24px rgba(6,30,22,.5),inset 0 1px 0 rgba(255,255,255,.5);
+}
+.m-slow-panel[hidden]{display:none !important}
+.m-slow-head{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;font-weight:700;letter-spacing:.02em}
+.m-slow-head [data-slow-val]{color:var(--gold-title,var(--y,#c99a1e));font-weight:700;font-variant-numeric:tabular-nums}
+.m-slow-help{margin:8px 0 12px;font-size:12px;line-height:1.5;color:var(--mut,#5b6b63)}
+.m-slow-range{
+  -webkit-appearance:none;appearance:none;display:block;width:100%;height:22px;margin:0;
+  background:transparent;cursor:pointer;
+}
+.m-slow-range:focus-visible{outline:2px solid var(--y,#d4a62a);outline-offset:3px;border-radius:8px}
+.m-slow-range::-webkit-slider-runnable-track{
+  height:4px;border-radius:999px;
+  background:linear-gradient(90deg,var(--gold-title,#c99a1e) var(--m-fill,100%),color-mix(in srgb,var(--fg,#0a1612) 16%,transparent) var(--m-fill,100%));
+}
+.m-slow-range::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:16px;height:16px;margin-top:-6px;
+  border-radius:50%;background:var(--gold-title,#c99a1e);border:2px solid var(--bg,#f9f8f4);
+  box-shadow:0 2px 6px -1px rgba(6,30,22,.4);
+}
+.m-slow-range::-moz-range-track{height:4px;border-radius:999px;background:color-mix(in srgb,var(--fg,#0a1612) 16%,transparent)}
+.m-slow-range::-moz-range-progress{height:4px;border-radius:999px;background:var(--gold-title,#c99a1e)}
+.m-slow-range::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--gold-title,#c99a1e);border:2px solid var(--bg,#f9f8f4)}
+.m-slow-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.m-slow-presets button{
+  height:32px;border-radius:999px;border:1px solid var(--line,rgba(10,22,18,.14));
+  background:transparent;color:var(--fg,#0a1612);
+  font:600 12px/1 var(--ff,system-ui,sans-serif);cursor:pointer;
+}
+.m-slow-presets button:hover{border-color:color-mix(in srgb,var(--fg,#0a1612) 28%,var(--line,rgba(10,22,18,.14)))}
+.m-slow-presets button.is-on{background:var(--fg,#0a1612);color:var(--bg,#f9f8f4);border-color:var(--fg,#0a1612)}
+.m-slow-presets button:focus-visible{outline:2px solid var(--y,#d4a62a);outline-offset:2px}
+
+/* Mouvement réduit : rien de ce qui précède ne doit rester visible. */
+@media(prefers-reduced-motion:reduce){
+  .m-slow,.m-ind,.m-halo,.m-sheen{display:none !important}
+  body[data-page="home"] .hnav.m-has-ind a[aria-current]::after{display:block}
+}
+/* Transparence réduite : les surfaces du panneau restent opaques (pas de flou de toute façon). */
+@media(prefers-reduced-transparency:reduce){
+  .m-slow-btn,.m-slow-panel{background:var(--bg,#f9f8f4)}
+}
+

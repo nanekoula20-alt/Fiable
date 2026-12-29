@@ -272,3 +272,778 @@ try{window.addEventListener("wheel",stopSec,{passive:true});window.addEventListe
 })();
 var hlEl=document.querySelector(".hlogin");if(hlEl)hlEl.addEventListener("click",function(e){e.preventDefault();location.href=ME?"espace.html":connexionURL("espace.html")});
 chips();list();
+
+/* ===== FIABLE — mouvement lent (natif) ===== */
+/* ==========================================================================
+   FIABLE — MOUVEMENT LENT (natif : WAAPI + rAF, aucune dépendance, zéro
+   téléchargement). Appliqué à l'accueil uniquement.
+   --------------------------------------------------------------------------
+   GLOBAL_SLOWMO_SCALE (0,50 à 1,00) : 1,00 = vitesses de référence, déjà
+   lentes (intro en-tête 1,4 s ; héros ~2 s ; boutons 1,4 s puis sortie
+   0,95 s ; cartes 1,3 s puis sortie 0,9 s). 0,50 = tout est deux fois plus
+   lent. Réglable par le panneau discret « Slow-mo » (touche S), mémorisé
+   dans localStorage (« fiable-slowmo »).
+   Tout est animé en transform / opacity ; will-change n'est posé que pendant
+   l'activité ; prefers-reduced-motion coupe entièrement le moteur.
+   ========================================================================== */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  if (!document.body || document.body.getAttribute('data-page') !== 'home') return;
+  var mqReduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  if (mqReduce && mqReduce.matches) return;
+  if (!window.Element || !Element.prototype || !Element.prototype.animate) return;
+
+  /* ------------------------------------------------------------ constantes */
+  var SLOWMO_DEFAULT = 1, SLOWMO_MIN = 0.5, SLOWMO_MAX = 1;
+  var slowmo = SLOWMO_DEFAULT;
+  try {
+    var saved = parseFloat(localStorage.getItem('fiable-slowmo'));
+    if (isFinite(saved) && saved >= SLOWMO_MIN && saved <= SLOWMO_MAX) slowmo = Math.round(saved * 100) / 100;
+  } catch (e) {}
+
+  var EASE_CURTAIN = 'cubic-bezier(0.16, 1, 0.3, 1)';
+  var EASE_STRETCH = 'cubic-bezier(0.22, 1, 0.36, 1)';
+  var EASE_OUT = 'cubic-bezier(0.33, 1, 0.68, 1)';
+
+  var off = false;
+  var live = [];
+  var touchAt = 0;
+  try { window.addEventListener('touchstart', function () { touchAt = Date.now(); }, { passive: true }); } catch (e) {}
+  function recentTouch() { return Date.now() - touchAt < 700; }
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function px(n) { return (Math.round(n * 100) / 100) + 'px'; }
+
+  /* --------------------------------------------------- suivi des animations */
+  function track(a) {
+    if (!a) return a;
+    live.push(a);
+    var drop = function () { var i = live.indexOf(a); if (i >= 0) live.splice(i, 1); };
+    try { a.addEventListener('finish', drop); a.addEventListener('cancel', drop); } catch (e) {}
+    try { a.playbackRate = slowmo; } catch (e) {}
+    return a;
+  }
+  function anim(el, kf, opt) {
+    if (off || !el || !el.animate) return null;
+    opt = opt || {};
+    if (!opt.easing) opt.easing = 'linear';
+    try { return track(el.animate(kf, opt)); } catch (e) { return null; }
+  }
+  function stop(a) { if (a) { try { a.cancel(); } catch (e) {} } return null; }
+  function computedTransform(el) {
+    try {
+      var t = getComputedStyle(el).transform;
+      return (t && t !== 'none') ? t : '';
+    } catch (e) { return ''; }
+  }
+  function directChild(el, cls) {
+    for (var n = el.firstChild; n; n = n.nextSibling) {
+      if (n.nodeType === 1 && n.classList && n.classList.contains(cls)) return n;
+    }
+    return null;
+  }
+
+  /* ============================================================ Slow-mo UI */
+  var tuner = document.createElement('div');
+  tuner.className = 'm-slow';
+  tuner.id = 'mSlow';
+  tuner.innerHTML =
+    '<button type="button" class="m-slow-btn" id="mSlowBtn" aria-expanded="false" aria-controls="mSlowPanel" aria-keyshortcuts="S" title="Mouvement lent (touche S)">' +
+      '<span class="m-slow-dot" aria-hidden="true"></span>Slow-mo <b data-slow-val>×1.00</b>' +
+    '</button>' +
+    '<div class="m-slow-panel" id="mSlowPanel" role="dialog" aria-label="Réglage du mouvement lent" aria-hidden="true" hidden>' +
+      '<div class="m-slow-head"><span>Mouvement lent</span><span data-slow-val>×1.00</span></div>' +
+      '<p class="m-slow-help">Ralentit les transitions du site. ×0.50 = deux fois plus lent.</p>' +
+      '<input type="range" class="m-slow-range" id="mSlowRange" min="0.5" max="1" step="0.05" value="1" aria-label="Échelle du mouvement lent">' +
+      '<div class="m-slow-presets">' +
+        '<button type="button" data-preset="0.5" aria-pressed="false">×0.50</button>' +
+        '<button type="button" data-preset="0.75" aria-pressed="false">×0.75</button>' +
+        '<button type="button" data-preset="1" aria-pressed="false">×1.00</button>' +
+      '</div>' +
+    '</div>';
+  try { document.body.appendChild(tuner); } catch (e) {}
+  var slowBtn = tuner.querySelector('#mSlowBtn');
+  var slowPanel = tuner.querySelector('#mSlowPanel');
+  var slowRange = tuner.querySelector('#mSlowRange');
+  var slowLabels = Array.prototype.slice.call(tuner.querySelectorAll('[data-slow-val]'));
+  var slowPresets = Array.prototype.slice.call(tuner.querySelectorAll('[data-preset]'));
+  try { slowPanel.inert = true; } catch (e) {}
+
+  function applySlowmo(value, persist) {
+    var v = Math.round(clamp(Number(value), SLOWMO_MIN, SLOWMO_MAX) * 100) / 100;
+    if (!isFinite(v)) return;
+    slowmo = v;
+    for (var i = 0; i < live.length; i++) { try { live[i].playbackRate = v; } catch (e) {} }
+    slowLabels.forEach(function (el) { el.textContent = '×' + v.toFixed(2); });
+    if (slowRange) {
+      slowRange.value = String(v);
+      var fill = ((v - SLOWMO_MIN) / (SLOWMO_MAX - SLOWMO_MIN) * 100).toFixed(1) + '%';
+      try { slowRange.style.setProperty('--m-fill', fill); } catch (e) {}
+    }
+    slowPresets.forEach(function (btn) {
+      var on = Math.abs(parseFloat(btn.getAttribute('data-preset')) - v) < 0.005;
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (persist) { try { localStorage.setItem('fiable-slowmo', String(v)); } catch (e) {} }
+  }
+
+  var panelOpen = false, panelAnim = null;
+  function setPanel(open) {
+    if (panelOpen === open) return;
+    panelOpen = open;
+    tuner.classList.toggle('is-open', open);
+    slowBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) {
+      stop(panelAnim); panelAnim = null;
+      slowPanel.hidden = false;
+      slowPanel.setAttribute('aria-hidden', 'false');
+      try { slowPanel.inert = false; } catch (e) {}
+      slowPanel.style.willChange = 'transform, opacity';
+      var op = anim(slowPanel, [
+        { opacity: 0, transform: 'translate3d(0, 10px, 0)' },
+        { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+      ], { duration: 600, easing: EASE_STRETCH, fill: 'forwards' });
+      panelAnim = op;
+      if (op) op.addEventListener('finish', function () { if (panelAnim === op) slowPanel.style.willChange = ''; });
+      else slowPanel.style.willChange = '';
+    } else {
+      var fromT = computedTransform(slowPanel) || 'translate3d(0, 0, 0)';
+      var fromO = parseFloat(getComputedStyle(slowPanel).opacity);
+      if (!isFinite(fromO)) fromO = 1;
+      stop(panelAnim); panelAnim = null;
+      slowPanel.style.willChange = 'transform, opacity';
+      var cl = anim(slowPanel, [
+        { opacity: fromO, transform: fromT },
+        { opacity: 0, transform: 'translate3d(0, 10px, 0)' }
+      ], { duration: 400, easing: EASE_OUT, fill: 'forwards' });
+      panelAnim = cl;
+      var finishClose = function (ref) {
+        if (panelAnim !== ref || panelOpen) return;
+        slowPanel.hidden = true;
+        slowPanel.setAttribute('aria-hidden', 'true');
+        try { slowPanel.inert = true; } catch (e) {}
+        slowPanel.style.willChange = '';
+        slowPanel.style.opacity = '';
+        slowPanel.style.transform = '';
+        stop(ref); panelAnim = null;
+      };
+      if (cl) cl.addEventListener('finish', function () { finishClose(cl); });
+      else finishClose(null);
+    }
+  }
+
+  slowBtn.addEventListener('click', function () { setPanel(!panelOpen); });
+  if (slowRange) slowRange.addEventListener('input', function () { applySlowmo(slowRange.value, true); });
+  slowPresets.forEach(function (btn) {
+    btn.addEventListener('click', function () { applySlowmo(btn.getAttribute('data-preset'), true); });
+  });
+  document.addEventListener('pointerdown', function (e) {
+    if (panelOpen && tuner && !tuner.contains(e.target)) setPanel(false);
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (off) return;
+    var t = e.target, tag = t && t.tagName ? t.tagName.toLowerCase() : '';
+    var typing = tag === 'input' || tag === 'textarea' || tag === 'select' || (t && t.isContentEditable);
+    if (e.key === 'Escape' && panelOpen) {
+      setPanel(false);
+      try { slowBtn.focus(); } catch (err) {}
+      return;
+    }
+    if (!typing && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 's' || e.key === 'S')) {
+      if (e.repeat) return;
+      e.preventDefault();
+      setPanel(!panelOpen);
+    }
+  });
+  applySlowmo(slowmo, false);
+
+  /* ====================================================== En-tête & héros */
+  var header = document.querySelector('header');
+  var headerW = header ? header.querySelector('.w') : null;
+  var glass = null;
+  if (header) {
+    glass = document.createElement('div');
+    glass.className = 'm-hglass';
+    glass.setAttribute('aria-hidden', 'true');
+    header.insertBefore(glass, header.firstChild);
+  }
+
+  /* Intro « rideau » de l'en-tête : ~1,4 s au total, easeCurtain, en décalage. */
+  if (headerW) {
+    Array.prototype.slice.call(headerW.children).forEach(function (el, i) {
+      anim(el, [
+        { opacity: 0, transform: 'translate3d(0, -14px, 0)' },
+        { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+      ], { duration: 1050, delay: 60 + i * 80, easing: EASE_CURTAIN, fill: 'backwards' });
+    });
+  }
+
+  var heroCopy = document.querySelector('.hero2 .hg > div:first-child');
+  var heroPnl = document.querySelector('.hero2 .pnl');
+
+  /* Intro du héros : décalage doux (la fiche arrive après le titre). */
+  (function () {
+    var h1 = document.querySelector('.hero2 h1');
+    var lead = document.querySelector('.hero2 .lead');
+    var sr = document.querySelector('.hero2 .sr');
+    var alt = document.querySelector('.hero2 .alt');
+    var items = [[h1, 150, 0], [lead, 250, 0], [sr, 340, 0], [alt, 430, 0], [heroPnl, 360, 1]];
+    items.forEach(function (it) {
+      var el = it[0];
+      if (!el) return;
+      var soft = it[2];
+      anim(el, [
+        { opacity: 0, transform: 'translate3d(0, 26px, 0)' + (soft ? ' scale(0.972)' : '') },
+        { opacity: 1, transform: 'translate3d(0, 0, 0)' + (soft ? ' scale(1)' : '') }
+      ], { duration: soft ? 1500 : 1150, delay: it[1], easing: EASE_CURTAIN, fill: 'backwards' });
+    });
+  })();
+
+  /* Défilement amorti : compression de l'en-tête (scaleY 0,955) + voile de
+     verre + parallaxe retenue du héros. La boucle s'arrête dès que tout est
+     posé (aucun rAF permanent) et will-change est libéré. */
+  var sc = { p: 0, pt: 0, y: 0, yt: 0, raf: 0, last: 0, wc: false };
+
+  function applyScroll() {
+    var p = sc.p, y = sc.y;
+    if (headerW) headerW.style.transform = p > 0.0004 ? 'scaleY(' + (1 - 0.045 * p).toFixed(4) + ')' : '';
+    if (glass) glass.style.opacity = p > 0.0004 ? (0.62 * p).toFixed(3) : '';
+    if (heroPnl) heroPnl.style.transform = y > 0.05 ? 'translate3d(0,' + px(y * 0.055) + ',0) scale(' + (1 + y * 0.000038).toFixed(5) + ')' : '';
+    if (heroCopy) heroCopy.style.transform = y > 0.05 ? 'translate3d(0,' + px(-y * 0.02) + ',0)' : '';
+  }
+  function setScrollWc(on) {
+    on = !!on;
+    if (sc.wc === on) return;
+    sc.wc = on;
+    if (headerW) headerW.style.willChange = on ? 'transform' : '';
+    if (glass) glass.style.willChange = on ? 'opacity' : '';
+    if (heroPnl) heroPnl.style.willChange = on ? 'transform' : '';
+    if (heroCopy) heroCopy.style.willChange = on ? 'transform' : '';
+  }
+  function scrollFrame(ts) {
+    sc.raf = 0;
+    if (off) return;
+    if (!sc.last) sc.last = ts;
+    var dt = Math.min(64, Math.max(0, ts - sc.last)) / 1000;
+    sc.last = ts;
+    var tau = 0.13 / Math.max(0.25, slowmo);
+    var k = 1 - Math.exp(-dt / tau);
+    sc.p += (sc.pt - sc.p) * k;
+    sc.y += (sc.yt - sc.y) * k;
+    if (Math.abs(sc.pt - sc.p) < 0.0006) sc.p = sc.pt;
+    if (Math.abs(sc.yt - sc.y) < 0.06) sc.y = sc.yt;
+    applyScroll();
+    if (Math.abs(sc.pt - sc.p) > 0.0001 || Math.abs(sc.yt - sc.y) > 0.02) {
+      sc.raf = requestAnimationFrame(scrollFrame);
+    } else {
+      sc.last = 0;
+      setScrollWc(false);
+    }
+  }
+  function readScroll() {
+    var y = window.pageYOffset || root.scrollTop || 0;
+    sc.yt = clamp(y, 0, 1000);
+    sc.pt = clamp((y - 4) / 110, 0, 1);
+  }
+  function kickScroll(instant) {
+    if (off) return;
+    readScroll();
+    if (instant) {
+      sc.p = sc.pt; sc.y = sc.yt;
+      setScrollWc(false);
+      applyScroll();
+      return;
+    }
+    var busy = sc.raf || Math.abs(sc.pt - sc.p) > 0.0001 || Math.abs(sc.yt - sc.y) > 0.02;
+    if (!busy) return;
+    setScrollWc(true);
+    if (!sc.raf) { sc.last = 0; sc.raf = requestAnimationFrame(scrollFrame); }
+  }
+  kickScroll(true);
+  window.addEventListener('scroll', function () { kickScroll(false); }, { passive: true });
+  window.addEventListener('resize', function () { kickScroll(false); }, { passive: true });
+
+  /* ================================================ Indicateur de section */
+  var nav = document.querySelector('.hnav');
+  var ind = null, indX = 0, indY = 0, indShown = false, indAnim = null, indRaf = 0, indInit = false;
+
+  function indTarget() {
+    if (!nav) return null;
+    var a = nav.querySelector('a[aria-current]');
+    if (!a) return null;
+    if (getComputedStyle(nav).display === 'none') return null;
+    if (nav.getBoundingClientRect().width < 10) return null;
+    /* Coordonnées de mise en page (insensibles à la compression scaleY de l'en-tête). */
+    if (!a.offsetWidth) return null;
+    return { x: a.offsetLeft + a.offsetWidth / 2 - 2, y: a.offsetTop + a.offsetHeight - 6 };
+  }
+  function hideInd(instant) {
+    if (!ind) return;
+    stop(indAnim); indAnim = null;
+    ind.style.willChange = '';
+    var was = indShown; indShown = false;
+    if (!was || instant || off) { ind.style.opacity = '0'; return; }
+    var fromO = parseFloat(getComputedStyle(ind).opacity);
+    if (!isFinite(fromO)) fromO = 1;
+    var fromT = computedTransform(ind) || ('translate3d(' + px(indX) + ',' + px(indY) + ',0)');
+    var toT = 'translate3d(' + px(indX) + ',' + px(indY) + ',0)';
+    ind.style.opacity = '0';
+    ind.style.transform = toT;
+    ind.style.willChange = 'opacity, transform';
+    var a = anim(ind, [{ opacity: fromO, transform: fromT }, { opacity: 0, transform: toT }], { duration: 380, easing: EASE_OUT });
+    indAnim = a;
+    if (a) a.addEventListener('finish', function () { if (indAnim === a) { indAnim = null; ind.style.willChange = ''; } });
+    else ind.style.willChange = '';
+  }
+  function syncInd(instant) {
+    if (!ind || off) return;
+    var t = indTarget();
+    if (!t) { hideInd(instant); return; }
+    var tx = t.x, ty = t.y;
+    if (!indShown) {
+      var animateIn = !instant && indInit;
+      indShown = true; indX = tx; indY = ty; indInit = true;
+      stop(indAnim); indAnim = null;
+      ind.style.transform = 'translate3d(' + px(tx) + ',' + px(ty) + ',0)';
+      ind.style.opacity = '1';
+      ind.style.willChange = '';
+      if (!animateIn) return;
+      ind.style.willChange = 'transform, opacity';
+      var a = anim(ind, [
+        { opacity: 0, transform: 'translate3d(' + px(tx) + ',' + px(ty) + ',0) scaleX(0.4)' },
+        { opacity: 1, transform: 'translate3d(' + px(tx) + ',' + px(ty) + ',0) scaleX(1)' }
+      ], { duration: 720, easing: EASE_STRETCH });
+      indAnim = a;
+      if (a) a.addEventListener('finish', function () { if (indAnim === a) { indAnim = null; ind.style.willChange = ''; } });
+      else ind.style.willChange = '';
+      return;
+    }
+    if (Math.abs(tx - indX) < 0.5 && Math.abs(ty - indY) < 0.5) return;
+    var x0 = indX, y0 = indY;
+    indX = tx; indY = ty;
+    /* Départ depuis la position réellement affichée (utile si un défilement rapide
+       retargette l'indicateur en plein glissement : aucun saut, l'étirement continue). */
+    var curT = 'translate3d(' + px(x0) + ',' + px(y0) + ',0) scaleX(1)';
+    var rawT = computedTransform(ind);
+    if (rawT) {
+      try {
+        var mT = new DOMMatrixReadOnly(rawT);
+        if (Math.abs(mT.b) < 1e-6 && Math.abs(mT.c) < 1e-6 && Math.abs(mT.d - 1) < 1e-6) {
+          curT = 'translate3d(' + px(mT.e) + ',' + px(mT.f) + ',0) scaleX(' + (Math.round(mT.a * 10000) / 10000) + ')';
+        } else {
+          curT = rawT;
+        }
+      } catch (e) { curT = rawT; }
+    }
+    stop(indAnim); indAnim = null;
+    ind.style.transform = 'translate3d(' + px(tx) + ',' + px(ty) + ',0)';
+    ind.style.opacity = '1';
+    ind.style.willChange = '';
+    if (instant || off) return;
+    ind.style.willChange = 'transform';
+    var mx = (x0 + tx) / 2, my = (y0 + ty) / 2;
+    var mv = anim(ind, [
+      { transform: curT, offset: 0 },
+      { transform: 'translate3d(' + px(mx) + ',' + px(my) + ',0) scaleX(2.1)', offset: 0.48 },
+      { transform: 'translate3d(' + px(tx) + ',' + px(ty) + ',0) scaleX(1)', offset: 1 }
+    ], { duration: 1050, easing: EASE_STRETCH });
+    indAnim = mv;
+    if (mv) mv.addEventListener('finish', function () { if (indAnim === mv) { indAnim = null; ind.style.willChange = ''; } });
+    else ind.style.willChange = '';
+  }
+  function scheduleInd() {
+    if (indRaf || off) return;
+    indRaf = requestAnimationFrame(function () { indRaf = 0; syncInd(false); });
+  }
+  if (nav) {
+    ind = document.createElement('span');
+    ind.className = 'm-ind';
+    ind.setAttribute('aria-hidden', 'true');
+    ind.style.opacity = '0';
+    nav.appendChild(ind);
+    nav.classList.add('m-has-ind');
+    syncInd(true);
+    indInit = true;
+    try {
+      var mo = new MutationObserver(function () { scheduleInd(); });
+      mo.observe(nav, { subtree: true, attributes: true, attributeFilter: ['aria-current'] });
+    } catch (e) {}
+    window.addEventListener('resize', function () { syncInd(true); }, { passive: true });
+    window.addEventListener('load', function () { syncInd(true); }, { passive: true });
+    try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { syncInd(true); }); } catch (e) {}
+  }
+
+  /* ============================================================== Boutons */
+  var BTN_SEL = '.cta, #reg button, #tarifs .pl button, .ba button:not(.o), #more';
+  var btnStates = new WeakMap();
+  var enhancedBtns = [];
+
+  function wrapButton(el) {
+    var inner = document.createElement('span');
+    inner.className = 'm-btn-in';
+    while (el.firstChild) inner.appendChild(el.firstChild);
+    var halo = document.createElement('span');
+    halo.className = 'm-halo';
+    halo.setAttribute('aria-hidden', 'true');
+    el.appendChild(halo);
+    el.appendChild(inner);
+    el.classList.add('m-fx');
+    return { inner: inner, halo: halo };
+  }
+  function rebuildButton(st) {
+    if (off) return;
+    var el = st.el;
+    stop(st.enterA); stop(st.breathA); stop(st.innerA); stop(st.haloA);
+    clearBtnExits(st);
+    st.enterA = st.breathA = st.innerA = st.haloA = null;
+    st.on = false; st.wc = false;
+    el.style.willChange = '';
+    var w = wrapButton(el);
+    st.inner = w.inner; st.halo = w.halo;
+    if (st.hover || st.focus) syncBtn(st);
+  }
+  function ensureButton(el) {
+    var st = btnStates.get(el);
+    if (st) {
+      if (st.inner && st.inner.parentNode === el) return st;
+      rebuildButton(st);
+      return st;
+    }
+    var w = wrapButton(el);
+    st = {
+      el: el, inner: w.inner, halo: w.halo, lift: (el.closest && el.closest('#tarifs')) ? -2 : 0,
+      hover: false, focus: false, on: false, wc: false,
+      enterA: null, innerA: null, haloA: null, breathA: null, exitA: null, exitI: null, exitH: null
+    };
+    btnStates.set(el, st);
+    enhancedBtns.push(el);
+    bindButton(st);
+    /* Certains boutons (ex. .cta via ACC()) sont re-rendus par innerHTML : on ré-enveloppe aussitôt. */
+    try {
+      var mo = new MutationObserver(function () {
+        if (st.inner.parentNode !== el) rebuildButton(st);
+      });
+      mo.observe(el, { childList: true });
+    } catch (e) {}
+    return st;
+  }
+  function setBtnWc(st, on) {
+    if (st.wc === on) return;
+    st.wc = on;
+    st.el.style.willChange = on ? 'transform, opacity' : '';
+    st.inner.style.willChange = on ? 'transform' : '';
+    st.halo.style.willChange = on ? 'opacity' : '';
+  }
+  function clearBtnExits(st) {
+    stop(st.exitA); stop(st.exitI); stop(st.exitH);
+    st.exitA = st.exitI = st.exitH = null;
+  }
+  function startBtn(st) {
+    if (off || st.on) return;
+    st.on = true;
+    var el = st.el, inner = st.inner, halo = st.halo;
+    var curT = computedTransform(el), curI = computedTransform(inner);
+    var curH = parseFloat(getComputedStyle(halo).opacity); if (!isFinite(curH)) curH = 0;
+    stop(st.enterA); stop(st.breathA); stop(st.innerA); stop(st.haloA);
+    clearBtnExits(st);
+    st.enterA = st.breathA = st.innerA = st.haloA = null;
+    setBtnWc(st, true);
+    var base = 'translate3d(0,' + st.lift + 'px,0) ';
+    var fromT = curT || (base + 'scale(1,1)');
+    var fromI = curI || 'translate3d(0,0,0)';
+    st.enterA = anim(el, [
+      { transform: fromT, offset: 0, easing: EASE_STRETCH },
+      { transform: base + 'scale(1.05,0.97)', offset: 0.46, easing: EASE_STRETCH },
+      { transform: base + 'scale(1.02,1.02)', offset: 1 }
+    ], { duration: 1400, fill: 'forwards' });
+    st.innerA = anim(inner, [
+      { transform: fromI },
+      { transform: 'translate3d(4px,0,0)' }
+    ], { duration: 1000, easing: EASE_STRETCH, fill: 'forwards' });
+    st.haloA = anim(halo, [
+      { opacity: Math.max(0, Math.min(1, curH)) },
+      { opacity: 1 }
+    ], { duration: 900, easing: EASE_STRETCH, fill: 'forwards' });
+    var ref = st.enterA;
+    if (ref) ref.addEventListener('finish', function () {
+      if (st.enterA !== ref || !st.on) return;
+      stop(ref);
+      st.enterA = null;
+      /* Maintien : micro-respiration lente (yoyo) autour de 1,02. */
+      st.breathA = anim(el, [
+        { transform: base + 'scale(1.02,1.02)' },
+        { transform: base + 'scale(1.026,1.02)' }
+      ], { duration: 3000, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' });
+    });
+  }
+  function finishBtnExit(st) {
+    clearBtnExits(st);
+    setBtnWc(st, false);
+  }
+  function endBtn(st) {
+    if (!st.on) return;
+    st.on = false;
+    var el = st.el, inner = st.inner, halo = st.halo;
+    var curT = computedTransform(el), curI = computedTransform(inner);
+    var curH = parseFloat(getComputedStyle(halo).opacity); if (!isFinite(curH)) curH = 0;
+    stop(st.enterA); stop(st.breathA); stop(st.innerA); stop(st.haloA);
+    st.enterA = st.breathA = st.innerA = st.haloA = null;
+    clearBtnExits(st);
+    var fromT = curT || ('translate3d(0,' + st.lift + 'px,0) scale(1.02,1.02)');
+    var fromI = curI || 'translate3d(4px,0,0)';
+    st.exitA = anim(el, [
+      { transform: fromT },
+      { transform: 'translate3d(0,0,0) scale(1,1)' }
+    ], { duration: 950, easing: EASE_OUT, fill: 'forwards' });
+    st.exitI = anim(inner, [
+      { transform: fromI },
+      { transform: 'translate3d(0,0,0)' }
+    ], { duration: 950, easing: EASE_OUT, fill: 'forwards' });
+    st.exitH = anim(halo, [
+      { opacity: Math.max(0, Math.min(1, curH)) },
+      { opacity: 0 }
+    ], { duration: 800, easing: EASE_OUT, fill: 'forwards' });
+    var ref = st.exitA;
+    if (ref) ref.addEventListener('finish', function () {
+      if (st.exitA !== ref || st.on) return;
+      finishBtnExit(st);
+    });
+    else finishBtnExit(st);
+  }
+  function syncBtn(st) {
+    var want = !off && (st.hover || st.focus);
+    if (want && !st.on) startBtn(st);
+    else if (!want && st.on) endBtn(st);
+  }
+  function bindButton(st) {
+    var el = st.el;
+    el.addEventListener('pointerenter', function (e) {
+      if (off || e.pointerType === 'touch' || recentTouch()) return;
+      if (!st.hover) { st.hover = true; syncBtn(st); }
+    });
+    el.addEventListener('pointerleave', function (e) {
+      if (e.pointerType === 'touch') return;
+      if (!st.hover) return;
+      st.hover = false; syncBtn(st);
+    });
+    el.addEventListener('focusin', function () {
+      if (off) return;
+      var fv = false; try { fv = el.matches(':focus-visible'); } catch (err) {}
+      if (fv && !st.focus) { st.focus = true; syncBtn(st); }
+    });
+    el.addEventListener('focusout', function () {
+      if (!st.focus) return;
+      st.focus = false; syncBtn(st);
+    });
+  }
+  function enhanceButtons(scope) {
+    if (off) return;
+    var els = (scope || document).querySelectorAll(BTN_SEL);
+    for (var i = 0; i < els.length; i++) ensureButton(els[i]);
+  }
+  enhanceButtons(document);
+
+  /* ================================================= Cartes de l'annuaire */
+  var listEl = document.getElementById('list');
+  var rowStates = new WeakMap();
+  var enhancedRows = [];
+
+  function ensureRow(row) {
+    var st = rowStates.get(row);
+    if (st) return st;
+    row.classList.add('m-card');
+    var sheen = directChild(row, 'm-sheen');
+    if (!sheen) {
+      sheen = document.createElement('span');
+      sheen.className = 'm-sheen';
+      sheen.setAttribute('aria-hidden', 'true');
+      var i = document.createElement('i');
+      i.setAttribute('aria-hidden', 'true');
+      sheen.appendChild(i);
+      row.appendChild(sheen);
+    }
+    var bar = sheen.querySelector('i');
+    var sc = row.querySelector('.sc') || row.querySelector('.av');
+    st = {
+      row: row, sc: sc, sheen: sheen, bar: bar,
+      hover: false, focus: false, on: false, wc: false,
+      liftA: null, scA: null, sheenA: null, exitA: null, exitS: null
+    };
+    rowStates.set(row, st);
+    enhancedRows.push(row);
+    return st;
+  }
+  function setRowWc(st, on) {
+    if (st.wc === on) return;
+    st.wc = on;
+    st.row.style.willChange = on ? 'transform' : '';
+    if (st.sc) st.sc.style.willChange = on ? 'transform' : '';
+  }
+  function clearRowExits(st) {
+    stop(st.exitA); stop(st.exitS);
+    st.exitA = st.exitS = null;
+  }
+  function startRow(st) {
+    if (off || st.on) return;
+    st.on = true;
+    var row = st.row, sc = st.sc, bar = st.bar;
+    var curT = computedTransform(row), curS = sc ? computedTransform(sc) : '';
+    stop(st.liftA); stop(st.scA); stop(st.sheenA);
+    st.sheenA = null;
+    clearRowExits(st);
+    st.liftA = st.scA = null;
+    setRowWc(st, true);
+    var fromT = curT || 'translate3d(0,0,0)';
+    st.liftA = anim(row, [
+      { transform: fromT, offset: 0, easing: EASE_STRETCH },
+      { transform: 'translate3d(0,-6px,0)', offset: 0.5, easing: EASE_STRETCH },
+      { transform: 'translate3d(0,-4px,0)', offset: 1 }
+    ], { duration: 1300, fill: 'forwards' });
+    if (sc) {
+      st.scA = anim(sc, [
+        { transform: curS || 'scale(1)' },
+        { transform: 'scale(1.06)' }
+      ], { duration: 1300, easing: EASE_STRETCH, fill: 'forwards' });
+    }
+    if (bar) {
+      bar.style.willChange = 'transform';
+      st.sheenA = anim(bar, [
+        { transform: 'translate3d(-160%,0,0) skewX(-12deg)' },
+        { transform: 'translate3d(300%,0,0) skewX(-12deg)' }
+      ], { duration: 1300, easing: EASE_STRETCH, fill: 'forwards' });
+      var shr = st.sheenA;
+      if (shr) shr.addEventListener('finish', function () {
+        if (st.sheenA === shr && st.bar) st.bar.style.willChange = '';
+      });
+    }
+  }
+  function finishRowExit(st) {
+    clearRowExits(st);
+    stop(st.sheenA); st.sheenA = null;
+    if (st.bar) st.bar.style.willChange = '';
+    setRowWc(st, false);
+  }
+  function endRow(st) {
+    if (!st.on) return;
+    st.on = false;
+    var row = st.row, sc = st.sc;
+    var curT = computedTransform(row), curS = sc ? computedTransform(sc) : '';
+    stop(st.liftA); stop(st.scA);
+    st.liftA = st.scA = null;
+    clearRowExits(st);
+    var fromT = curT || 'translate3d(0,-4px,0)';
+    st.exitA = anim(row, [
+      { transform: fromT },
+      { transform: 'translate3d(0,0,0)' }
+    ], { duration: 900, easing: EASE_OUT, fill: 'forwards' });
+    if (sc) {
+      st.exitS = anim(sc, [
+        { transform: curS || 'scale(1.06)' },
+        { transform: 'scale(1)' }
+      ], { duration: 900, easing: EASE_OUT, fill: 'forwards' });
+    }
+    var ref = st.exitA;
+    if (ref) ref.addEventListener('finish', function () {
+      if (st.exitA !== ref || st.on) return;
+      finishRowExit(st);
+    });
+    else finishRowExit(st);
+  }
+  function syncRow(st) {
+    var want = !off && (st.hover || st.focus);
+    if (want && !st.on) startRow(st);
+    else if (!want && st.on) endRow(st);
+  }
+  function rowFromEvent(e) {
+    var t = e.target;
+    while (t && t !== listEl) {
+      if (t.nodeType === 1 && t.classList && t.classList.contains('row')) return t;
+      t = t.parentNode;
+    }
+    return null;
+  }
+  if (listEl) {
+    listEl.addEventListener('pointerover', function (e) {
+      if (off || e.pointerType === 'touch' || recentTouch()) return;
+      var row = rowFromEvent(e); if (!row) return;
+      if (e.relatedTarget && row.contains(e.relatedTarget)) return;
+      var st = ensureRow(row);
+      if (!st.hover) { st.hover = true; syncRow(st); }
+    });
+    listEl.addEventListener('pointerout', function (e) {
+      if (e.pointerType === 'touch') return;
+      var row = rowFromEvent(e); if (!row) return;
+      if (e.relatedTarget && row.contains(e.relatedTarget)) return;
+      var st = rowStates.get(row); if (!st || !st.hover) return;
+      st.hover = false; syncRow(st);
+    });
+    listEl.addEventListener('focusin', function (e) {
+      if (off) return;
+      var row = rowFromEvent(e); if (!row) return;
+      var fv = false; try { fv = row.matches(':focus-visible'); } catch (err) {}
+      if (!fv) return;
+      var st = ensureRow(row);
+      if (!st.focus) { st.focus = true; syncRow(st); }
+    });
+    listEl.addEventListener('focusout', function (e) {
+      var row = rowFromEvent(e); if (!row) return;
+      var st = rowStates.get(row); if (!st || !st.focus) return;
+      st.focus = false; syncRow(st);
+    });
+    try {
+      var lmo = new MutationObserver(function () { enhanceButtons(listEl); });
+      lmo.observe(listEl, { childList: true });
+    } catch (e) {}
+    enhanceButtons(listEl);
+  }
+
+  /* ============================================== Préférence réduite (live) */
+  function shutdown() {
+    if (off) return;
+    off = true;
+    try { if (sc.raf) cancelAnimationFrame(sc.raf); sc.raf = 0; } catch (e) {}
+    try { if (indRaf) cancelAnimationFrame(indRaf); indRaf = 0; } catch (e) {}
+    var arr = live.slice();
+    for (var i = 0; i < arr.length; i++) { try { arr[i].cancel(); } catch (e) {} }
+    live.length = 0;
+    if (headerW) { headerW.style.transform = ''; headerW.style.willChange = ''; }
+    if (glass) { glass.style.opacity = ''; glass.style.willChange = ''; }
+    if (heroPnl) { heroPnl.style.transform = ''; heroPnl.style.willChange = ''; }
+    if (heroCopy) { heroCopy.style.transform = ''; heroCopy.style.willChange = ''; }
+    if (ind && ind.parentNode) ind.parentNode.removeChild(ind);
+    if (nav) nav.classList.remove('m-has-ind');
+    if (tuner && tuner.parentNode) tuner.parentNode.removeChild(tuner);
+    enhancedBtns.forEach(function (el) {
+      if (!el.parentNode) return;
+      el.style.willChange = '';
+      var inner = directChild(el, 'm-btn-in'), halo = directChild(el, 'm-halo');
+      if (inner) inner.style.willChange = '';
+      if (halo) halo.style.willChange = '';
+    });
+    enhancedRows.forEach(function (row) {
+      if (!row.parentNode) return;
+      row.style.willChange = '';
+      var scEl = row.querySelector('.sc'); if (scEl) scEl.style.willChange = '';
+      var sh = directChild(row, 'm-sheen');
+      if (sh) { sh.style.willChange = ''; var b = sh.querySelector('i'); if (b) b.style.willChange = ''; }
+    });
+  }
+  if (mqReduce && mqReduce.addEventListener) {
+    mqReduce.addEventListener('change', function () { if (mqReduce.matches) shutdown(); });
+  }
+
+  /* API discrète (QA / réglage manuel) */
+  try {
+    Object.defineProperty(window, 'FIABLE_MOTION', {
+      value: {
+        get scale() { return slowmo; },
+        setScale: function (v) { applySlowmo(v, true); return slowmo; },
+        activeCount: function () { return live.length; },
+        version: 'fiable-slowmo-1'
+      },
+      configurable: true
+    });
+  } catch (e) {}
+})();
+
