@@ -25,25 +25,13 @@
     #9ebeb0 91%,#256650 100%);
   --fwm-glow:rgba(176,198,188,.28);
   /* Halos des pages secondaires */
-  --amb-g1:rgba(9,76,55,.30);
-  --amb-g2:rgba(6,58,42,.22);
-  --amb-s1:rgba(158,173,166,.60);
-  --amb-s2:rgba(186,199,193,.46);
 }
 :root[data-theme="dark"]{
   --fwm-glow:rgba(196,216,207,.22);
-  --amb-g1:rgba(20,118,86,.42);
-  --amb-g2:rgba(8,64,48,.50);
-  --amb-s1:rgba(202,216,209,.20);
-  --amb-s2:rgba(168,186,177,.15);
 }
 @media(prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --fwm-glow:rgba(196,216,207,.22);
-    --amb-g1:rgba(20,118,86,.42);
-    --amb-g2:rgba(8,64,48,.50);
-    --amb-s1:rgba(202,216,209,.20);
-    --amb-s2:rgba(168,186,177,.15);
   }
 }
 
@@ -142,37 +130,16 @@ body[data-page="connexion"] .auth-foot::after{
 }
 
 /* ==========================================================================
-   HALOS D'AMBIANCE — taches floutées vert foncé + argentées
-   sur les pages secondaires (connexion, espace)
+   FONDS DES PAGES SECONDAIRES — aucun halo flouté : le fond reste uni
+   (var(--bg)) sur la connexion comme sur l'espace.
    ========================================================================== */
-@keyframes fsAmb{0%{opacity:.82}100%{opacity:1}}
-body[data-page="connexion"]::before{
-  content:"";position:fixed;inset:0;height:auto;z-index:0;pointer-events:none;
-  background:
-    radial-gradient(38% 44% at 8% 16%,var(--amb-g1),transparent 70%),
-    radial-gradient(32% 36% at 92% 18%,var(--amb-s1),transparent 72%),
-    radial-gradient(42% 44% at 86% 88%,var(--amb-g2),transparent 72%),
-    radial-gradient(28% 32% at 12% 90%,var(--amb-s2),transparent 72%);
-  animation:fsAmb 26s ease-in-out infinite alternate;
-}
-/* Espace : les halos sont peints sur .papp / .eapp (qui gardent leur fond opaque
-   var(--bg) attendu par les tests) plutôt que derrière eux. */
 body[data-page="espace"] .papp,
 body[data-page="espace"] .eapp{
   background-color:var(--bg);
-  background-image:
-    radial-gradient(38% 44% at 8% 16%,var(--amb-g1),transparent 70%),
-    radial-gradient(32% 36% at 92% 18%,var(--amb-s1),transparent 72%),
-    radial-gradient(42% 44% at 86% 88%,var(--amb-g2),transparent 72%),
-    radial-gradient(28% 32% at 12% 90%,var(--amb-s2),transparent 72%);
-  background-repeat:no-repeat;
-  background-attachment:fixed;
+  background-image:none;
 }
 body[data-page="connexion"] main.auth-wrap{position:relative;z-index:1}
 
-:root[data-vt-dir] body[data-page="connexion"]::before{display:none}
-:root[data-vt-dir] body[data-page="espace"] .papp,
-:root[data-vt-dir] body[data-page="espace"] .eapp{background-image:none}
 @media(prefers-reduced-motion:reduce){
   body[data-page="home"] footer .fl,
   footer .fl,
@@ -180,11 +147,9 @@ body[data-page="connexion"] main.auth-wrap{position:relative;z-index:1}
   body[data-page="home"] footer .fl::after,
   footer .fl::after,
   .fsite .fs-brand::after,
-  body[data-page="connexion"] .auth-foot::after,
-  body[data-page="connexion"]::before{animation:none !important}
+  body[data-page="connexion"] .auth-foot::after{animation:none !important}
 }
 @media(prefers-reduced-transparency:reduce){
-  body[data-page="connexion"]::before{display:none}
   body[data-page="espace"] .papp,
   body[data-page="espace"] .eapp{background-image:none}
 }

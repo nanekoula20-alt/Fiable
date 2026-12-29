@@ -2406,10 +2406,6 @@ body[data-page="connexion"]{
   --lg-solid-panel-bgc:#06382a;
   --lg-solid-panel-grad:linear-gradient(155deg,#17835b 0%,#084836 50%,#04291f 100%);
 
-  /* Halos d'ambiance : vert foncé et argenté, derrière le verre */
-  --lg-amb1:rgba(8,72,52,.28);
-  --lg-amb2:rgba(160,175,168,.52);
-  --lg-amb3:rgba(5,48,36,.20);
 
   /* Panneau vert du héros */
   --lg-panel-bgc:rgba(6,56,42,.58);
@@ -2457,10 +2453,6 @@ body[data-page="connexion"]{
 
   /* Carte de connexion (fond opaque conservé, reflets en image de fond) */
   --lg-auth-sheen:rgba(255,255,255,.96);
-  --lg-auth-t1:rgba(12,90,66,.14);
-  --lg-auth-t2:rgba(160,176,169,.22);
-  --lg-auth-t3:rgba(6,50,37,.10);
-  --lg-auth-t4:rgba(180,193,187,.18);
   --lg-auth-shadow:inset 0 1px 0 rgba(255,255,255,.96),inset 0 0 0 1px rgba(255,255,255,.72),inset 0 -14px 24px -22px rgba(10,31,24,.06);
 }
 
@@ -2489,10 +2481,6 @@ body[data-page="connexion"]{
   --lg-round-bg:linear-gradient(155deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.05) 48%,rgba(255,255,255,.12) 100%);
   --lg-round-bd:rgba(214,255,238,.28);
 
-  /* Halos d'ambiance : vert foncé et argenté, pour que la nuit ne soit pas plate */
-  --lg-amb1:rgba(20,118,86,.44);
-  --lg-amb2:rgba(202,216,209,.18);
-  --lg-amb3:rgba(6,52,39,.52);
 
   /* Panneau vert du héros */
   --lg-panel-bgc:rgba(12,37,27,.56);
@@ -2542,10 +2530,6 @@ body[data-page="connexion"]{
 
   /* Carte de connexion (fond opaque conservé, reflets en image de fond) */
   --lg-auth-sheen:rgba(214,255,238,.16);
-  --lg-auth-t1:rgba(22,126,92,.28);
-  --lg-auth-t2:rgba(206,220,213,.15);
-  --lg-auth-t3:rgba(8,58,43,.26);
-  --lg-auth-t4:rgba(150,170,160,.13);
   --lg-auth-shadow:inset 0 1px 0 rgba(255,255,255,.20),inset 0 0 0 1px rgba(255,255,255,.08),inset 0 -18px 30px -24px rgba(0,0,0,.50);
 }
 @media(prefers-color-scheme:dark){
@@ -2569,9 +2553,6 @@ body[data-page="connexion"]{
     --lg-head-bf:blur(24px) saturate(1.95) brightness(1.12);
     --lg-round-bg:linear-gradient(155deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.05) 48%,rgba(255,255,255,.12) 100%);
     --lg-round-bd:rgba(214,255,238,.28);
-    --lg-amb1:rgba(20,118,86,.44);
-    --lg-amb2:rgba(202,216,209,.18);
-    --lg-amb3:rgba(6,52,39,.52);
     --lg-panel-bgc:rgba(12,37,27,.56);
     --lg-solid-panel-bgc:#0c251b;
     --lg-solid-panel-grad:linear-gradient(155deg,#1c7453 0%,#0c3e2e 50%,#061e17 100%);
@@ -2609,49 +2590,17 @@ body[data-page="connexion"]{
     --lg-sheet-bd:rgba(214,255,238,.22);
     --lg-toast-bd:rgba(255,255,255,.32);
     --lg-auth-sheen:rgba(214,255,238,.16);
-    --lg-auth-t1:rgba(22,126,92,.28);
-    --lg-auth-t2:rgba(206,220,213,.15);
-    --lg-auth-t3:rgba(8,58,43,.26);
-    --lg-auth-t4:rgba(150,170,160,.13);
     --lg-auth-shadow:inset 0 1px 0 rgba(255,255,255,.20),inset 0 0 0 1px rgba(255,255,255,.08),inset 0 -18px 30px -24px rgba(0,0,0,.50);
   }
 }
 
 /* ==========================================================================
-   HALOS D'AMBIANCE — de la couleur derrière le verre (dérive très lente)
+   FONDS DE SECTION — plus aucune tache floutée : le papier uni suffit,
+   seules les surfaces de verre (panneau, fiche, formulaire, carte) gardent
+   leurs reflets.
    ========================================================================== */
-@keyframes lgDrift{
-  0%{transform:translateX(-50%) translate3d(-1.5%,-.8%,0) scale(1)}
-  50%{transform:translateX(-50%) translate3d(1.2%,1.2%,0) scale(1.045)}
-  100%{transform:translateX(-50%) translate3d(-.6%,.6%,0) scale(1.02)}
-}
 body[data-page="home"] .hero2{isolation:isolate}
-body[data-page="home"] .hero2::before{
-  content:"";position:absolute;z-index:0;left:50%;top:-22%;width:min(1380px,136vw);height:136%;
-  pointer-events:none;
-  background:
-    radial-gradient(40% 44% at 78% 34%,var(--lg-amb2),transparent 70%),
-    radial-gradient(44% 48% at 66% 82%,var(--lg-amb3),transparent 72%);
-  animation:lgDrift 26s ease-in-out infinite alternate;
-}
 body[data-page="home"] .hero2>.w{position:relative;z-index:1}
-
-body[data-page="home"] #annuaire,
-body[data-page="home"] #inscrire{isolation:isolate;overflow:hidden}
-body[data-page="home"] #annuaire::after,
-body[data-page="home"] #inscrire::after{
-  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
-}
-body[data-page="home"] #annuaire::after{
-  background:
-    radial-gradient(46% 40% at 86% 26%,var(--lg-amb2),transparent 72%),
-    radial-gradient(48% 44% at 88% 78%,var(--lg-amb1),transparent 74%);
-}
-body[data-page="home"] #inscrire::after{
-  background:
-    radial-gradient(44% 46% at 82% 32%,var(--lg-amb2),transparent 72%),
-    radial-gradient(46% 48% at 88% 78%,var(--lg-amb1),transparent 72%);
-}
 body[data-page="home"] #annuaire>.w,
 body[data-page="home"] #inscrire>.w{position:relative;z-index:1}
 
@@ -2935,45 +2884,35 @@ body[data-page="connexion"] .auth-theme .thb{
 }
 body[data-page="connexion"] .mo.authpage .sh{
   background-image:
-    radial-gradient(120% 70% at 0% 0%,var(--lg-auth-sheen),transparent 58%),
-    radial-gradient(90% 60% at 100% 0%,var(--lg-auth-t1),transparent 60%),
-    radial-gradient(90% 70% at 100% 100%,var(--lg-auth-t2),transparent 62%),
-    radial-gradient(70% 50% at 0% 100%,var(--lg-auth-t3),transparent 60%),
-    radial-gradient(80% 54% at 50% 108%,var(--lg-auth-t4),transparent 64%);
+    linear-gradient(158deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,0) 42%),
+    radial-gradient(120% 70% at 0% 0%,var(--lg-auth-sheen),transparent 58%);
   border-color:color-mix(in srgb,var(--fg) 8%,var(--line));
   box-shadow:var(--lg-auth-shadow);
 }
 
 /* ==========================================================================
    TRANSITIONS DE THÈME — le temps du fondu (l'attribut data-vt-dir n'existe
-   que pendant la transition de thème) : la dérive des halos est suspendue et
-   le flou d'arrière-plan de l'en-tête est retiré pour que les captures de la
-   transition restent instantanées ; il revient dès la fin du fondu.
+   que pendant la transition de thème) : le flou d'arrière-plan de l'en-tête
+   est retiré pour que les captures de la transition restent instantanées ;
+   il revient dès la fin du fondu.
    ========================================================================== */
-:root[data-vt-dir] body[data-page="home"] .hero2::before{animation-play-state:paused}
 :root[data-vt-dir] body[data-page="home"] header,
 :root[data-vt-dir] body[data-page="connexion"] .auth-top,
 :root[data-vt-dir] body[data-page="home"] .mo:not(.authpage),
 :root[data-vt-dir] body[data-page="home"] .cf{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
-/* Les halos d'ambiance et les anneaux masqués (couches coûteuses à rasteriser)
-   sont masqués le temps du fondu : ils réapparaissent dès la fin. */
-:root[data-vt-dir] body[data-page="home"] .hero2::before,
-:root[data-vt-dir] body[data-page="home"] #annuaire::after,
-:root[data-vt-dir] body[data-page="home"] #inscrire::after{display:none}
 :root[data-vt-dir] body[data-page="home"] .pnl::before,
 :root[data-vt-dir] body[data-page="home"] .spec::before,
 :root[data-vt-dir] body[data-page="home"] #reg::before,
 :root[data-vt-dir] body[data-page="home"] .mo:not(.authpage) .sh::before,
 :root[data-vt-dir] body[data-page="home"] .cb::before{display:none}
 :root[data-vt-dir] body[data-page="connexion"] .mo.authpage .sh{
-  background-image:radial-gradient(120% 70% at 0% 0%,var(--lg-auth-sheen),transparent 58%);
+  background-image:linear-gradient(158deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,0) 42%),radial-gradient(120% 70% at 0% 0%,var(--lg-auth-sheen),transparent 58%);
 }
 
 /* ==========================================================================
    MOUVEMENT RÉDUIT — rien ne dérive, rien ne bouge
    ========================================================================== */
 @media(prefers-reduced-motion:reduce){
-  body[data-page="home"] .hero2::before{animation:none !important}
   body[data-page="home"] .row:hover,
   body[data-page="home"] .chip:hover,
   body[data-page="home"] #more:hover{transform:none}
@@ -2991,9 +2930,6 @@ body[data-page="connexion"] .mo.authpage .sh{
     -webkit-backdrop-filter:none !important;backdrop-filter:none !important;
     border-bottom-color:var(--lg-hair);
   }
-  body[data-page="home"] .hero2::before,
-  body[data-page="home"] #annuaire::after,
-  body[data-page="home"] #inscrire::after{display:none}
   body[data-page="home"] .pnl{background-color:var(--lg-solid-panel-bgc) !important;background-image:var(--lg-solid-panel-grad) !important}
   body[data-page="home"] .spec,
   body[data-page="home"] #reg,
@@ -3065,5 +3001,48 @@ body[data-page="home"] .mo .vb.nv{
   background:none;border:0;border-radius:0;padding:0;
   color:var(--mut);font-weight:500;font-size:12px;
   box-shadow:none;text-shadow:none;
+}
+
+
+/* ==========================================================================
+   BOUTONS DES TARIFS — transition soignée : la couleur glisse, le bouton
+   se soulève doucement et un reflet le traverse au survol. Réservé à #tarifs
+   (jamais #verifier, ni les CTA, ni les icônes).
+   ========================================================================== */
+body[data-page="home"] #tarifs .pl button{
+  position:relative;overflow:hidden;isolation:isolate;
+  transition:background-color .45s cubic-bezier(.22,.61,.36,1),color .45s cubic-bezier(.22,.61,.36,1),border-color .45s cubic-bezier(.22,.61,.36,1),transform .45s cubic-bezier(.22,.61,.36,1),box-shadow .45s cubic-bezier(.22,.61,.36,1);
+  -webkit-tap-highlight-color:transparent;
+}
+body[data-page="home"] #tarifs .pl button::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.38) 50%,transparent 68%);
+  transform:translateX(-135%);
+  transition:transform .75s cubic-bezier(.22,.61,.36,1);
+}
+body[data-page="home"] #tarifs .pl button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 22px -12px rgba(6,30,22,.55);
+}
+body[data-page="home"] #tarifs .pl.hl button:hover,
+body[data-page="home"] #tarifs .pl.pm button:hover{
+  box-shadow:0 14px 26px -12px rgba(0,0,0,.55);
+}
+body[data-page="home"] #tarifs .pl button.o:hover{
+  box-shadow:0 10px 20px -14px rgba(0,0,0,.45);
+}
+body[data-page="home"] #tarifs .pl button:hover::after{transform:translateX(135%)}
+body[data-page="home"] #tarifs .pl button:active{
+  transform:translateY(0) scale(.97);
+  transition-duration:.1s;
+}
+body[data-page="home"] #tarifs .pl button:focus-visible{
+  outline:2px solid var(--y);outline-offset:3px;
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-page="home"] #tarifs .pl button,
+  body[data-page="home"] #tarifs .pl button:hover,
+  body[data-page="home"] #tarifs .pl button:active{transform:none}
+  body[data-page="home"] #tarifs .pl button::after{display:none}
 }
 
